@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070B16">
+<title>E-Commerce Intelligence — decida com os seus números</title>
+<meta name="description" content="Inteligência de vendas para quem vende no Mercado Livre e na Shopee: descubra o que vender, onde está perdendo vendas, qual preço testar e gere a planilha pronta para importar no marketplace.">
+<link rel="icon" href="icon.svg">
+<style>
+  :root { color-scheme: dark; --bg:#070b16; --tx:#dfe4f3; --mute:#9aa3c2; --soft:#c4cbe3; --line:rgba(255,255,255,.1); --card:rgba(255,255,255,.045); --vio:#7c3aed; --cy:#06b6d4; --ok:#86efac; --no:#fca5a5; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tx); background: var(--bg);
+    background-image: radial-gradient(1000px 540px at 6% -10%, rgba(139,92,246,.34), transparent 60%), radial-gradient(820px 480px at 100% 0%, rgba(34,211,238,.17), transparent 55%), radial-gradient(700px 500px at 50% 110%, rgba(139,92,246,.18), transparent 60%); background-attachment: fixed; }
+  a { color: #a78bfa; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .grad { background: linear-gradient(120deg, #c4b5fd, #67e8f9 60%, #6ee7b7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* topo */
+  header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(7,11,22,.72); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #fff; text-decoration: none; line-height: 1.05; font-size: 15px; }
+  .marca img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 6px 20px rgba(124,58,237,.5); }
+  nav { display: flex; gap: 18px; margin-left: auto; }
+  nav a { color: var(--soft); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+  nav a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 14px; font-weight: 800; font-size: 15.5px; text-decoration: none; color: #fff; border: 0; cursor: pointer;
+    background: linear-gradient(90deg, var(--vio), var(--cy)); box-shadow: 0 10px 30px rgba(124,58,237,.35); }
+  .btn.sec { background: rgba(255,255,255,.06); border: 1px solid var(--line); box-shadow: none; }
+  .btn.peq { padding: 9px 15px; font-size: 14px; }
+  @media (max-width: 820px) { nav { display: none; } header .btn.peq { margin-left: auto; } }
+
+  /* seções */
+  section { padding: 64px 0; }
+  .rotulo { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #67e8f9; margin-bottom: 8px; }
+  h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.05; margin: 14px 0 16px; color: #fff; letter-spacing: -1px; }
+  h2 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.15; margin: 0 0 10px; color: #fff; letter-spacing: -.5px; }
+  h3 { font-size: 18px; margin: 0 0 6px; color: #fff; }
+  .lead { font-size: 18.5px; color: var(--soft); max-width: 700px; }
+  .centro { text-align: center; } .centro .lead { margin: 0 auto; }
+  .mute { color: var(--mute); }
+
+  /* herói */
+  .hero { padding-top: 56px; padding-bottom: 40px; display: grid; gap: 40px; grid-template-columns: 1.05fr .95fr; align-items: center; }
+  .hero > * { min-width: 0; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .ctas .btn { width: 100%; } .kpi b { font-size: 16px; } .kpi { padding: 8px 9px; } }
+  .selo { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(103,232,249,.35); background: rgba(34,211,238,.08); color: #a5f3fc; font-weight: 700; font-size: 13.5px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 12px; }
+  .nota { font-size: 13.5px; color: var(--mute); }
+  .tela { border: 1px solid var(--line); background: rgba(13,19,36,.85); border-radius: 22px; padding: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(124,58,237,.15); }
+  .tela .barra { display: flex; gap: 6px; margin-bottom: 12px; } .tela .barra i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.15); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kpi { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 10px 12px; }
+  .kpi small { display: block; color: var(--mute); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .kpi b { color: #fff; font-size: 19px; }
+  .kpi .up { color: var(--ok); font-size: 12px; font-weight: 700; }
+  .barras { display: flex; align-items: flex-end; gap: 7px; height: 120px; margin: 14px 0 6px; padding: 0 4px; }
+  .barras span { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #8b5cf6, rgba(139,92,246,.35)); }
+  .barras span.top { background: linear-gradient(180deg, #22d3ee, rgba(34,211,238,.35)); }
+  .alerta { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 14px; border: 1px solid rgba(251,191,36,.3); background: rgba(251,191,36,.08); color: #fde68a; }
+  .alerta.ok { border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.08); color: var(--ok); }
+
+  /* faixa de canais */
+  .faixa { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .faixa .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; align-items: center; font-weight: 700; color: var(--soft); font-size: 14.5px; }
+  .faixa em { font-style: normal; font-weight: 600; color: var(--mute); font-size: 12.5px; margin-left: 6px; }
+
+  /* cartões */
+  .grade { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 30px; }
+  .cartao { border: 1px solid var(--line); background: var(--card); border-radius: 20px; padding: 22px; }
+  .cartao p { margin: 0; color: #b7bfd9; font-size: 15px; }
+  .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 12px; font-size: 20px; background: rgba(139,92,246,.18); }
+  .pratica { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--soft); }
+  .pratica b { color: #67e8f9; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; display: block; }
+  .destaque { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1000px) { .destaque { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .destaque { grid-template-columns: 1fr; } }
+  .destaque .cartao { background: linear-gradient(160deg, rgba(124,58,237,.16), rgba(6,182,212,.06)); }
+
+  /* passos */
+  .passos { counter-reset: p; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 30px; }
+  .passo { position: relative; padding: 22px 22px 22px 70px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+  .passo::before { counter-increment: p; content: counter(p); position: absolute; left: 20px; top: 20px; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-weight: 900; color: #fff; background: linear-gradient(135deg, var(--vio), var(--cy)); }
+  .passo p { margin: 0; color: #b7bfd9; font-size: 15px; }
+
+  /* comparativo */
+  .tabela { overflow-x: auto; margin-top: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--mute); font-size: 12.5px; text-transform: uppercase; letter-spacing: .07em; }
+  td:first-child { color: #fff; font-weight: 700; width: 22%; }
+  td.sem { color: #fca5a5; } td.com { color: #bbf7d0; }
+  @media (max-width: 640px) {
+    table { min-width: 0; } thead { display: none; }
+    tr { display: block; padding: 14px 16px; border-bottom: 1px solid var(--line); } tr:last-child { border-bottom: 0; }
+    td { display: block; border: 0; padding: 3px 0; width: auto !important; }
+    td.sem::before { content: "Sem o ECI: "; font-weight: 700; } td.com::before { content: "Com o ECI: "; font-weight: 700; }
+  }
+
+  /* catálogo */
+  .grupos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 30px; }
+  .grupo ul { margin: 8px 0 0; padding-left: 18px; } .grupo li { color: var(--soft); font-size: 14.5px; margin: 5px 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; background: rgba(251,191,36,.16); color: #fde68a; }
+
+  /* planos */
+  .planos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 30px; }
+  .plano { border: 1px solid var(--line); background: var(--card); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; }
+  .plano.pop { border-color: rgba(139,92,246,.6); background: linear-gradient(170deg, rgba(124,58,237,.2), rgba(255,255,255,.03)); }
+  .plano .preco { font-size: 30px; font-weight: 900; color: #fff; margin: 8px 0 2px; }
+  .plano .preco small { font-size: 14px; font-weight: 600; color: var(--mute); }
+  .plano ul { padding-left: 18px; margin: 14px 0 20px; flex: 1; } .plano li { color: var(--soft); font-size: 14.5px; margin: 6px 0; }
+
+  /* faq */
+  details { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px 20px; margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 700; color: #fff; list-style: none; display: flex; justify-content: space-between; gap: 14px; }
+  summary::after { content: "+"; color: #a78bfa; font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: #b7bfd9; }
+
+  .final { margin: 20px auto 70px; max-width: 900px; text-align: center; padding: 46px 24px; border-radius: 28px; border: 1px solid rgba(139,92,246,.4); background: linear-gradient(140deg, rgba(124,58,237,.28), rgba(6,182,212,.12)); }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 46px; font-size: 14px; color: var(--mute); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+  footer a { color: var(--soft); text-decoration: none; margin-right: 18px; }
+  .zap { position: fixed; right: 18px; bottom: 18px; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 999px; background: #25d366; color: #06301a; font-weight: 800; font-size: 15px; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .zap svg { width: 22px; height: 22px; }
+  @media (max-width: 520px) { .zap span { display: none; } .zap { padding: 14px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#topo"><img src="icon.svg" alt=""><span>E-Commerce<br><span class="grad">Intelligence</span></span></a>
+    <nav>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn peq" href="./">Ver demonstração</a>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="wrap hero">
+    <div>
+      <span class="selo">◆ Mercado Livre · Shopee · várias contas num só painel</span>
+      <h1>Pare de adivinhar.<br><span class="grad">Venda mais com os seus números.</span></h1>
+      <p class="lead">O ECI lê o histórico das suas vendas e mostra onde você está perdendo pedidos, qual foi o seu melhor mês e por quê, que preço testar e o que repor. E entrega a planilha pronta para importar no marketplace.</p>
+      <div class="ctas">
+        <a class="btn" href="./">Ver demonstração ao vivo</a>
+        <a target="_blank" rel="noopener" class="btn sec" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja.">Quero testar na minha loja</a>
+      </div>
+      <p class="nota">Demonstração com dados fictícios, sem cadastro. Seus dados ficam com você.</p>
+    </div>
+    <div class="tela" aria-hidden="true">
+      <div class="barra"><i></i><i></i><i></i></div>
+      <div class="kpis">
+        <div class="kpi"><small>Vendas 30d</small><b>2.418</b> <span class="up">▲ 12%</span></div>
+        <div class="kpi"><small>Lucro</small><b>R$ 41,2 mil</b></div>
+        <div class="kpi"><small>Margem</small><b>18,4%</b></div>
+      </div>
+      <div class="barras"><span style="height:46%"></span><span style="height:58%"></span><span style="height:52%"></span><span class="top" style="height:96%"></span><span style="height:71%"></span><span style="height:63%"></span><span style="height:55%"></span><span style="height:67%"></span><span style="height:74%"></span><span style="height:81%"></span></div>
+      <div class="mute" style="font-size:12.5px">Melhor mês destacado · exemplo ilustrativo</div>
+      <div class="alerta">⚠ 37 anúncios pararam de vender nos últimos 21 dias</div>
+      <div class="alerta ok">✓ Planilha com 52 preços pronta para o Mercado Livre</div>
+    </div>
+  </div>
+
+  <div class="faixa">
+    <div class="wrap">
+      <span>Mercado Livre</span><span>Shopee</span><span>Mercado Livre Full</span><span>Planilhas do Metrizap</span><span>Editor em massa do ML</span><span>TikTok Shop<em>em breve</em></span><span>Amazon<em>em breve</em></span>
+    </div>
+  </div>
+
+  <section id="diferenciais">
+    <div class="wrap">
+      <span class="rotulo">Inteligência, não só relatório</span>
+      <h2>Quatro respostas que <span class="grad">nenhum painel comum te dá</span>.</h2>
+      <p class="lead">Outros sistemas mostram o que aconteceu. O ECI diz o que fazer agora, e prepara o arquivo para você fazer em minutos.</p>
+      <div class="grade destaque">
+        <div class="cartao"><div class="ic">★</div><h3>Seu melhor mês, explicado</h3>
+          <p>Compara o mês recorde com hoje: preço, catálogo ativo, frete, Full, contas e margem. Mostra exatamente o que mudou.</p>
+          <div class="pratica"><b>Na prática</b>Um botão volta os anúncios ao preço que funcionava, já na planilha do Mercado Livre.</div></div>
+        <div class="cartao"><div class="ic">↘</div><h3>Vendas perdidas</h3>
+          <p>Encontra os produtos que vendiam bem e caíram, e diz o motivo: anúncio inativo, parou de vender, preço subiu ou perdeu ritmo.</p>
+          <div class="pratica"><b>Na prática</b>Você recupera primeiro o que já provou que vende, antes de gastar com produto novo.</div></div>
+        <div class="cartao"><div class="ic">⚡</div><h3>Impulsionar com a sua sensibilidade a preço</h3>
+          <p>Mede, no seu histórico, quanto as vendas sobem quando o preço cai. Sugere descontos que aumentam volume sem passar da margem mínima.</p>
+          <div class="pratica"><b>Na prática</b>Queimar estoque com critério, sabendo quanto cada real de desconto deve trazer.</div></div>
+        <div class="cartao"><div class="ic">⇩</div><h3>Planilha pronta para importar</h3>
+          <p>Toda tabela vira Excel. Os preços sugeridos saem direto no modelo do editor em massa do Mercado Livre, separados por conta.</p>
+          <div class="pratica"><b>Na prática</b>Centenas de preços atualizados em um upload, sem editar anúncio por anúncio.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <span class="rotulo">Como funciona</span>
+      <h2>Do arquivo à decisão em <span class="grad">três passos</span>.</h2>
+      <div class="passos">
+        <div class="passo"><h3>Traga seus dados</h3><p>Envie o relatório de vendas e a planilha de anúncios, ou conecte as contas do marketplace com autorização oficial.</p></div>
+        <div class="passo"><h3>Veja o diagnóstico</h3><p>O ECI junta todas as contas, corrige duplicidades e calcula lucro, ritmo, estoque e oportunidades por produto.</p></div>
+        <div class="passo"><h3>Aja e acompanhe</h3><p>Baixe a planilha de preços, registre a decisão e compare o resultado nas semanas seguintes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rotulo">Antes e depois</span>
+      <h2>A diferença entre <span class="grad">vender e decidir</span>.</h2>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Ponto</th><th>Sem o ECI</th><th>Com o ECI</th></tr></thead>
+          <tbody>
+            <tr><td>Queda nas vendas</td><td class="sem">Você percebe no fim do mês e não sabe de onde veio.</td><td class="com">Lista dos produtos que caíram, com o motivo de cada um.</td></tr>
+            <tr><td>Preço</td><td class="sem">Desconto no feeling, sem saber se compensa.</td><td class="com">Simulação com custo, tarifa, imposto e a sensibilidade real da sua loja.</td></tr>
+            <tr><td>Estoque</td><td class="sem">Ruptura no produto campeão e encalhe no resto.</td><td class="com">Cobertura em dias, mínimo e máximo, e lista de compra por fornecedor.</td></tr>
+            <tr><td>Várias contas</td><td class="sem">Um relatório por conta, somado à mão.</td><td class="com">Contas unificadas, comparadas lado a lado e por loja.</td></tr>
+            <tr><td>Catálogo</td><td class="sem">Anúncio parado ocupando espaço e capital.</td><td class="com">Sugestão de manter, escalar, reduzir ou retirar, por margem e giro.</td></tr>
+            <tr><td>Execução</td><td class="sem">Editar centenas de anúncios um por um.</td><td class="com">Planilha pronta para o editor em massa, em um clique.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="funcionalidades">
+    <div class="wrap">
+      <span class="rotulo">Funcionalidades</span>
+      <h2>Tudo o que move <span class="grad">margem e volume</span>.</h2>
+      <div class="grupos">
+        <div class="cartao grupo"><h3>Vendas e resultado</h3><ul>
+          <li>Painel por canal, conta e período</li><li>Lucro e margem por venda</li><li>Curva ABC e anúncios no prejuízo</li><li>Ponto de equilíbrio e resultado mensal</li></ul></div>
+        <div class="cartao grupo"><h3>Oportunidades</h3><ul>
+          <li>Melhor mês e o que repetir</li><li>Vendas perdidas por motivo</li><li>Impulsionar com desconto controlado</li><li>Prioridades com preço sugerido</li></ul></div>
+        <div class="cartao grupo"><h3>Preço e concorrência</h3><ul>
+          <li>Simulador de preço com piso de margem</li><li>Cenários de volume por sensibilidade</li><li>Comparação com ofertas equivalentes</li><li>Planilha de preços para o Mercado Livre</li></ul></div>
+        <div class="cartao grupo"><h3>Estoque e Full</h3><ul>
+          <li>Saldo por depósito e no Full</li><li>Mínimo, máximo e dias de cobertura</li><li>Previsão de ruptura</li><li>Lista de compra por fornecedor</li></ul></div>
+        <div class="cartao grupo"><h3>Catálogo e mercado</h3><ul>
+          <li>Manter, escalar, reduzir ou retirar</li><li>Estudo de categorias e modelos</li><li>O que vender a seguir</li><li>Decisões e tarefas com histórico</li></ul></div>
+        <div class="cartao grupo"><h3>Contas e acesso</h3><ul>
+          <li>Várias contas e lojas num painel</li><li>Conexão oficial com ML e Shopee <span class="tag">em homologação</span></li><li>Link de leitura para sócio ou contador</li><li>App Android</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="planos">
+    <div class="wrap centro">
+      <span class="rotulo">Planos</span>
+      <h2>Um sistema só. <span class="grad">Você paga pelo tamanho da operação.</span></h2>
+      <p class="lead">Todas as funcionalidades em todos os planos. Estamos abrindo vagas para as primeiras lojas, com condição de fundador.</p>
+    </div>
+    <div class="wrap planos">
+      <div class="plano"><h3>Começando</h3><div class="preco">Em breve</div><span class="mute">até 300 vendas/mês</span>
+        <ul><li>1 conta de marketplace</li><li>Todas as análises</li><li>Exportação para Excel</li></ul>
+        <a target="_blank" rel="noopener" class="btn sec" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20entrar%20na%20lista%20do%20plano%20Come%C3%A7ando%20do%20ECI.">Entrar na lista</a></div>
+      <div class="plano pop"><h3>Crescendo</h3><div class="preco">Em breve</div><span class="mute">até 2.000 vendas/mês</span>
+        <ul><li>Até 3 contas</li><li>Planilha de preços por conta</li><li>Link de leitura para a equipe</li></ul>
+        <a target="_blank" rel="noopener" class="btn" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20entrar%20na%20lista%20do%20plano%20Crescendo%20do%20ECI.">Entrar na lista</a></div>
+      <div class="plano"><h3>Escala</h3><div class="preco">Em breve</div><span class="mute">acima de 2.000 vendas/mês</span>
+        <ul><li>Contas ilimitadas</li><li>Acompanhamento de implantação</li><li>Prioridade em novos recursos</li></ul>
+        <a target="_blank" rel="noopener" class="btn sec" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20falar%20sobre%20o%20plano%20Escala%20do%20ECI.">Falar com a gente</a></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="centro"><span class="rotulo">Dúvidas</span><h2>Perguntas <span class="grad">frequentes</span></h2></div>
+      <details><summary>Preciso conectar minha conta para usar?</summary><p>Não. Você pode começar só com as planilhas exportadas do seu marketplace ou do seu sistema de gestão. A conexão oficial pela API é opcional e serve para atualizar os dados sozinho.</p></details>
+      <details><summary>O ECI muda meus anúncios sem eu saber?</summary><p>Não. O ECI só lê os dados. Quando sugere preços, ele gera a planilha e você decide se importa no marketplace.</p></details>
+      <details><summary>Funciona com várias contas e lojas?</summary><p>Sim. As vendas de todas as contas são unificadas, e você vê o resultado por conta, por loja e no total.</p></details>
+      <details><summary>Onde ficam os meus dados?</summary><p>No seu computador. Os dados de vendas e de compradores não são enviados para servidores do ECI. Veja a <a href="privacidade.html">política de privacidade</a>.</p></details>
+      <details><summary>Posso dar acesso ao meu sócio ou contador?</summary><p>Sim. Você gera um link de leitura: a pessoa vê os painéis, mas não altera nada.</p></details>
+      <details><summary>Posso ver antes de contratar?</summary><p>Sim. A <a href="./">demonstração</a> abre todas as telas com dados fictícios, sem cadastro.</p></details>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="final">
+      <h2>Sua loja já tem as respostas.<br><span class="grad">O ECI só mostra onde estão.</span></h2>
+      <p class="lead" style="margin:10px auto 24px">Veja a demonstração e chame a gente para rodar a análise com os dados da sua loja.</p>
+      <div class="ctas" style="justify-content:center">
+        <a class="btn" href="./">Ver demonstração</a>
+        <a target="_blank" rel="noopener" class="btn sec" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja.">Quero testar na minha loja</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a href="./">Demonstração</a><a href="#funcionalidades">Funcionalidades</a><a href="#faq">Dúvidas</a><a href="privacidade.html">Privacidade</a></div>
+    <div>WhatsApp <a href="https://wa.me/5511963553111" target="_blank" rel="noopener" style="margin:0">(11) 96355-3111</a> · E-Commerce Intelligence · RGRTECH © 2026</div>
+  </div>
+</footer>
+<a class="zap" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20E-Commerce%20Intelligence." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+  <span>Fale com a gente</span>
+</a>
+</body>
+</html>
