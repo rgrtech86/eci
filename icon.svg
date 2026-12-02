@@ -1,16 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Ícone do app ECI">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset=".55" stop-color="#6366F1"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
-    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C7D2FE"/></linearGradient>
-    <radialGradient id="gl" cx=".25" cy=".15" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fundo" x1="0.17" y1="0" x2="0.83" y2="1"><stop offset="0" stop-color="#1B2350"/><stop offset="1" stop-color="#0B1020"/></linearGradient>
+    <linearGradient id="gv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+    <linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
   </defs>
-  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
-  <rect width="128" height="128" rx="30" fill="url(#gl)"/>
-  <rect x="26" y="74" width="17" height="28" rx="6" fill="url(#bar)" opacity=".55"/>
-  <rect x="51" y="58" width="17" height="44" rx="6" fill="url(#bar)" opacity=".8"/>
-  <rect x="76" y="40" width="17" height="62" rx="6" fill="url(#bar)"/>
-  <path d="M24 58 L48 42 L64 50 L98 20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M84 20 H99 V35" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="24" cy="58" r="5" fill="#22D3EE" stroke="#fff" stroke-width="3"/>
-  <circle cx="48" cy="42" r="4" fill="#fff"/><circle cx="64" cy="50" r="4" fill="#fff"/>
+  <rect x=".5" y=".5" width="127" height="127" rx="29" fill="url(#fundo)" stroke="#fff" stroke-opacity=".10"/>
+  <g transform="translate(24 24) scale(.6667)">
+    <path d="M33.24 89.72A40 40 0 1 1 90.64 34.29" fill="none" stroke="url(#gv)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M97.59 73.68A40 40 0 0 1 46.32 97.59" fill="none" stroke="url(#gc)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="99.39" cy="53.06" r="8" fill="#22D3EE"/>
+  </g>
 </svg>
