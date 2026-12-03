@@ -1,0 +1,6 @@
+# HostGator (Apache): a pagina de vendas abre primeiro; a demonstracao fica em /index.html.
+# O GitHub Pages ignora este arquivo.
+DirectoryIndex vendas.html index.html
+
+# Nao deixa ler a pasta do Git pela internet.
+RedirectMatch 404 /\.git
