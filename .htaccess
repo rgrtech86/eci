@@ -4,3 +4,11 @@ DirectoryIndex vendas.html index.html
 
 # Nao deixa ler a pasta do Git pela internet.
 RedirectMatch 404 /\.git
+
+# As paginas HTML sempre conferem com o servidor se mudaram (evita mostrar versao antiga guardada).
+# Imagens e fontes continuam em cache normal.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
