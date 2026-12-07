@@ -173,7 +173,8 @@
   .contas { border: 0; padding: 0; margin: 0 0 16px; }
   .contas legend { font-weight: 800; padding: 0; margin-bottom: 8px; }
   .contas button { font: inherit; font-weight: 800; width: 50px; height: 42px; margin-right: 6px; cursor: pointer; color: var(--tinta); border: 2px solid var(--linha); background: var(--branco); border-radius: 9px; }
-  .contas button[aria-pressed="true"] { border-color: var(--tinta); background: var(--marca); }
+  .contas input { font: inherit; font-weight: 800; width: 76px; height: 42px; margin-right: 6px; text-align: center; color: var(--tinta); border: 2px solid var(--linha); border-radius: 9px; background: var(--branco); }
+  .contas button:hover { border-color: var(--tinta); }
   .inclui { list-style: none; padding: 0; margin: 0; } .inclui li { font-size: 15px; margin: 6px 0; }
   .inclui li::before { content: "✓"; color: var(--ok); font-weight: 900; margin-right: 8px; }
   .calc .nota { margin: 18px 0 0; text-align: center; }
@@ -441,12 +442,12 @@
     <div class="wrap centro">
       
       <h2>Um sistema só. <span class="grifo">Você paga pelo tamanho da operação.</span></h2>
-      <p class="lead">Uma assinatura soma as vendas de todas as suas contas do Mercado Livre e da Shopee. <b>Conta a mais não paga a mais.</b> Todas as funcionalidades em todas as faixas.</p>
+      <p class="lead">Cada conta do Mercado Livre ou da Shopee paga pela sua faixa de vendas: 2 contas, 2 vezes o preço. Todas as funcionalidades em todas as faixas.</p>
     </div>
     <div class="wrap">
       <div class="calc">
         <div class="calc-topo">
-          <label for="vendas">Quantas vendas você faz por mês, somando todas as contas?</label>
+          <label for="vendas">Quantas vendas por mês faz cada conta? <span class="mute" style="font-weight:400;font-size:15px">Use a média das suas contas.</span></label>
           <div class="calc-num"><input id="vendas" type="number" inputmode="numeric" min="0" step="1" value="1000"> vendas</div>
         </div>
         <input id="regua" class="regua" type="range" min="0" max="1000" step="1" value="667" aria-label="Vendas por mês">
@@ -459,24 +460,24 @@
           <button type="button" class="faixa-preco" data-nome="Consolidada" data-ate="2000" data-preco="119.90" data-exemplo="1500"><small>Consolidada</small><b>R$ 119,90</b><span>701 a 2.000</span></button>
           <button type="button" class="faixa-preco" data-nome="Escala" data-ate="5000" data-preco="179.90" data-exemplo="3500"><small>Escala</small><b>R$ 179,90</b><span>2.001 a 5.000</span></button>
         </div>
-        <p class="nota">Acima de 5.000 vendas/mês: R$ 179,90 + R$ 25,00 a cada 1.000 vendas (ou fração).</p>
+        <p class="nota">Valores por conta, por mês. Acima de 5.000 vendas: R$ 179,90 + R$ 25,00 a cada 1.000 vendas (ou fração).</p>
 
         <div class="calc-baixo">
           <div class="resultado" aria-live="polite">
             <div class="nome-faixa" id="nome-faixa">Faixa Consolidada</div>
             <div class="valor"><span id="valor">R$ 119,90</span><small>/mês</small></div>
-            <div class="mute" id="por-venda">R$ 0,12 por venda</div>
             <div class="mute" id="por-conta"></div>
+            <div class="mute" id="por-venda">R$ 0,12 por venda</div>
             <a target="_blank" rel="noopener" class="btn" id="entrar" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20entrar%20na%20lista%20de%20fundadores%20do%20ECI.">Entrar na lista de fundadores</a>
           </div>
           <div>
             <fieldset class="contas">
               <legend>Quantas contas você tem?</legend>
-              <button type="button" data-contas="1">1</button><button type="button" data-contas="2">2</button><button type="button" data-contas="3">3</button><button type="button" data-contas="4">4</button><button type="button" data-contas="5">5+</button>
+              <button type="button" id="menos" aria-label="Uma conta a menos">−</button><input id="contas-n" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" aria-label="Número de contas"><button type="button" id="mais" aria-label="Uma conta a mais">+</button>
             </fieldset>
             <ul class="inclui">
-              <li>Contas ilimitadas num só painel</li>
-              <li>Mercado Livre e Shopee no mesmo preço</li>
+              <li>Todas as suas contas no mesmo painel</li>
+              <li>Mercado Livre e Shopee com a mesma tabela</li>
               <li>Todas as análises, sem recurso bloqueado</li>
               <li>Planilha de preços para o Mercado Livre</li>
               <li>Exportação para Excel</li>
@@ -574,9 +575,10 @@
   var $ = function (id) { return document.getElementById(id); };
   var campo = $("vendas"), regua = $("regua");
   var botoes = [].slice.call(document.querySelectorAll(".faixa-preco"));
-  var contasBt = [].slice.call(document.querySelectorAll("[data-contas]"));
+  var campoContas = $("contas-n");
   var faixas = botoes.map(function (b) { return { nome: b.dataset.nome, ate: +b.dataset.ate, preco: +b.dataset.preco }; });
-  var vendas = 1000, contas = 2;
+  // vendas = média por conta; o preço da faixa vale para cada conta, então o total é o preço vezes as contas
+  var vendas = 1000, contas = 1;
   var real = function (v) { return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var inteiro = function (v) { return v.toLocaleString("pt-BR"); };
 
@@ -598,29 +600,32 @@
     var nome = f.nome + (excede ? " + adicional" : "");
 
     $("nome-faixa").textContent = "Faixa " + nome;
-    $("valor").textContent = real(preco);
+    var total = preco * contas;
+    $("valor").textContent = real(total);
+    $("por-conta").textContent = contas === 1 ? "1 conta" : real(preco) + " por conta × " + contas + " contas";
     $("por-venda").textContent = vendas > 0 ? (preco / vendas < 0.01 ? "menos de R$ 0,01 por venda" : real(preco / vendas) + " por venda") : "";
-    $("por-conta").textContent = contas === 1 ? "1 conta incluída"
-      : contas >= 5 ? "5 ou mais contas, sem custo extra"
-      : contas + " contas: " + real(preco / contas) + " por conta";
     botoes.forEach(function (b, n) { b.setAttribute("aria-pressed", String(n === i)); });
-    contasBt.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.contas === contas)); });
+    if (document.activeElement !== campoContas) campoContas.value = contas;
 
     var p = paraRegua(vendas);
     regua.value = p;
     regua.style.setProperty("--pct", p / 10 + "%");
     regua.setAttribute("aria-valuetext", inteiro(vendas) + " vendas por mês");
 
-    var texto = "Olá! Quero entrar na lista de fundadores do ECI. Faço cerca de " + inteiro(vendas) + " vendas/mês em "
-      + (contas >= 5 ? "5 ou mais contas" : contas + (contas === 1 ? " conta" : " contas"))
-      + " (faixa " + nome + ", " + real(preco) + "/mês).";
+    var texto = "Olá! Quero entrar na lista de fundadores do ECI. Faço cerca de " + inteiro(vendas) + " vendas/mês por conta, em "
+      + contas + (contas === 1 ? " conta" : " contas")
+      + " (faixa " + nome + ", " + real(preco) + " por conta, " + real(total) + "/mês no total).";
     $("entrar").href = "https://wa.me/5511963553111?text=" + encodeURIComponent(texto);
   }
 
   regua.addEventListener("input", function () { vendas = daRegua(+regua.value); campo.value = vendas; mostrar(); });
   campo.addEventListener("input", function () { vendas = Math.min(1000000, Math.max(0, Math.floor(+campo.value || 0))); mostrar(); });
   botoes.forEach(function (b) { b.addEventListener("click", function () { vendas = +b.dataset.exemplo; campo.value = vendas; mostrar(); }); });
-  contasBt.forEach(function (b) { b.addEventListener("click", function () { contas = +b.dataset.contas; mostrar(); }); });
+  var limitar = function (n) { return Math.min(50, Math.max(1, Math.floor(n) || 1)); };
+  $("menos").addEventListener("click", function () { contas = limitar(contas - 1); mostrar(); });
+  $("mais").addEventListener("click", function () { contas = limitar(contas + 1); mostrar(); });
+  campoContas.addEventListener("input", function () { if (campoContas.value !== "") { contas = limitar(+campoContas.value); mostrar(); } });
+  campoContas.addEventListener("blur", function () { campoContas.value = contas; });
   campo.value = vendas;
   mostrar();
 })();
