@@ -12,3 +12,10 @@ RedirectMatch 404 /\.git
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Endereco oficial: o dominio sem www redireciona para o com www (evita duas copias do site no Google).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^ecisolution\.com\.br$ [NC]
+  RewriteRule ^(.*)$ https://www.ecisolution.com.br/$1 [R=301,L]
+</IfModule>
