@@ -1,4 +1,4 @@
-# HostGator (Apache): a pagina de vendas abre primeiro; a demonstracao fica em /index.html.
+# Hostinger (Apache/LiteSpeed): a pagina de vendas abre primeiro; a demonstracao fica em /index.html.
 # O GitHub Pages ignora este arquivo.
 DirectoryIndex vendas.html index.html
 
