@@ -19,3 +19,14 @@ RedirectMatch 404 /\.git
   RewriteCond %{HTTP_HOST} ^ecisolution\.com\.br$ [NC]
   RewriteRule ^(.*)$ https://www.ecisolution.com.br/$1 [R=301,L]
 </IfModule>
+
+# Blindagem do navegador (13/12/2026). Os 3 sha256 sao os scripts embutidos de vendas.html (2) e callback.html (1):
+# se mudar o script embutido de uma dessas paginas, recalcule o hash e troque aqui, senao o navegador bloqueia o script.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-vPYPBqeDuzpOEEGxX8Pg874PVMTz/11JGtDKQCe09fM=' 'sha256-LI8KkEl+RvgKkcojA+imx6euF9c+CWPtwnKWWWTMaIw=' 'sha256-hJ+wrWUuxTnXMqMz19q2FsBMBuBcrrHqyxJX6zFkrmQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+</IfModule>
