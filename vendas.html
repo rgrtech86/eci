@@ -396,45 +396,40 @@
   .passos-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; margin-top: 40px; }
   .passos-cta span { color: var(--apagado); font-size: 14.5px; }
 
-  /* ---------- planos */
-  .calc { padding: 34px; max-width: 1040px; margin: 0 auto; }
-  .calc-cima { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 34px; align-items: stretch; }
-  .calc label, .calc legend { display: block; font-size: 17px; font-weight: 650; color: #fff; padding: 0; margin-bottom: 4px; }
-  .calc .dica { font-size: 14px; color: var(--apagado); margin: 0 0 14px; }
-  .calc-num { display: flex; align-items: baseline; gap: 10px; color: var(--apagado); font-size: 15px; }
-  .calc input[type=number] { font: 700 28px/1.2 var(--fonte); color: #fff; width: 150px; padding: 8px 14px; border-radius: 13px; border: 1px solid var(--linha-2); background: rgba(255,255,255,.05); font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
-  .calc input[type=number]::-webkit-outer-spin-button, .calc input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .calc input:focus-visible { outline: 2px solid var(--ciano-2); outline-offset: 2px; }
-  .regua { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 14px 0 0; background: transparent; cursor: pointer; }
-  .regua::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, #8b5cf6 var(--pct, 50%), rgba(255,255,255,.13) var(--pct, 50%)); }
-  .regua::-moz-range-track { height: 8px; border-radius: 8px; background: rgba(255,255,255,.13); }
-  .regua::-moz-range-progress { height: 8px; border-radius: 8px; background: #8b5cf6; }
-  .regua::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(139,92,246,.4), 0 3px 10px rgba(0,0,0,.5); }
-  .regua::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(139,92,246,.4); }
-  .escala { display: flex; justify-content: space-between; font-size: 12px; color: var(--apagado); font-variant-numeric: tabular-nums; }
-  .contas { border: 0; padding: 0; margin: 26px 0 0; min-width: 0; }
-  .contas-linha { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
-  .contas button { width: 46px; height: 46px; border-radius: 13px; border: 1px solid var(--linha-2); background: rgba(255,255,255,.05); font-size: 22px; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s; }
-  .contas button:hover { background: rgba(255,255,255,.1); border-color: rgba(167,139,250,.6); }
-  .contas input[type=number] { width: 78px; text-align: center; font-size: 22px; padding: 8px; }
-  .resultado { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 26px 22px; border-radius: 20px; border: 1px solid rgba(167,139,250,.4); background: linear-gradient(180deg, rgba(139,92,246,.18), rgba(34,211,238,.05)); }
-  .nome-faixa { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--violeta-3); }
-  .valor { font-size: clamp(38px, 4.4vw, 52px); font-weight: 750; letter-spacing: -.035em; line-height: 1.2; color: #fff; white-space: nowrap; }
-  .valor small { font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--suave); }
-  .resultado .det { font-size: 14px; color: var(--suave); min-height: 1.5em; }
-  .resultado .btn { margin-top: 16px; width: 100%; }
-  .faixas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 30px; }
-  .faixa-preco { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; cursor: pointer; border: 1px solid var(--linha); background: rgba(255,255,255,.035); border-radius: 16px; padding: 14px 16px; transition: border-color .2s, background .2s, transform .2s; }
-  .faixa-preco:hover { border-color: var(--linha-2); transform: translateY(-2px); }
-  .faixa-preco[aria-pressed="true"] { border-color: rgba(167,139,250,.7); background: rgba(139,92,246,.18); }
-  .faixa-preco small { display: block; font-size: 13px; font-weight: 600; color: var(--suave); }
-  .faixa-preco b { display: block; font-size: 21px; font-weight: 700; color: #fff; letter-spacing: -.02em; line-height: 1.5; white-space: nowrap; }
-  .faixa-preco span { font-size: 13px; color: var(--apagado); white-space: nowrap; }
+  /* ---------- preços */
+  .tp { padding: 30px; margin-top: 18px; }
+  .tp-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 22px; }
+  .tp-topo p { margin: 0; font-size: 14.5px; color: var(--apagado); }
+  .tp-grade { columns: 3; column-gap: 34px; }
+  .tp-grupo { break-inside: avoid; margin: 0 0 26px; }
+  .tp table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  .tp caption { text-align: left; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ciano-2); padding-bottom: 4px; }
+  .tp th, .tp td { padding: 7px 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  .tp thead th { font-size: 11.5px; font-weight: 600; color: var(--apagado); text-align: right; white-space: nowrap; padding-left: 12px; }
+  .tp thead th:first-child { text-align: left; padding-left: 0; }
+  .tp tbody th { text-align: left; font-weight: 500; color: var(--suave); }
+  .tp td { text-align: right; white-space: nowrap; padding-left: 12px; color: #fff; font-weight: 600; }
+  .tp td + td { color: var(--apagado); font-weight: 500; }
+  .tp-nota { font-size: 13px; color: var(--apagado); margin: 8px 0 0; }
+  .tp-total { margin: 0; padding-top: 18px; border-top: 1px solid var(--linha-2); font-size: 16px; color: var(--suave); text-align: center; }
+  .tp-total b { color: #fff; }
+  .extras { margin-top: 18px; }
+  .extra { padding: 26px; }
+  .extra h3 { margin-bottom: 4px; }
+  .extra .fora { font-size: 13px; color: var(--apagado); margin: 0 0 10px; }
+  .extra ul { list-style: none; padding: 0; margin: 0; font-size: 15px; color: var(--suave); }
+  .extra li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+  .extra li b { color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .extra li small { color: var(--apagado); font-size: 12.5px; }
+  .extra .obs { font-size: 13.5px; color: var(--apagado); margin: 12px 0 0; }
+  .teste7 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 34px; padding: 30px; margin-top: 18px; border-color: rgba(167,139,250,.6); background: linear-gradient(180deg, rgba(139,92,246,.2), rgba(139,92,246,.05)); }
+  .teste7 > div { flex: 1 1 420px; }
+  .teste7 h3 { font-size: 22px; margin-bottom: 8px; }
+  .teste7 p { margin: 0; font-size: 16px; color: var(--suave); }
+  .precos-pe { max-width: 1040px; margin: 30px auto 0; text-align: center; font-size: 15.5px; color: var(--suave); }
+  .precos-pe p { margin: 0 0 10px; }
+  .precos-pe .rodape { font-size: 13.5px; color: var(--apagado); margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--linha); text-align: left; }
   .nq { white-space: nowrap; }
-  .inclui { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; color: var(--suave); }
-  .inclui li { display: flex; align-items: center; gap: 8px; }
-  .inclui .ic { width: 17px; height: 17px; color: var(--bom); stroke-width: 2.4; }
-  .calc .rodape { font-size: 13.5px; color: var(--apagado); margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--linha); }
 
   /* ---------- dúvidas */
   .faq { max-width: 860px; margin: 0 auto; }
@@ -476,6 +471,7 @@
     .duo, .duo.inv { grid-template-columns: 1fr; gap: 44px; }
     .duo.inv > :first-child { order: 0; }
     .grade4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tp-grade { columns: 2; }
     .grade3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .juntar { grid-template-columns: 1fr; }
     .fios { display: none; }
@@ -489,8 +485,6 @@
     .g-p { grid-template-columns: 1fr; gap: 22px; }
     .g-lista button { padding: 9px 14px; font-size: 14.5px; }
     .g-paineis { padding: 26px 22px; }
-    .calc-cima { grid-template-columns: 1fr; }
-    .faixas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rod { grid-template-columns: 1fr 1fr; }
     .rod > :first-child { grid-column: 1 / -1; }
     .fim-caixa { padding: 60px 22px; border-radius: 26px; }
@@ -532,7 +526,10 @@
     .ia-topo { padding: 14px 16px; }
     .ia-acoes li { padding: 14px; gap: 11px; }
     .ia-pe { padding: 14px 16px; }
-    .calc { padding: 22px 16px; }
+    .tp { padding: 22px 16px; }
+    .tp-grade { columns: 1; }
+    .teste7 { padding: 22px 18px; }
+    .teste7 .btn { width: 100%; }
     .faq summary { padding: 17px 18px; font-size: 16.5px; }
     .faq details p { padding: 0 18px 18px; font-size: 16px; }
     .secao { padding: 58px 0; }
@@ -573,8 +570,6 @@
     .zonas-leg + .est .trilho span:nth-child(1)::after { content: "vai faltar"; text-align: left; }
     .zonas-leg + .est .trilho span:nth-child(2)::after { content: "na medida"; }
     .zonas-leg + .est .trilho span:nth-child(3)::after { content: "sobrando"; text-align: right; }
-    .faixa-preco { padding: 13px 14px; }
-    .faixa-preco span { font-size: 12.5px; }
     .seg-pe .chip { border-radius: 16px; text-align: left; }
     .fim-caixa .nota .pt-meio { display: none; }
     .fim-caixa .nota .nq { display: block; }
@@ -639,7 +634,7 @@
       <a href="#ia">A IA</a>
       <a href="#seguranca">Segurança</a>
       <a href="#comecar">Como começar</a>
-      <a href="#planos">Planos</a>
+      <a href="#precos">Preços</a>
       <a href="#faq">Dúvidas</a>
     </nav>
     <div class="acoes">
@@ -1067,8 +1062,9 @@
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Verificação em duas etapas</span>
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Cadastro só por convite</span>
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Feito pensando na LGPD: os dados são da sua empresa</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Pagamento na página do Asaas: o ECI não vê o seu cartão</span>
       </div>
-      <p class="seg-link" data-r><a href="privacidade.html">Ler a política de privacidade</a></p>
+      <p class="seg-link" data-r><a href="seguranca.html">Ver a página de segurança</a> · <a href="privacidade.html">Ler a política de privacidade</a></p>
     </div>
   </section>
 
@@ -1103,49 +1099,181 @@
     </div>
   </section>
 
-  <!-- ====================== planos ====================== -->
-  <section class="secao faixa" id="planos">
+  <!-- ====================== preços ====================== -->
+  <section class="secao faixa" id="precos">
     <div class="wrap">
       <div class="cab centro" data-r>
-        <span class="olho">Planos</span>
-        <h2>Você paga pelo tamanho da sua operação.</h2>
-        <p class="sub">Cada conta do Mercado Livre ou da Shopee paga pela faixa de vendas dela. Duas contas, duas vezes o preço. Arraste e veja o seu caso.</p>
+        <span class="olho">Preços</span>
+        <h2>Pague só o que usar.</h2>
+        <p class="sub">Sem plano e sem mensalidade. A base do ECI é grátis. Você põe crédito na carteira e liga só as funções que quiser: cada uma cobra por dia ligado.</p>
       </div>
-      <div class="cartao calc" data-r>
-        <div class="calc-cima">
-          <div>
-            <label for="vendas">Quantas vendas por mês faz cada conta?</label>
-            <p class="dica">Se tiver mais de uma conta, use a média.</p>
-            <div class="calc-num"><input id="vendas" type="number" inputmode="numeric" min="0" step="1" value="1000"> vendas por mês</div>
-            <input id="regua" class="regua" type="range" min="0" max="1000" step="1" value="667" aria-label="Vendas por mês, por conta">
-            <div class="escala" aria-hidden="true"><span>10</span><span>100</span><span>1.000</span><span>10.000</span></div>
-            <fieldset class="contas">
-              <legend>Quantas contas você tem?</legend>
-              <div class="contas-linha"><button type="button" id="menos" aria-label="Uma conta a menos">−</button><input id="contas-n" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" aria-label="Número de contas"><button type="button" id="mais" aria-label="Uma conta a mais">+</button></div>
-            </fieldset>
+      <div class="grade4">
+        <div class="cartao luz mini" data-r>
+          <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg></span>
+          <h3>A base é grátis</h3>
+          <p>Painel, vendas, lucro por produto e financeiro, com 2 contas de marketplace, 1 usuário e até 1.000 pedidos por mês. As vendas são lidas a cada 6 horas. Não precisa de saldo e não tem prazo.</p>
+        </div>
+        <div class="cartao luz mini" data-r style="--d:1">
+          <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-banco"/></svg></span>
+          <h3>Uma carteira, sem mensalidade</h3>
+          <p>Você recarrega em reais, por Pix, boleto ou cartão, na página do Asaas. O saldo não vence.</p>
+        </div>
+        <div class="cartao luz mini" data-r style="--d:2">
+          <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-pulso"/></svg></span>
+          <h3>Cada função cobra por dia</h3>
+          <p>Cada função tem um preço por mês. Ligada, ela cobra a diária (o preço do mês dividido por 30) só nos dias em que ficou ligada. Você liga e desliga quando quiser.</p>
+        </div>
+        <div class="cartao luz mini" data-r style="--d:3">
+          <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg></span>
+          <h3>Teto de R$ 297 por mês</h3>
+          <p>Somadas, as funções nunca passam de R$ 9,90 por dia nem de R$ 297 no mês. Passou disso, o resto do dia (ou do mês) sai de graça: com as funções no teto todo dia, o 31º dia do mês não é cobrado. A IA e a capacidade extra ficam fora do teto.</p>
+        </div>
+      </div>
+      <!-- Os preços vêm de docs/COBRANCA.md (data-mes, em reais; data-dia = mês ÷ 30, arredondado para cima no centavo).
+           Mudou lá, mude aqui: testes/seguranca_site_test.py confere função por função. -->
+      <div class="cartao tp" data-r id="tabela-precos">
+        <div class="tp-topo"><h3>Preço de cada função</h3><p>O valor por mês e, ao lado, quanto sai por dia ligado.</p></div>
+        <div class="tp-grade">
+          <div class="tp-grupo" data-grupo="Iscas">
+            <table>
+              <caption>Alertas completos</caption>
+              <thead><tr><th scope="col">Função</th><th scope="col">por mês</th><th scope="col">por dia</th></tr></thead>
+              <tbody>
+                <tr data-funcao="dinheiro_volta" data-mes="29" data-dia="0.97"><th scope="row">Dinheiro de volta, pedido por pedido, com a prova</th><td>R$ 29</td><td>R$ 0,97</td></tr>
+                <tr data-funcao="escudo" data-mes="19" data-dia="0.64"><th scope="row">Escudo de penalidades, com a hora limite de cada pedido</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="quedas" data-mes="19" data-dia="0.64"><th scope="row">Detetive de quedas, com a causa de cada queda</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="resumo_dia" data-mes="9" data-dia="0.30"><th scope="row">Resumo do dia inteiro, com o placar</th><td>R$ 9</td><td>R$ 0,30</td></tr>
+              </tbody>
+            </table>
+            <p class="tp-nota">Na base grátis estas telas mostram só o total. Ligadas, mostram tudo.</p>
           </div>
-          <div class="resultado" aria-live="polite">
-            <div class="nome-faixa" id="nome-faixa">Faixa Consolidada</div>
-            <div class="valor"><span id="valor">R$ 119,90</span><small>/mês</small></div>
-            <div class="det" id="por-conta">1 conta</div>
-            <div class="det" id="por-venda">R$ 0,12 por venda</div>
-            <a target="_blank" rel="noopener" class="btn pri" id="entrar" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20entrar%20na%20lista%20de%20fundadores%20do%20ECI.">Entrar na lista de fundadores</a>
+          <div class="tp-grupo" data-grupo="Vendas e caixa">
+            <table>
+              <caption>Vendas e caixa</caption>
+              <thead><tr><th scope="col">Função</th><th scope="col">por mês</th><th scope="col">por dia</th></tr></thead>
+              <tbody>
+                <tr data-funcao="caixa" data-mes="12" data-dia="0.40"><th scope="row">Caixa e contas</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tp-grupo" data-grupo="Anúncios">
+            <table>
+              <caption>Anúncios</caption>
+              <thead><tr><th scope="col">Função</th><th scope="col">por mês</th><th scope="col">por dia</th></tr></thead>
+              <tbody>
+                <tr data-funcao="raiox_anuncios" data-mes="19" data-dia="0.64"><th scope="row">Raio-X dos anúncios</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="catalogo" data-mes="12" data-dia="0.40"><th scope="row">Catálogo e Full</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+                <tr data-funcao="qualidade" data-mes="12" data-dia="0.40"><th scope="row">Qualidade dos anúncios</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+                <tr data-funcao="ml_ao_vivo" data-mes="9" data-dia="0.30"><th scope="row">Mercado Livre ao vivo</th><td>R$ 9</td><td>R$ 0,30</td></tr>
+                <tr data-funcao="shopee_ao_vivo" data-mes="9" data-dia="0.30"><th scope="row">Shopee ao vivo</th><td>R$ 9</td><td>R$ 0,30</td></tr>
+                <tr data-funcao="divergencias" data-mes="9" data-dia="0.30"><th scope="row">Divergências entre contas</th><td>R$ 9</td><td>R$ 0,30</td></tr>
+                <tr data-funcao="kits" data-mes="5" data-dia="0.17"><th scope="row">Kits</th><td>R$ 5</td><td>R$ 0,17</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tp-grupo" data-grupo="Preços">
+            <table>
+              <caption>Preços</caption>
+              <thead><tr><th scope="col">Função</th><th scope="col">por mês</th><th scope="col">por dia</th></tr></thead>
+              <tbody>
+                <tr data-funcao="precos" data-mes="29" data-dia="0.97"><th scope="row">Preços e concorrência</th><td>R$ 29</td><td>R$ 0,97</td></tr>
+                <tr data-funcao="piso_preco" data-mes="19" data-dia="0.64"><th scope="row">Piso de preço</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="corrida_precos" data-mes="19" data-dia="0.64"><th scope="row">Corrida de preços</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="promo_margem" data-mes="12" data-dia="0.40"><th scope="row">Margem antes da promoção</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+                <tr data-funcao="ofertas_mkt" data-mes="12" data-dia="0.40"><th scope="row">Ofertas dos marketplaces</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+                <tr data-funcao="impulso" data-mes="12" data-dia="0.40"><th scope="row">Impulsionar vendas</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tp-grupo" data-grupo="Estoque">
+            <table>
+              <caption>Estoque</caption>
+              <thead><tr><th scope="col">Função</th><th scope="col">por mês</th><th scope="col">por dia</th></tr></thead>
+              <tbody>
+                <tr data-funcao="estoque" data-mes="29" data-dia="0.97"><th scope="row">Controle de estoque</th><td>R$ 29</td><td>R$ 0,97</td></tr>
+                <tr data-funcao="comprar_vender" data-mes="19" data-dia="0.64"><th scope="row">Comprar para vender mais</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="reposicao_full" data-mes="19" data-dia="0.64"><th scope="row">Reposição no Full</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="pedidos_compra" data-mes="12" data-dia="0.40"><th scope="row">Pedidos de compra</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+                <tr data-funcao="avisos_estoque" data-mes="9" data-dia="0.30"><th scope="row">Avisos de estoque</th><td>R$ 9</td><td>R$ 0,30</td></tr>
+                <tr data-funcao="mapeamento" data-mes="9" data-dia="0.30"><th scope="row">Mapeamento de SKU e kits</th><td>R$ 9</td><td>R$ 0,30</td></tr>
+                <tr data-funcao="ponte_upseller" data-mes="9" data-dia="0.30"><th scope="row">Ponte com o UpSeller</th><td>R$ 9</td><td>R$ 0,30</td></tr>
+                <tr data-funcao="fornecedores" data-mes="5" data-dia="0.17"><th scope="row">Fornecedores</th><td>R$ 5</td><td>R$ 0,17</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tp-grupo" data-grupo="Inteligência">
+            <table>
+              <caption>Inteligência</caption>
+              <thead><tr><th scope="col">Função</th><th scope="col">por mês</th><th scope="col">por dia</th></tr></thead>
+              <tbody>
+                <tr data-funcao="estudo" data-mes="39" data-dia="1.30"><th scope="row">Estudo de mercado</th><td>R$ 39</td><td>R$ 1,30</td></tr>
+                <tr data-funcao="oportunidades" data-mes="19" data-dia="0.64"><th scope="row">Oportunidades</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="ranqueamento" data-mes="19" data-dia="0.64"><th scope="row">Categorias e ranqueamento</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="perdidas" data-mes="12" data-dia="0.40"><th scope="row">Vendas perdidas</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+                <tr data-funcao="decisoes" data-mes="12" data-dia="0.40"><th scope="row">Decisões e tarefas</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+                <tr data-funcao="datas_fortes" data-mes="9" data-dia="0.30"><th scope="row">Plano para datas fortes</th><td>R$ 9</td><td>R$ 0,30</td></tr>
+                <tr data-funcao="acompanhamento" data-mes="9" data-dia="0.30"><th scope="row">Acompanhamento do cenário</th><td>R$ 9</td><td>R$ 0,30</td></tr>
+                <tr data-funcao="melhor_mes" data-mes="5" data-dia="0.17"><th scope="row">Melhor mês</th><td>R$ 5</td><td>R$ 0,17</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tp-grupo" data-grupo="Atendimento e Ads">
+            <table>
+              <caption>Atendimento e Ads</caption>
+              <thead><tr><th scope="col">Função</th><th scope="col">por mês</th><th scope="col">por dia</th></tr></thead>
+              <tbody>
+                <tr data-funcao="ads" data-mes="19" data-dia="0.64"><th scope="row">Anúncios pagos</th><td>R$ 19</td><td>R$ 0,64</td></tr>
+                <tr data-funcao="atendimento" data-mes="12" data-dia="0.40"><th scope="row">Perguntas e mensagens</th><td>R$ 12</td><td>R$ 0,40</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
-        <!-- Os preços ficam aqui (data-preco); o script no fim da página lê daqui. -->
-        <div class="faixas">
-          <button type="button" class="faixa-preco" data-nome="Começando" data-ate="200" data-preco="39.90" data-exemplo="100"><small>Começando</small><b>R$ 39,90</b><span>até 200 vendas/mês</span></button>
-          <button type="button" class="faixa-preco" data-nome="Crescendo" data-ate="700" data-preco="69.90" data-exemplo="500"><small>Crescendo</small><b>R$ 69,90</b><span>201 a 700</span></button>
-          <button type="button" class="faixa-preco" data-nome="Consolidada" data-ate="2000" data-preco="119.90" data-exemplo="1500"><small>Consolidada</small><b>R$ 119,90</b><span>701 a 2.000</span></button>
-          <button type="button" class="faixa-preco" data-nome="Escala" data-ate="5000" data-preco="179.90" data-exemplo="3500"><small>Escala</small><b>R$ 179,90</b><span>2.001 a 5.000</span></button>
+        <p class="tp-total">Todas as 36 funções ligadas somam R$ 532 por mês. Com o teto, você paga no máximo <b>R$ 297 por mês</b>.</p>
+      </div>
+      <div class="grade3 extras">
+        <div class="cartao extra" data-r id="capacidade-extra">
+          <h3>Capacidade extra</h3>
+          <p class="fora">Fora do teto. Só para quem passa da base grátis.</p>
+          <ul>
+            <li data-extra="conta_extra" data-mes="15"><span>Cada conta de marketplace além de 2</span><b>R$ 15 <small>por mês</small></b></li>
+            <li data-extra="usuario_extra" data-mes="9"><span>Cada usuário além de 1</span><b>R$ 9 <small>por mês</small></b></li>
+            <li data-extra="leitura_hora" data-mes="19"><span>Vendas lidas de hora em hora</span><b>R$ 19 <small>por mês</small></b></li>
+            <li data-extra="faixa_pedidos" data-mes="15"><span>Cada 1.000 pedidos no mês além de 1.000</span><b>R$ 15 <small>uma vez no mês</small></b></li>
+          </ul>
+          <p class="obs">As três primeiras também são cobradas por dia, como as funções.</p>
         </div>
-        <ul class="inclui">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Todas as suas contas no mesmo painel</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Mercado Livre e Shopee com a mesma tabela</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Lucro, estoque e oportunidades</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Exportação para Excel</li>
-        </ul>
-        <p class="rodape">Valores por conta, por mês. Acima de 5.000 vendas: R$ 179,90 + R$ 25,00 a cada 1.000 vendas (ou fração). Os agentes de IA são módulos opcionais, combinados à parte. Estamos abrindo vagas para as primeiras lojas, com condição de fundador. Nada é cobrado pelo site: você entra na lista e a gente chama no WhatsApp.</p>
+        <div class="cartao extra" data-r style="--d:1" id="ia-por-uso">
+          <h3>IA por uso</h3>
+          <p class="fora">Fora do teto. Só cobra quando a IA responde.</p>
+          <ul>
+            <li data-ia="agentes"><span>Análise de um agente de IA</span><b>R$ 3,00</b></li>
+            <li data-ia="pergunte"><span>Pergunta no Pergunte ao ECI</span><b>R$ 0,99</b></li>
+            <li data-ia="robo"><span>Resposta do robô de perguntas</span><b>R$ 1,50</b></li>
+            <li data-ia="gerador_anuncios"><span>Anúncio gerado <small>(em breve)</small></span><b>R$ 3,90</b></li>
+          </ul>
+          <p class="obs">Com a sua própria chave da Anthropic salva no app, a IA não gasta saldo.</p>
+        </div>
+        <div class="cartao extra" data-r style="--d:2" id="recarga">
+          <h3>Recarga e bônus</h3>
+          <p class="fora">De R$ 100, 200, 500 ou 1.000, ou outro valor de R$ 100 a R$ 5.000.</p>
+          <ul>
+            <li data-bonus="200"><span>A partir de R$ 200</span><b>+5% de crédito</b></li>
+            <li data-bonus="500"><span>A partir de R$ 500</span><b>+10% de crédito</b></li>
+            <li data-bonus="1000"><span>A partir de R$ 1.000</span><b>+15% de crédito</b></li>
+          </ul>
+          <p class="obs"><b>Fundador:</b> as 20 primeiras empresas que recarregarem ganham +30% em toda recarga, por 12 meses. Vale o maior bônus: os dois não somam.</p>
+        </div>
+      </div>
+      <div class="cartao teste7" data-r id="teste">
+        <div>
+          <h3>Teste grátis de 7 dias</h3>
+          <p>Toda empresa nova começa com todas as funções ligadas de graça por 7 dias, menos a IA e a capacidade extra, sem informar cartão. No fim, o ECI mostra quais funções você usou e quanto custa deixar só elas ligadas. Sem recarga, você continua na base grátis.</p>
+        </div>
+        <a class="btn pri" href="https://ecicore.tech">Testar 7 dias grátis</a>
+      </div>
+      <div class="precos-pe" data-r>
+        <p>Hoje o cadastro é por convite. Ainda não tem o seu? <a target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja.">Peça pelo WhatsApp</a>.</p>
+        <p class="rodape">Acabou o saldo? As funções pagas pausam, com os dados guardados, e voltam sozinhas depois da recarga. Nada é apagado. O pagamento é feito na página do Asaas (Pix, boleto ou cartão): o ECI não vê nem guarda os dados do seu cartão. <a href="seguranca.html">Veja como protegemos o ECI</a>.</p>
       </div>
     </div>
   </section>
@@ -1165,6 +1293,7 @@
         <details><summary>A IA pode inventar um número?</summary><p>Os números não saem da IA. Quem calcula é o sistema, com as suas vendas e os seus custos. A IA recebe os números prontos e só explica o que eles querem dizer e o que fazer.</p></details>
         <details><summary>Preciso informar o custo dos meus produtos?</summary><p>Sim, para ver o lucro de verdade. O marketplace não sabe quanto você pagou em cada produto. Você informa uma vez, por planilha ou enviando as notas de compra.</p></details>
         <details><summary>Alguém do ECI vê as minhas vendas?</summary><p>Não. Cada empresa tem o próprio banco de dados, e o ECI não tem tela para olhar os dados de um cliente. Veja a <a href="privacidade.html">política de privacidade</a>.</p></details>
+        <details><summary>Como é o pagamento? É seguro?</summary><p>Você paga na página do Asaas, instituição de pagamento autorizada pelo Banco Central, por Pix, boleto ou cartão. O ECI não vê nem guarda os dados do seu cartão, e o crédito entra na sua carteira quando o próprio Asaas confirma o pagamento. Os detalhes estão na <a href="seguranca.html">página de segurança</a>.</p></details>
         <details><summary>Funciona no celular?</summary><p>Sim. O ECI abre no navegador do celular, do tablet e do computador.</p></details>
         <details><summary>Tenho mais de uma conta. Funciona?</summary><p>Sim. Você vê cada conta separada e o total de todas juntas.</p></details>
         <details><summary>Posso ver antes de contratar?</summary><p>Sim. A <a href="index.html">demonstração</a> abre as telas com dados fictícios, sem cadastro.</p></details>
@@ -1202,7 +1331,7 @@
           <li><a href="#lucro">Lucro por produto</a></li>
           <li><a href="#estoque">Estoque</a></li>
           <li><a href="#ia">A IA que explica</a></li>
-          <li><a href="#planos">Planos</a></li>
+          <li><a href="#precos">Preços</a></li>
           <li><a href="#faq">Dúvidas</a></li>
         </ul>
       </div>
@@ -1213,6 +1342,7 @@
           <li><a href="mailto:rgrtec@gmail.com">rgrtec@gmail.com</a></li>
           <li><a href="https://ecicore.tech">Entrar no ECI</a></li>
           <li><a href="index.html">Demonstração</a></li>
+          <li><a href="seguranca.html">Segurança</a></li>
           <li><a href="privacidade.html">Privacidade</a></li>
         </ul>
       </div>
@@ -1543,45 +1673,6 @@
     addEventListener("scroll", function () { if (aberto) fechar(); }, { passive: true });
   })();
 
-  /* ---------- planos ---------- */
-  (function () {
-    var MIN = 10, MAX = 10000, EXTRA = 25, BLOCO = 1000;
-    var id = function (x) { return d.getElementById(x); };
-    var campo = id("vendas"), regua = id("regua"), campoContas = id("contas-n"), botoes = $$(".faixa-preco");
-    var faixas = botoes.map(function (b) { return { nome: b.dataset.nome, ate: +b.dataset.ate, preco: +b.dataset.preco }; });
-    // vendas = média por conta; o preço da faixa vale para cada conta, então o total é o preço vezes as contas
-    var vendas = 1000, contas = 1;
-    var real = function (v) { return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-    // régua em escala logarítmica: volumes pequenos também são fáceis de escolher
-    function daRegua(p) { var v = MIN * Math.pow(MAX / MIN, p / 1000), passo = v < 200 ? 5 : v < 1000 ? 10 : v < 5000 ? 50 : 100; return Math.round(v / passo) * passo; }
-    function paraRegua(v) { return Math.round(1000 * Math.log(Math.min(MAX, Math.max(MIN, v)) / MIN) / Math.log(MAX / MIN)); }
-    function mostrar() {
-      var i = 0, ultima = faixas.length - 1;
-      while (i < ultima && vendas > faixas[i].ate) i++;
-      var f = faixas[i], excede = Math.max(0, vendas - faixas[ultima].ate), preco = f.preco + Math.ceil(excede / BLOCO) * EXTRA, nome = f.nome + (excede ? " + adicional" : ""), total = preco * contas;
-      id("nome-faixa").textContent = "Faixa " + nome;
-      id("valor").textContent = real(total);
-      id("por-conta").textContent = contas === 1 ? "1 conta" : real(preco) + " por conta × " + contas + " contas";
-      id("por-venda").textContent = vendas > 0 ? (preco / vendas < 0.01 ? "menos de R$ 0,01 por venda" : real(preco / vendas) + " por venda") : "";
-      botoes.forEach(function (b, n) { b.setAttribute("aria-pressed", String(n === i)); });
-      if (d.activeElement !== campoContas) campoContas.value = contas;
-      var p = paraRegua(vendas);
-      regua.value = p; regua.style.setProperty("--pct", p / 10 + "%");
-      regua.setAttribute("aria-valuetext", inteiro(vendas) + " vendas por mês");
-      var texto = "Olá! Quero entrar na lista de fundadores do ECI. Faço cerca de " + inteiro(vendas) + " vendas/mês por conta, em " + contas + (contas === 1 ? " conta" : " contas")
-        + " (faixa " + nome + ", " + real(preco) + " por conta, " + real(total) + "/mês no total).";
-      id("entrar").href = "https://wa.me/5511963553111?text=" + encodeURIComponent(texto);
-    }
-    regua.addEventListener("input", function () { vendas = daRegua(+regua.value); campo.value = vendas; mostrar(); });
-    campo.addEventListener("input", function () { vendas = Math.min(1000000, Math.max(0, Math.floor(+campo.value || 0))); mostrar(); });
-    botoes.forEach(function (b) { b.addEventListener("click", function () { vendas = +b.dataset.exemplo; campo.value = vendas; mostrar(); }); });
-    var limitar = function (n) { return Math.min(50, Math.max(1, Math.floor(n) || 1)); };
-    id("menos").addEventListener("click", function () { contas = limitar(contas - 1); mostrar(); });
-    id("mais").addEventListener("click", function () { contas = limitar(contas + 1); mostrar(); });
-    campoContas.addEventListener("input", function () { if (campoContas.value !== "") { contas = limitar(+campoContas.value); mostrar(); } });
-    campoContas.addEventListener("blur", function () { campoContas.value = contas; });
-    campo.value = vendas; mostrar();
-  })();
   window.eciPronto = true;
 })();
 </script>

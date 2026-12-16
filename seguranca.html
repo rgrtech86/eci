@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070B16">
+<title>Segurança — E-Commerce Intelligence</title>
+<meta name="description" content="Como o ECI protege a sua conta, os dados da sua empresa e o seu pagamento. Só fatos que você mesmo pode conferir.">
+<link rel="icon" href="/simbolo.svg">
+<!-- Página parada, sem script. A MESMA cópia fica em frontend/public/ (app) e em site/ (site público):
+     mudou uma, copie para a outra. testes/seguranca_site_test.py confere as duas e o texto. -->
+<style>
+  @font-face { font-family: "Sora"; font-weight: 700; font-style: normal; font-display: swap; src: url(/fonts/sora-700.woff2) format("woff2"); }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16.5px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #dfe4f3; background: #070b16;
+    background-image: radial-gradient(900px 480px at 10% -10%, rgba(139,92,246,.22), transparent 60%), radial-gradient(700px 420px at 100% 0%, rgba(34,211,238,.12), transparent 55%); background-attachment: fixed; }
+  main { max-width: 860px; margin: 0 auto; padding: 26px 20px 70px; }
+  a { color: #c4b5fd; text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  :focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; border-radius: 6px; }
+  .topo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .marca { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: 700 22px/1 "Sora", system-ui, sans-serif; letter-spacing: .05em; }
+  .marca img { width: 38px; height: 38px; }
+  .marca small { display: block; margin-top: 5px; font: 600 9.5px/1 system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #98a2c0; }
+  .voltar { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #e6eaf5; padding: 8px 14px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; }
+  h1 { font: 700 clamp(30px, 5vw, 42px)/1.12 "Sora", system-ui, sans-serif; letter-spacing: -.03em; color: #fff; margin: 34px 0 10px; }
+  .lead { font-size: 18px; color: #c4cbe3; max-width: 40em; margin: 0 0 8px; }
+  .meta { color: #8b95b3; font-size: 14px; margin: 0 0 26px; }
+  .resumo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0 0 12px; }
+  .resumo li { margin: 0; display: flex; gap: 10px; align-items: flex-start; border: 1px solid rgba(52,211,153,.3); background: rgba(52,211,153,.07); border-radius: 14px; padding: 12px 14px; color: #d5f7e8; font-size: 15.5px; }
+  .resumo li::before { content: "✓"; color: #6ee7b7; font-weight: 800; }
+  section { border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); border-radius: 20px; padding: 22px 24px; margin-top: 18px; scroll-margin-top: 16px; }
+  h2 { font-size: 21px; line-height: 1.3; color: #fff; margin: 0 0 4px; }
+  .o-que { color: #98a2c0; font-size: 14.5px; margin: 0 0 12px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 7px 0; color: #c4cbe3; }
+  li b, p b { color: #fff; }
+  p { color: #c4cbe3; margin: 10px 0 0; }
+  .confira { border-left: 3px solid #22d3ee; background: rgba(34,211,238,.07); border-radius: 0 12px 12px 0; padding: 10px 14px; margin: 14px 0 0; font-size: 15px; color: #cfe9f3; }
+  .confira b { color: #a5f3fc; }
+  .franco { border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.06); }
+  code { background: #0d1324; border: 1px solid rgba(255,255,255,.12); border-radius: 7px; padding: 1px 6px; font-size: 14.5px; color: #a5f3fc; white-space: nowrap; }
+  footer { margin-top: 30px; color: #8b95b3; font-size: 14px; }
+  @media (max-width: 640px) { .resumo { grid-template-columns: 1fr; } section { padding: 18px 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <a class="marca" href="/" aria-label="ECI, E-Commerce Intelligence: voltar"><img src="/simbolo.svg" alt=""><span>ECI<small>E-Commerce Intelligence</small></span></a>
+    <a class="voltar" href="/">← Voltar</a>
+  </div>
+
+  <h1>Segurança no ECI</h1>
+  <p class="lead">O que protege a sua conta, os dados da sua empresa e o seu pagamento. Aqui só entra o que você mesmo pode conferir.</p>
+  <p class="meta">Vale para o ECI online, no endereço <b>https://ecicore.tech</b> · atualizado em 14/12/2026</p>
+
+  <ul class="resumo">
+    <li>Conexão criptografada (HTTPS) em todas as páginas</li>
+    <li>Cada empresa com o seu próprio banco de dados</li>
+    <li>Senha protegida e verificação em duas etapas</li>
+    <li>Pagamento na página do Asaas: o ECI não vê o seu cartão</li>
+  </ul>
+
+  <section id="conexao">
+    <h2>1. Conexão protegida</h2>
+    <p class="o-que">O que é: tudo o que vai e volta entre o seu aparelho e o ECI viaja embaralhado. Quem estiver no meio do caminho (o Wi-Fi de um café, por exemplo) não consegue ler.</p>
+    <ul>
+      <li><b>HTTPS em todas as páginas.</b> É o cadeado que aparece ao lado do endereço no navegador. Quem digita o endereço sem o "https" é levado sozinho para a versão protegida.</li>
+      <li><b>Certificado digital emitido pela Let's Encrypt</b>, uma autoridade certificadora aceita pelos principais navegadores. O certificado prova que você está falando com o ECI de verdade, e é renovado sozinho antes de vencer.</li>
+      <li><b>Só versões atuais da proteção</b> (TLS 1.2 e 1.3). As versões antigas, que já têm falhas conhecidas, são recusadas.</li>
+      <li><b>O navegador é instruído a usar sempre a conexão protegida</b> neste endereço, mesmo que alguém tente abrir a versão sem proteção.</li>
+    </ul>
+    <p class="confira"><b>Como conferir:</b> clique no cadeado ao lado do endereço e veja que o certificado foi emitido para <code>ecicore.tech</code>. Se quiser uma avaliação independente, o teste gratuito da Qualys SSL Labs (<a href="https://www.ssllabs.com/ssltest/analyze.html?d=ecicore.tech&amp;hideResults=on" rel="noopener noreferrer">ssllabs.com/ssltest</a>) deu <b>nota A+</b> a este endereço em 14/12/2026. Você pode repetir o teste quando quiser.</p>
+  </section>
+
+  <section id="conta">
+    <h2>2. A sua conta</h2>
+    <p class="o-que">O que é: as travas para só você (e quem você autorizar) entrar.</p>
+    <ul>
+      <li><b>A sua senha não fica guardada.</b> O ECI guarda só um resumo embaralhado dela, que não dá para desfazer. Nem a nossa equipe consegue ler a sua senha.</li>
+      <li><b>Verificação em duas etapas.</b> Além da senha, o ECI pede um código de 6 números gerado por um aplicativo no seu celular. Cada pessoa liga a sua em <b>Usuários → Sua conta</b>. Recomendamos ligar.</li>
+      <li><b>Tentativas de senha limitadas.</b> Depois de alguns erros seguidos, o ECI faz esperar cada vez mais antes de aceitar uma nova tentativa.</li>
+      <li><b>Cada pessoa com o seu acesso.</b> O administrador da empresa define o que cada um pode ver ou alterar. Ações como ligar a verificação em duas etapas, baixar ou apagar dados ficam no registro de segurança da empresa.</li>
+    </ul>
+  </section>
+
+  <section id="dados">
+    <h2>3. Os dados da sua empresa</h2>
+    <p class="o-que">O que é: vendas, custos e estoque são o segredo do seu negócio. O ECI foi montado para que só a sua empresa veja.</p>
+    <ul>
+      <li><b>Um banco de dados por empresa.</b> Os dados de cada empresa ficam separados. Uma empresa não vê os dados de outra.</li>
+      <li><b>Sem tela para a nossa equipe olhar os seus dados.</b> O painel da plataforma mostra só o cadastro e a carteira (nome da empresa, data do cadastro, situação, saldo e gasto), nunca vendas, custos ou estoque. O acesso técnico ao servidor é restrito à manutenção.</li>
+      <li><b>Sem a senha da sua loja.</b> A ligação com o Mercado Livre e a Shopee é feita pela autorização oficial de cada um. As chaves dessa autorização ficam cifradas no banco de dados, e você pode cancelar a autorização quando quiser.</li>
+      <li><b>Cópia de segurança todos os dias</b>, guardada por 14 dias.</li>
+      <li><b>Você manda nos seus dados.</b> O administrador da empresa pode baixar tudo ou encerrar a empresa e apagar tudo, direto no app.</li>
+    </ul>
+  </section>
+
+  <section id="pagamento">
+    <h2>4. Pagamento</h2>
+    <p class="o-que">O que é: como você põe crédito no ECI sem que os dados do seu cartão passem por nós.</p>
+    <ul>
+      <li><b>O pagamento é feito na página do Asaas</b>, instituição de pagamento autorizada pelo Banco Central do Brasil desde 2021. Lá você escolhe Pix, boleto ou cartão.</li>
+      <li><b>O ECI não vê, não recebe e não guarda os dados do seu cartão.</b> Eles são digitados direto na página do Asaas.</li>
+      <li><b>O crédito só entra na sua carteira quando o próprio Asaas confirma o pagamento.</b> O ECI confere a confirmação com o Asaas antes de creditar.</li>
+      <li><b>Cada empresa vê só a própria carteira.</b></li>
+    </ul>
+    <p class="confira"><b>Como conferir:</b> na hora de pagar, olhe o endereço do navegador. Ele precisa mostrar o cadeado e terminar em <code>asaas.com</code>. O ECI não pede o número do seu cartão.</p>
+  </section>
+
+  <section id="privacidade">
+    <h2>5. Privacidade e LGPD</h2>
+    <p class="o-que">O que é: as regras sobre o que guardamos, para quê e por quanto tempo.</p>
+    <ul>
+      <li>Os dados são da sua empresa. Não vendemos dados e não mostramos anúncios.</li>
+      <li>O que tratamos, para quê e os seus direitos pela Lei Geral de Proteção de Dados estão na <a href="https://ecicore.tech/privacidade.html">Política de Privacidade</a>.</li>
+    </ul>
+  </section>
+
+  <section id="selos" class="franco">
+    <h2>6. O que não prometemos</h2>
+    <p class="o-que">O que é: uma conversa franca sobre selos e promessas.</p>
+    <ul>
+      <li><b>Nenhum sistema ligado à internet é livre de risco.</b> Por isso não usamos promessas absolutas. Preferimos mostrar o que fazemos e como você confere.</li>
+      <li><b>Não exibimos selos comprados.</b> Um selo colado na página não muda a segurança dela. O que vale é o cadeado do navegador, o certificado e as práticas descritas aqui.</li>
+    </ul>
+  </section>
+
+  <section id="relatar">
+    <h2>7. Achou uma falha? Avise a gente</h2>
+    <p class="o-que">O que é: o caminho para quem encontrou um problema de segurança no ECI.</p>
+    <ul>
+      <li>Escreva para o contato indicado na seção 1 da <a href="https://ecicore.tech/privacidade.html">Política de Privacidade</a>, com o assunto <b>"Segurança"</b>.</li>
+      <li>Conte o que você viu e como repetir. Não envie senhas nem dados de outras pessoas.</li>
+      <li>Pedimos que nos avise antes de divulgar, para dar tempo de corrigir. Quem relata de boa-fé, sem acessar dados de terceiros e sem derrubar o serviço, tem o nosso agradecimento.</li>
+      <li>Para ferramentas e pesquisadores: <a href="https://ecicore.tech/.well-known/security.txt">ecicore.tech/.well-known/security.txt</a>.</li>
+    </ul>
+  </section>
+
+  <footer>E-Commerce Intelligence · RGRTECH © 2026 · <a href="https://ecicore.tech/privacidade.html">Política de Privacidade</a></footer>
+</main>
+</body>
+</html>
