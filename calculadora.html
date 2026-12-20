@@ -75,7 +75,13 @@
   .marca .nome { display: flex; flex-direction: column; gap: 4px; }
   .marca b { font: 700 26px/1 var(--titulo); letter-spacing: .06em; }
   .marca .marca-sub { font-size: 8px; font-weight: 600; line-height: 1; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #a3acc9; }
-  .topo .acoes { display: flex; gap: 10px; margin-left: auto; }
+  .topo nav { display: flex; gap: 26px; margin-left: auto; }
+  .topo nav a { color: var(--suave); text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 8px 0; transition: color .2s; }
+  .topo nav a:hover, .topo nav a[aria-current="page"] { color: #fff; }
+  .topo nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--marca-2, #22d3ee); }
+  .topo .acoes { display: flex; gap: 10px; }
+  @media (max-width: 1220px) { .topo nav { display: none; } .topo .acoes { margin-left: auto; } }
+  @media (min-width: 1221px) and (max-width: 1320px) { .topo nav { gap: 20px; } }
 
   /* cabeça */
   .cabeca { padding: 46px 0 30px; text-align: center; }
@@ -245,9 +251,20 @@
       <svg aria-hidden="true"><use href="#eci"/></svg>
       <span class="nome"><b>ECI</b><span class="marca-sub">E-Commerce Intelligence</span></span>
     </a>
+    <!-- o mesmo menu da página de vendas (pedido do Maikon, 20/12): quem chega na calculadora não perde o caminho -->
+    <nav aria-label="Seções do site">
+      <a href="vendas.html#lucro">Lucro</a>
+      <a href="vendas.html#estoque">Estoque</a>
+      <a href="vendas.html#ia">A IA</a>
+      <a href="vendas.html#seguranca">Segurança</a>
+      <a href="vendas.html#comecar">Como começar</a>
+      <a href="vendas.html#precos">Preços</a>
+      <a href="calculadora.html" aria-current="page">Calculadora</a>
+      <a href="vendas.html#faq">Dúvidas</a>
+    </nav>
     <div class="acoes">
       <a class="btn sec peq" href="https://ecicore.tech">Entrar</a>
-      <a class="btn pri peq so-grande" href="vendas.html#comecar">Conheça o ECI</a>
+      <a class="btn pri peq so-grande" target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja.">Quero testar</a>
     </div>
   </div>
 </header>
