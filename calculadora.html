@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://www.ecisolution.com.br/calculadora.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<title>Calculadora de lucro Mercado Livre e Shopee 2026: taxa, frete e quanto sobra</title>
+<meta name="description" content="Calculadora grátis de lucro para Mercado Livre e Shopee 2026: informe preço, custo, frete e imposto e veja lado a lado a taxa Shopee, a taxa Mercado Livre (Clássico e Premium), quanto sobra e a margem. Sem cadastro.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Quanto sobra da sua venda? Calculadora grátis Mercado Livre × Shopee">
+<meta property="og:description" content="Taxa, tarifa fixa, frete e imposto dos dois marketplaces lado a lado. Grátis e sem cadastro.">
+<meta property="og:url" content="https://www.ecisolution.com.br/calculadora.html">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/calculadora.js" defer></script>
+<style>
+  @font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url(fonts/inter-var.woff2) format("woff2"); }
+  @font-face { font-family: "Sora"; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/sora-700.woff2) format("woff2"); }
+
+  :root {
+    color-scheme: dark;
+    --fundo: #070b16; --painel: #0d1324; --painel-2: #111a31;
+    --linha: rgba(255,255,255,.09); --linha-2: rgba(255,255,255,.16);
+    --tinta: #eef1fa; --suave: #c4cbe3; --apagado: #98a2c0;
+    --violeta: #8b5cf6; --violeta-2: #a78bfa; --violeta-3: #c4b5fd;
+    --ciano: #22d3ee; --ciano-2: #67e8f9;
+    --bom: #34d399; --bom-2: #6ee7b7; --atencao: #fbbf24; --ruim: #fb7185;
+    --serie-1: #8b6cf6; --serie-2: #14b0cc;   /* Mercado Livre e Shopee (o mesmo par da página de vendas) */
+    --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --titulo: "Sora", "Inter", system-ui, sans-serif;
+    --suavizar: cubic-bezier(.2,.7,.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { position: relative; margin: 0; background: var(--fundo); color: var(--tinta); font: 400 17px/1.6 var(--fonte); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body::before { content: ""; position: absolute; inset: 0 0 auto; height: 1000px; z-index: -1; pointer-events: none; background:
+    radial-gradient(1100px 620px at 10% -6%, rgba(139,92,246,.24), transparent 62%),
+    radial-gradient(900px 560px at 100% 0%, rgba(34,211,238,.11), transparent 58%); }
+  ::selection { background: rgba(139,92,246,.45); }
+  img, svg { display: block; max-width: 100%; }
+  a { color: var(--violeta-3); text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  button, input { font: inherit; color: inherit; }
+  p { margin: 0 0 14px; text-wrap: pretty; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  h1, h2 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.035em; color: #fff; }
+  h1 { font-size: clamp(34px, 4vw, 56px); line-height: 1.06; }
+  h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.1; }
+  :focus-visible { outline: 2px solid var(--ciano-2); outline-offset: 3px; border-radius: 6px; }
+  .pular { position: absolute; left: 16px; top: -60px; z-index: 100; background: #fff; color: #111; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+  .pular:focus { top: 12px; }
+  .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .grad { background: linear-gradient(110deg, #c4b5fd, #67e8f9 55%, #6ee7b7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* botões */
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; border: 1px solid transparent; font-weight: 650; font-size: 16px; line-height: 1.2; text-decoration: none; cursor: pointer; overflow: hidden; transition: transform .2s var(--suavizar), box-shadow .25s, border-color .2s, background .2s; }
+  .btn .ic { width: 19px; height: 19px; }
+  .btn.pri { color: #fff; background: linear-gradient(135deg, #7c3aed, #4f46e5); box-shadow: 0 12px 34px -12px rgba(124,58,237,.9), inset 0 1px 0 rgba(255,255,255,.22); }
+  .btn.pri:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 18px 44px -12px rgba(124,58,237,1), inset 0 1px 0 rgba(255,255,255,.3); }
+  .btn.sec { color: var(--tinta); background: rgba(255,255,255,.05); border-color: var(--linha-2); }
+  .btn.sec:hover { color: #fff; background: rgba(255,255,255,.09); border-color: rgba(167,139,250,.6); transform: translateY(-2px); }
+  .btn.peq { min-height: 42px; padding: 0 16px; font-size: 14.5px; border-radius: 12px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* topo */
+  .topo { position: sticky; top: 0; z-index: 50; background: rgba(7,11,22,.8); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--linha); }
+  .topo .wrap { display: flex; align-items: center; gap: 28px; height: 70px; }
+  .marca { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
+  .marca svg { width: 38px; height: 38px; }
+  .marca .nome { display: flex; flex-direction: column; gap: 4px; }
+  .marca b { font: 700 26px/1 var(--titulo); letter-spacing: .06em; }
+  .marca .marca-sub { font-size: 8px; font-weight: 600; line-height: 1; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #a3acc9; }
+  .topo .acoes { display: flex; gap: 10px; margin-left: auto; }
+
+  /* cabeça */
+  .cabeca { padding: 46px 0 30px; text-align: center; }
+  .pilula { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 12px; border-radius: 999px; border: 1px solid rgba(167,139,250,.35); background: rgba(139,92,246,.1); color: #ddd6fe; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+  .pilula i { width: 7px; height: 7px; border-radius: 50%; background: var(--bom); box-shadow: 0 0 0 4px rgba(52,211,153,.18); flex: none; }
+  .cabeca h1 { margin: 20px auto 14px; max-width: 16em; }
+  .cabeca .lead { font-size: clamp(17px, 1.4vw, 19.5px); color: var(--suave); max-width: 34em; margin: 0 auto; }
+  .selos { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 14px; color: var(--suave); }
+  .selos li { display: flex; align-items: center; gap: 7px; }
+  .selos .ic { width: 16px; height: 16px; color: var(--bom); stroke-width: 2.4; }
+
+  /* calculadora */
+  .calc { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 22px; align-items: start; padding-bottom: 20px; }
+  .caixa { border: 1px solid var(--linha); background: linear-gradient(180deg, #0e152a, #0a1020); border-radius: 24px; padding: 22px; box-shadow: 0 40px 100px -50px rgba(124,58,237,.6); }
+  .caixa h2.tit { font: 700 13px/1.2 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--ciano-2); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  .caixa h2.tit::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--violeta-2), var(--ciano)); }
+  .bloco + .bloco { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha); }
+  .bloco-tit { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 650; color: #fff; margin-bottom: 10px; }
+  .lk { display: inline-block; width: 14px; height: 4px; border-radius: 3px; flex: none; }
+  .lk.s1 { background: var(--serie-1); } .lk.s2 { background: var(--serie-2); }
+  .campo { display: block; margin-bottom: 12px; transition: opacity .2s; }
+  .campo.apagado { opacity: .45; }
+  .rot { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--suave); margin-bottom: 5px; }
+  .rot .opc { font-weight: 500; color: var(--apagado); }
+  .entrada { display: flex; align-items: center; border: 1px solid var(--linha-2); background: rgba(255,255,255,.04); border-radius: 12px; transition: border-color .2s, background .2s; }
+  .entrada:focus-within { border-color: rgba(103,232,249,.7); background: rgba(255,255,255,.07); }
+  .entrada span { padding: 0 0 0 13px; font-size: 15px; font-weight: 600; color: var(--apagado); }
+  .entrada span.fim { padding: 0 13px 0 0; }
+  .entrada input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; outline: none; padding: 0 13px 0 8px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; }
+  .entrada input::placeholder { color: #5f6a8a; font-weight: 500; }
+  .entrada input:disabled { cursor: not-allowed; }
+  .grande .entrada input { height: 54px; font-size: 22px; }
+  .dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .dupla > *, .grandes > * { min-width: 0; }
+  .mini-dica { display: block; font-size: 12px; color: var(--apagado); margin-top: 4px; }
+  .seg { display: flex; padding: 4px; gap: 2px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--linha); margin-bottom: 12px; }
+  .seg button { flex: 1; border: 0; background: none; padding: 8px 10px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: var(--apagado); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+  .seg button:hover { color: #fff; }
+  .seg button[aria-pressed="true"] { background: rgba(139,92,246,.28); color: #fff; box-shadow: inset 0 0 0 1px rgba(167,139,250,.45); }
+
+  /* "?" */
+  .dica { position: relative; display: inline-flex; }
+  button.q { width: 19px; height: 19px; border-radius: 50%; border: 1px solid rgba(103,232,249,.45); background: rgba(34,211,238,.08); color: var(--ciano-2); font-size: 11.5px; font-weight: 700; line-height: 1; padding: 0; cursor: pointer; display: inline-grid; place-items: center; }
+  button.q:hover, button.q[aria-expanded="true"] { background: rgba(34,211,238,.22); color: #fff; }
+  .balao { position: absolute; z-index: 40; top: 26px; left: -12px; width: min(300px, calc(100vw - 40px)); background: #1a2340; border: 1px solid rgba(103,232,249,.4); border-radius: 14px; padding: 12px 14px; box-shadow: 0 22px 50px -14px rgba(0,0,0,.8); font-size: 13.5px; font-weight: 400; line-height: 1.5; color: var(--suave); text-transform: none; letter-spacing: 0; }
+  .balao b { color: #fff; }
+  .balao.dir { left: auto; right: -12px; }
+
+  /* resultado */
+  .res-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+  #veredito { margin: 0; font-size: 16px; font-weight: 600; color: #fff; }
+  .regra-data { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--apagado); }
+  .canais { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .canal { position: relative; border: 1px solid var(--linha); background: rgba(255,255,255,.03); border-radius: 20px; padding: 18px 18px 14px; transition: border-color .3s, box-shadow .3s; }
+  .canal.vence { border-color: rgba(52,211,153,.45); box-shadow: 0 0 0 1px rgba(52,211,153,.2), 0 24px 60px -30px rgba(52,211,153,.5); }
+  .c-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .c-nome { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; color: #fff; }
+  .c-nome small { font-size: 12.5px; font-weight: 600; color: var(--apagado); }
+  .selo-vence { display: none; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #a7f3d0; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.4); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .selo-vence .ic { width: 13px; height: 13px; stroke-width: 2.6; }
+  .canal.vence .selo-vence { display: inline-flex; }
+  .sobra { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 10px 0 12px; }
+  .s-rot { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bom-2); }
+  .s-val { display: block; font: 700 clamp(30px, 3vw, 40px)/1.1 var(--titulo); letter-spacing: -.03em; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .s-marg { text-align: right; }
+  .s-marg .s-rot { color: var(--apagado); }
+  .s-marg b { display: block; font-size: 22px; font-weight: 700; color: var(--bom-2); font-variant-numeric: tabular-nums; }
+  .canal.prejuizo .s-val, .canal.prejuizo .s-marg b { color: var(--ruim); }
+  .canal.prejuizo .sobra .s-rot:first-child { color: var(--ruim); }
+  .barra { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.06); margin-bottom: 12px; }
+  .barra i { display: block; height: 100%; transition: width .35s var(--suavizar); }
+  .b-comissao { background: #a78bfa; } .b-fixa { background: #7c6ff0; } .b-frete { background: #38bdf8; } .b-imposto { background: #fbbf24; } .b-custo { background: #64748b; } .b-sobra { background: var(--bom); }
+  .linhas { list-style: none; margin: 0; padding: 0; }
+  .linhas li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px dashed rgba(255,255,255,.07); font-size: 14.5px; color: var(--suave); }
+  .linhas li:first-child { border-top: 0; }
+  .linhas .pt { display: inline-flex; align-items: center; gap: 8px; }
+  .linhas .pt i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+  .linhas small { font-size: 12px; color: var(--apagado); }
+  .linhas b { font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sem-frete { display: flex; align-items: center; gap: 7px; margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: #fde68a; }
+  .sem-frete .ic { width: 15px; height: 15px; color: var(--atencao); }
+  .vazio .canal { opacity: .55; }
+  .nota-regras { margin: 14px 0 0; font-size: 13px; color: var(--apagado); text-align: center; }
+  [hidden] { display: none !important; }
+
+  /* as regras usadas (referência rápida) */
+  .regras { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .regras h3 { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--apagado); margin: 0 0 8px; }
+  .regras table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .regras th, .regras td { padding: 6px 8px; text-align: left; border-top: 1px solid var(--linha); }
+  .regras th { font-weight: 500; color: var(--apagado); }
+  .regras td { font-weight: 600; color: #fff; text-align: right; white-space: nowrap; }
+  .regras tr.agora th, .regras tr.agora td { background: rgba(139,92,246,.16); }
+  .regras tr.agora th { color: #fff; border-radius: 8px 0 0 8px; }
+  .regras tr.agora td { border-radius: 0 8px 8px 0; }
+
+  /* celular: o resultado fica sempre à vista, embaixo */
+  .placar { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60; display: none; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: rgba(17,26,49,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--linha-2); box-shadow: 0 16px 40px -12px rgba(0,0,0,.8); text-decoration: none; color: var(--suave); font-size: 13px; }
+  .placar > span { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25; }
+  .placar b { font-size: 17px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .placar .lk { width: 10px; }
+  .placar .ic { width: 18px; height: 18px; color: var(--ciano-2); transform: rotate(90deg); }
+
+  /* chamada final */
+  .fim { padding: 64px 0 100px; }
+  .fim-caixa { position: relative; overflow: hidden; text-align: center; border-radius: 32px; padding: 64px 28px; border: 1px solid rgba(167,139,250,.35); background: radial-gradient(700px 320px at 50% 0%, rgba(139,92,246,.38), transparent 70%), radial-gradient(600px 300px at 80% 110%, rgba(34,211,238,.16), transparent 70%), #0d1324; }
+  .fim-caixa::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(60% 70% at 50% 30%, #000, transparent 80%); mask-image: radial-gradient(60% 70% at 50% 30%, #000, transparent 80%); }
+  .fim-caixa > * { position: relative; }
+  .fim-caixa h2 { max-width: 16em; margin: 0 auto; }
+  .fim-caixa p { font-size: 18px; color: var(--suave); max-width: 32em; margin: 18px auto 30px; text-wrap: balance; }
+  .fim-caixa .ctas { justify-content: center; }
+
+  footer { border-top: 1px solid var(--linha); padding: 34px 0 60px; font-size: 13.5px; color: var(--apagado); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer a { color: var(--suave); text-decoration: none; }
+  footer a:hover { color: #fff; text-decoration: underline; }
+
+  @media (max-width: 1080px) {
+    .calc { grid-template-columns: minmax(0, 1fr); }
+    .caixa.entradas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+    .caixa.entradas > h2.tit, .caixa.entradas > .bloco:first-of-type { grid-column: 1 / -1; }
+    .caixa.entradas > .bloco + .bloco { margin-top: 0; }
+    .caixa.entradas > .bloco:first-of-type .grandes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16.5px; }
+    .wrap { padding: 0 16px; }
+    .topo .wrap { height: 62px; gap: 12px; }
+    .marca svg { width: 34px; height: 34px; } .marca b { font-size: 23px; } .marca .marca-sub { font-size: 7.3px; letter-spacing: .14em; }
+    .so-grande { display: none !important; }
+    .cabeca { padding: 28px 0 22px; }
+    .caixa { padding: 16px; border-radius: 20px; }
+    .caixa.entradas { display: block; }
+    .caixa.entradas > .bloco + .bloco { margin-top: 18px; }
+    .caixa.entradas > .bloco:first-of-type .grandes { display: block; }
+    .canais, .regras { grid-template-columns: 1fr; }
+    .placar.ver { display: flex; }
+    footer { padding-bottom: 96px; }
+    .ctas .btn { width: 100%; }
+    .fim { padding: 40px 0 64px; }
+    .fim-caixa { padding: 44px 18px; border-radius: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#calc">Pular para a calculadora</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+    <linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+  </defs>
+  <symbol id="eci" viewBox="0 0 120 120"><path d="M33.24 89.72A40 40 0 1 1 90.64 34.29" fill="none" stroke="url(#gv)" stroke-width="14" stroke-linecap="round"/><path d="M97.59 73.68A40 40 0 0 1 46.32 97.59" fill="none" stroke="url(#gc)" stroke-width="14" stroke-linecap="round"/><circle cx="99.39" cy="53.06" r="8" fill="#22D3EE"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+  <symbol id="i-trofeu" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8.5 20h7"/></symbol>
+</svg>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="vendas.html" aria-label="ECI, E-Commerce Intelligence: página inicial">
+      <svg aria-hidden="true"><use href="#eci"/></svg>
+      <span class="nome"><b>ECI</b><span class="marca-sub">E-Commerce Intelligence</span></span>
+    </a>
+    <div class="acoes">
+      <a class="btn sec peq" href="https://ecicore.tech">Entrar</a>
+      <a class="btn pri peq so-grande" href="vendas.html#comecar">Conheça o ECI</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="cabeca">
+    <div class="wrap">
+      <span class="pilula"><i></i>Calculadora grátis · sem cadastro</span>
+      <h1>Quanto <span class="grad">sobra</span> da sua venda?</h1>
+      <p class="lead">Mercado Livre e Shopee lado a lado: taxa, tarifa fixa, frete, imposto e o que fica no seu bolso.</p>
+      <ul class="selos">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Na hora</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Nada sai do seu aparelho</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Regras de dez/2026</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <form class="calc" id="calc" autocomplete="off" novalidate>
+      <!-- ============ o que a pessoa informa -->
+      <div class="caixa entradas">
+        <h2 class="tit">Seu produto</h2>
+
+        <div class="bloco">
+          <div class="grandes">
+            <label class="campo grande">
+              <span class="rot">Preço de venda</span>
+              <span class="entrada"><span>R$</span><input id="f-preco" data-reais inputmode="decimal" placeholder="0,00" value="89,90" aria-label="Preço de venda em reais"></span>
+            </label>
+            <label class="campo grande">
+              <span class="rot">Custo do produto</span>
+              <span class="entrada"><span>R$</span><input id="f-custo" data-reais inputmode="decimal" placeholder="0,00" value="35,00" aria-label="Custo do produto em reais"></span>
+            </label>
+            <div class="campo grande">
+              <span class="rot"><label for="f-imposto">Imposto</label> <span class="opc">(opcional)</span>
+                <span class="dica"><button type="button" class="q" aria-expanded="false" aria-controls="d-imposto" aria-label="O que é o imposto">?</button>
+                  <span class="balao" id="d-imposto" role="note" hidden><b>Alíquota do Simples (ou a sua).</b> Entra como % do preço de venda, igual nos dois marketplaces. Em branco = sem imposto.</span></span>
+              </span>
+              <span class="entrada"><input id="f-imposto" inputmode="decimal" placeholder="ex.: 6" aria-label="Imposto em porcentagem do preço"><span class="fim">%</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <div class="bloco-tit"><span class="lk s1"></span>Mercado Livre</div>
+          <div class="seg" id="op-ml" role="group" aria-label="Tipo de anúncio no Mercado Livre">
+            <button type="button" data-op="Clássico" aria-pressed="true">Clássico</button>
+            <button type="button" data-op="Premium" aria-pressed="false">Premium</button>
+          </div>
+          <div class="dupla">
+            <div class="campo">
+              <span class="rot"><label for="f-ml-pct">Comissão</label>
+                <span class="dica"><button type="button" class="q" aria-expanded="false" aria-controls="d-ml-pct" aria-label="Sobre a comissão do Mercado Livre">?</button>
+                  <span class="balao" id="d-ml-pct" role="note" hidden><b>Muda por categoria.</b> Clássico fica entre cerca de 10% e 14%; Premium, entre 15% e 19%. Usamos o mais alto (14% e 19%) para não prometer lucro a mais. Sabe a sua? Digite aqui.</span></span>
+              </span>
+              <span class="entrada"><input id="f-ml-pct" inputmode="decimal" placeholder="14" aria-label="Comissão do Mercado Livre em porcentagem"><span class="fim">%</span></span>
+            </div>
+            <div class="campo" id="campo-ml-fixa">
+              <span class="rot"><label for="f-ml-fixa">Tarifa fixa</label>
+                <span class="dica"><button type="button" class="q" aria-expanded="false" aria-controls="d-ml-fixa" aria-label="Sobre a tarifa fixa do Mercado Livre">?</button>
+                  <span class="balao dir" id="d-ml-fixa" role="note" hidden><b>Só abaixo de R$ 79, por unidade.</b> Desde 02/03/2026 o valor muda com o peso e o tamanho do pacote. Preenchemos com o de um item leve (até 0,3 kg): R$ 5,65 até R$ 18,99; R$ 6,55 até R$ 48,99; R$ 7,75 até R$ 78,99. Mais pesado? Pegue o valor no Simulador de Custos do Mercado Livre e digite aqui.</span></span>
+              </span>
+              <span class="entrada"><span>R$</span><input id="f-ml-fixa" data-reais inputmode="decimal" placeholder="0,00" aria-label="Tarifa fixa do Mercado Livre em reais"></span>
+            </div>
+          </div>
+          <div class="campo" id="campo-ml-frete">
+            <span class="rot"><label for="f-ml-frete">Frete que você paga</label>
+              <span class="dica"><button type="button" class="q" aria-expanded="false" aria-controls="d-ml-frete" aria-label="Sobre o frete do Mercado Livre">?</button>
+                <span class="balao" id="d-ml-frete" role="note" hidden><b>A partir de R$ 79 o frete grátis é obrigatório</b> e quem paga é você. O valor depende do peso, do tamanho e da sua reputação: veja quanto o Mercado Livre cobra no anúncio ou no Simulador de Custos. Abaixo de R$ 79, o comprador paga o frete.</span></span>
+            </span>
+            <span class="entrada"><span>R$</span><input id="f-ml-frete" data-reais inputmode="decimal" placeholder="0,00" value="22,90" aria-label="Frete que você paga no Mercado Livre em reais"></span>
+            <small class="mini-dica" id="ml-frete-dica">você paga o frete grátis</small>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <div class="bloco-tit"><span class="lk s2"></span>Shopee</div>
+          <div class="seg" id="op-sh" role="group" aria-label="Tipo de vendedor na Shopee">
+            <button type="button" data-op="cnpj" aria-pressed="true">CNPJ ou CPF</button>
+            <button type="button" data-op="cpf450" aria-pressed="false">CPF +450 pedidos</button>
+          </div>
+          <div class="campo">
+            <span class="rot"><label for="f-sh-frete">Frete que você paga</label> <span class="opc">(em geral, zero)</span>
+              <span class="dica"><button type="button" class="q" aria-expanded="false" aria-controls="d-sh" aria-label="Sobre as taxas da Shopee">?</button>
+                <span class="balao" id="d-sh" role="note" hidden><b>Na Shopee a taxa muda pela faixa de preço</b>, não pela categoria (tabela de 01/10/2026): até R$ 79,99 = 20% + R$ 4,50; de R$ 80 a R$ 99,99 = 14% + R$ 16; de R$ 100 a R$ 199,99 = 14% + R$ 20; a partir de R$ 200 = 14% + R$ 26. Abaixo de R$ 9, a parte fixa é metade do preço. CPF com mais de 450 pedidos em 90 dias paga mais R$ 3 por item. O frete grátis já está dentro da taxa: só preencha se você paga algum frete à parte.</span></span>
+            </span>
+            <span class="entrada"><span>R$</span><input id="f-sh-frete" data-reais inputmode="decimal" placeholder="0,00" aria-label="Frete que você paga na Shopee em reais"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ o resultado -->
+      <div class="caixa" id="resultado" aria-live="polite">
+        <div class="res-topo">
+          <p id="veredito">Digite o preço de venda para ver a conta.</p>
+          <span class="regra-data">Regras de dez/2026
+            <span class="dica"><button type="button" class="q" aria-expanded="false" aria-controls="d-regras" aria-label="De onde vêm as regras">?</button>
+              <span class="balao dir" id="d-regras" role="note" hidden><b>Conta por unidade, igual à do ECI.</b> Valores lidos em páginas públicas em 20/12/2026: Shopee, tabela de 01/10/2026; Mercado Livre, custos de 02/03/2026. As regras mudam: confira as regras atuais no marketplace antes de mudar um preço. Não inclui anúncios pagos, cupons, afiliados nem devoluções.</span></span>
+          </span>
+        </div>
+
+        <div class="canais">
+          <article class="canal" id="r-ml" aria-label="Resultado no Mercado Livre">
+            <div class="c-topo">
+              <span class="c-nome"><span class="lk s1"></span>Mercado Livre <small data-v="tipo"></small></span>
+              <span class="selo-vence"><svg class="ic" aria-hidden="true"><use href="#i-trofeu"/></svg>sobra mais</span>
+            </div>
+            <div class="sobra">
+              <div><span class="s-rot">Quanto sobra</span><span class="s-val" data-v="sobra">R$ 0,00</span></div>
+              <div class="s-marg"><span class="s-rot">Margem</span><b data-v="margem">–</b></div>
+            </div>
+            <div class="barra" aria-hidden="true"><i class="b-comissao" data-b="comissao"></i><i class="b-fixa" data-b="fixa"></i><i class="b-frete" data-b="frete"></i><i class="b-imposto" data-b="imposto"></i><i class="b-custo" data-b="custo"></i><i class="b-sobra" data-b="sobra"></i></div>
+            <ul class="linhas">
+              <li><span class="pt"><i class="b-comissao"></i>Comissão <small data-v="pct"></small></span><b data-v="comissao">R$ 0,00</b></li>
+              <li><span class="pt"><i class="b-fixa"></i>Tarifa fixa</span><b data-v="fixa">R$ 0,00</b></li>
+              <li class="linha-frete"><span class="pt"><i class="b-frete"></i>Frete <small></small></span><b data-v="frete">R$ 0,00</b></li>
+              <li><span class="pt"><i class="b-imposto"></i>Imposto</span><b data-v="imposto">R$ 0,00</b></li>
+              <li><span class="pt"><i class="b-custo"></i>Custo do produto</span><b data-v="custo">R$ 0,00</b></li>
+            </ul>
+            <p class="sem-frete" hidden><svg class="ic" aria-hidden="true"><use href="#i-alerta"/></svg>A partir de R$ 79 você paga o frete: informe o valor.</p>
+          </article>
+
+          <article class="canal" id="r-sh" aria-label="Resultado na Shopee">
+            <div class="c-topo">
+              <span class="c-nome"><span class="lk s2"></span>Shopee <small data-v="tipo"></small></span>
+              <span class="selo-vence"><svg class="ic" aria-hidden="true"><use href="#i-trofeu"/></svg>sobra mais</span>
+            </div>
+            <div class="sobra">
+              <div><span class="s-rot">Quanto sobra</span><span class="s-val" data-v="sobra">R$ 0,00</span></div>
+              <div class="s-marg"><span class="s-rot">Margem</span><b data-v="margem">–</b></div>
+            </div>
+            <div class="barra" aria-hidden="true"><i class="b-comissao" data-b="comissao"></i><i class="b-fixa" data-b="fixa"></i><i class="b-frete" data-b="frete"></i><i class="b-imposto" data-b="imposto"></i><i class="b-custo" data-b="custo"></i><i class="b-sobra" data-b="sobra"></i></div>
+            <ul class="linhas">
+              <li><span class="pt"><i class="b-comissao"></i>Comissão <small data-v="pct"></small></span><b data-v="comissao">R$ 0,00</b></li>
+              <li><span class="pt"><i class="b-fixa"></i>Tarifa fixa</span><b data-v="fixa">R$ 0,00</b></li>
+              <li class="linha-frete"><span class="pt"><i class="b-frete"></i>Frete <small></small></span><b data-v="frete">R$ 0,00</b></li>
+              <li><span class="pt"><i class="b-imposto"></i>Imposto</span><b data-v="imposto">R$ 0,00</b></li>
+              <li><span class="pt"><i class="b-custo"></i>Custo do produto</span><b data-v="custo">R$ 0,00</b></li>
+            </ul>
+            <p class="sem-frete" hidden></p>
+          </article>
+        </div>
+        <div class="regras" id="regras">
+          <div>
+            <h3><span class="lk s2"></span>Taxa Shopee por faixa de preço</h3>
+            <table>
+              <tbody>
+                <tr data-ate="80"><th scope="row">até R$ 79,99</th><td>20% + R$ 4,50</td></tr>
+                <tr data-ate="100"><th scope="row">R$ 80 a R$ 99,99</th><td>14% + R$ 16,00</td></tr>
+                <tr data-ate="200"><th scope="row">R$ 100 a R$ 199,99</th><td>14% + R$ 20,00</td></tr>
+                <tr data-ate=""><th scope="row">a partir de R$ 200</th><td>14% + R$ 26,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3><span class="lk s1"></span>Tarifa fixa Mercado Livre (item leve)</h3>
+            <table>
+              <tbody>
+                <tr data-ate="19"><th scope="row">até R$ 18,99</th><td>R$ 5,65</td></tr>
+                <tr data-ate="49"><th scope="row">R$ 19 a R$ 48,99</th><td>R$ 6,55</td></tr>
+                <tr data-ate="79"><th scope="row">R$ 49 a R$ 78,99</th><td>R$ 7,75</td></tr>
+                <tr data-ate=""><th scope="row">a partir de R$ 79</th><td>frete por sua conta</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="nota-regras">Valores por unidade vendida. Regras de dez/2026; confira as regras atuais no marketplace.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="fim">
+    <div class="wrap">
+      <div class="fim-caixa">
+        <h2>Quer isso para todos os seus produtos, <span class="grad">sozinho</span>?</h2>
+        <p>O ECI lê as suas vendas do Mercado Livre e da Shopee e mostra quanto sobra de cada produto, com a taxa que você pagou de verdade.</p>
+        <div class="ctas">
+          <a class="btn pri" href="vendas.html#comecar">Conheça o ECI<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="placar" id="placar" href="#resultado" aria-label="Ver a conta completa">
+  <span><small><i class="lk s1"></i> Mercado Livre</small><b data-p="ml">R$ 0,00</b></span>
+  <span><small><i class="lk s2"></i> Shopee</small><b data-p="shopee">R$ 0,00</b></span>
+  <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg>
+</a>
+
+<footer>
+  <div class="wrap">
+    <span>E-Commerce Intelligence · RGRTECH © 2026. Mercado Livre e Shopee são marcas dos seus titulares; o ECI não tem vínculo com essas empresas.</span>
+    <nav aria-label="Rodapé">
+      <a href="vendas.html">Início</a>
+      <a href="seguranca.html">Segurança</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

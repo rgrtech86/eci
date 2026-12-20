@@ -25,65 +25,125 @@
   .ph { background: rgba(251,191,36,.18); color: #fde68a; padding: 0 6px; border-radius: 6px; }
 </style>
 </head>
+<!-- FALTA O ROGER E O MAIKON DECIDIREM (17/12/2026), e por isso NAO esta escrito nesta pagina:
+     razao social e CNPJ do responsavel; endereco; nome do encarregado de dados (DPO) da LGPD; prazo de guarda
+     dos dados depois do fim do contrato; e a revisao de advogado do texto todo (papeis de controlador/operador e
+     a clausula de transferencia internacional, que estao no rascunho mais completo em frontend/public/privacidade.html).
+     A versao 1.1 foi a correcao minima: a 1.0 dizia que o ECI "nao envia seus dados para nenhum servidor", o que
+     deixou de ser verdade quando o ECI virou servico na internet. A 1.2 (20/12/2026) acrescenta, conferido no codigo: app de
+     iPhone/iPad (o que fica no aparelho, chave do aparelho, avisos pela Apple, sem compras no app), "Excluir minha conta",
+     medidas anonimas de velocidade das telas e contagem de pessoas, recuperacao de senha por e-mail e o "Perguntar a IA". -->
+
 <body>
 <main>
-  <a class="voltar" href="javascript:history.length > 1 ? history.back() : (location.href = '/')">← Voltar</a>
+  <a class="voltar" href="vendas.html">← Início</a>
   <h1>Política de Privacidade</h1>
-  <div class="meta">E-Commerce Intelligence · versão do documento 1.0 · em vigor desde 28/11/2026</div>
+  <div class="meta">E-Commerce Intelligence · versão do documento 1.2 · última atualização em 20/12/2026, em vigor desde essa data · a versão 1.1 valeu de 17/12/2026 a 19/12/2026 · a versão 1.0 (28/11/2026) descrevia só a versão instalada no aparelho</div>
 
-  <div class="destaque"><b>Resumo:</b> o app funciona inteiramente no seu aparelho. Ele <b>não tem cadastro em servidor (o acesso por nome e senha é criado e guardado só aqui), não envia seus dados para nenhum servidor, não usa anúncios, não usa análise de uso e não inclui bibliotecas de terceiros que coletam dados.</b> O que você importa fica guardado só aqui e você pode apagar tudo, inclusive o seu acesso, quando quiser.</div>
+  <div class="destaque"><b>Resumo:</b> o ECI pode ser usado de duas formas. <b>Pela internet</b> (em <b>https://ecicore.tech</b>, no navegador ou pelos aplicativos de Android e de iPhone/iPad), os dados da sua empresa ficam num servidor no Brasil, a conexão é criptografada (HTTPS) e cada empresa tem o seu próprio banco de dados — a nossa equipe não tem tela para ver os dados de uma empresa cliente. <b>Instalado no computador</b>, o ECI roda inteiro no aparelho e os dados nem saem dali. Nas duas formas: não vendemos dados, não mostramos anúncios, não usamos ferramentas de terceiros para medir o seu uso (o próprio ECI mede só a velocidade das telas e quantas pessoas usam, sem saber quem é — seção 3.3), e você pode baixar ou apagar tudo quando quiser, inclusive excluir a sua conta direto no app.</div>
 
   <h2>1. Quem é o responsável</h2>
-  <p>O aplicativo E-Commerce Intelligence é publicado por Maikon &amp; Roger. Dúvidas sobre esta política: <a href="mailto:rgrtec@gmail.com">rgrtec@gmail.com</a>.</p>
+  <p>O E-Commerce Intelligence (ECI) é publicado por Maikon &amp; Roger. Dúvidas sobre esta política e pedidos sobre os seus dados: <a href="mailto:rgrtec@gmail.com">rgrtec@gmail.com</a>. Para falar de uma falha de segurança, use o assunto "Segurança" e veja a <a href="seguranca.html#relatar">página de segurança</a>.</p>
+  <p>Quando uma empresa usa o ECI para o próprio negócio, os dados de vendas e de operação são <b>dessa empresa</b>: o ECI os guarda e processa para prestar o serviço a ela. Os dados de cadastro e de acesso ao serviço são tratados pelo ECI.</p>
 
-  <h2>2. O que o app faz</h2>
-  <p>Ajuda vendedores de marketplaces a analisar as próprias vendas, margens, catálogo e estoque a partir de planilhas que o próprio usuário importa (por exemplo, relatórios de vendas, listas de anúncios e planilhas de custos). Todo o cálculo é feito no aparelho.</p>
+  <h2>2. O que o ECI faz, e as duas formas de usar</h2>
+  <p>O ECI ajuda vendedores de marketplaces a entender as próprias vendas, margens, catálogo e estoque, a partir das planilhas que a empresa envia e dos dados lidos das lojas dela no Mercado Livre e na Shopee, pelas APIs oficiais, depois que o dono da conta autoriza.</p>
+  <ul>
+    <li><b>ECI pela internet (é o principal):</b> o programa e os dados ficam num servidor dedicado no endereço <b>ecicore.tech</b>, contratado de um provedor de hospedagem (Hostinger), com os dados no Brasil. O navegador e os aplicativos de Android e de iPhone/iPad são janelas para esse servidor: os aplicativos não guardam os seus dados de vendas no aparelho, só o acesso (para você não entrar de novo a cada abertura) e, por instantes, os arquivos que você mandar exportar. O de iPhone/iPad guarda também um resumo curto do dia, para o widget e para a tela "Sem internet" (seção 3.2).</li>
+    <li><b>ECI instalado no computador:</b> existe também uma versão que roda inteira na máquina, sem servidor (o motor de cálculo fica no próprio computador, no endereço local 127.0.0.1). Nessa versão o acesso e os dados ficam <b>só no aparelho</b> e nós não recebemos nada. Se nela você conectar contas de marketplace ou ligar a inteligência artificial, valem as seções 3 e 5 para esses envios.</li>
+  </ul>
+  <p>O resto desta política fala do <b>ECI pela internet</b>, salvo onde estiver dito que é da versão instalada.</p>
 
-  <h2>3. Quais dados o app trata</h2>
+  <h2>3. Quais dados tratamos</h2>
   <table>
     <tr><th>Dado</th><th>De onde vem</th><th>Para quê</th></tr>
-    <tr><td>Planilhas (.xlsx) de vendas, anúncios, dados fiscais e custos</td><td>Arquivos que <b>você escolhe</b> no seletor de arquivos do Android</td><td>Gerar painéis, estudos de mercado e controle de estoque</td></tr>
-    <tr><td>Informações que você digita: mínimo/máximo de estoque, movimentações, decisões, concorrentes, despesas, vínculo de contas com lojas</td><td>Você, dentro do app</td><td>Funcionamento das telas correspondentes</td></tr>
-    <tr><td>Nome e senha de acesso</td><td>Você, na tela de entrada do app</td><td>Proteger o app neste aparelho. A senha <b>nunca é guardada</b>: o app guarda apenas um código irreversível (hash PBKDF2 com sal), que não permite descobrir a senha. Não há recuperação por e-mail.</td></tr>
-    <tr><td>Preferências (filtros e parâmetros escolhidos)</td><td>Você, dentro do app</td><td>Lembrar suas escolhas</td></tr>
+    <tr><td><b>Cadastro da empresa:</b> nome da empresa, nome e login do primeiro administrador</td><td>Quem cadastra a empresa pelo convite recebido</td><td>Criar a empresa no serviço. No banco geral da plataforma ficam só o número e o nome da empresa, as datas, a situação, quais logins são dela e o número das contas de marketplace ligadas (para a mesma conta não ficar em duas empresas).</td></tr>
+    <tr><td><b>Acesso:</b> login, nome de exibição, perfil de permissão, senha, e-mail de recuperação (opcional), verificação em duas etapas (se ligada), sessão, data do último acesso e se a pessoa está com o ECI aberto agora</td><td>Você e o administrador da sua empresa</td><td>Entrar no serviço, recuperar a senha e controlar quem vê e altera o quê. A senha <b>nunca é guardada</b>: só um resumo irreversível (hash PBKDF2-SHA256 com sal), que não permite descobrir a senha. Os códigos de recuperação e os links enviados por e-mail também ficam só como resumo. Os masters da sua empresa veem quem está online agora e o último acesso de cada pessoa da empresa.</td></tr>
+    <tr><td><b>Aparelhos com o app de iPhone/iPad:</b> tipo (iPhone ou iPad), versão do app, a "chave do aparelho" e, se você permitir os avisos, o código de notificação da Apple</td><td>O app, depois que você entra</td><td>Mostrar o resumo do dia no widget e mandar os avisos (seção 3.2). A chave do aparelho fica no servidor <b>só como resumo SHA-256</b>, que não serve para entrar; o código de notificação fica cifrado. A chave deixa de valer depois de 90 dias sem uso e cai na hora quando você sai da conta, troca a senha, é desativado ou exclui a conta.</td></tr>
+    <tr><td><b>Vendas e anúncios da sua loja:</b> pedidos (situação, valores, tarifas, frete), anúncios (preço, estoque, SKU, situação) e tipo de envio</td><td>APIs oficiais do Mercado Livre e da Shopee, depois que o dono da conta autoriza</td><td>Painéis de vendas, margem, estoque, catálogo e sugestões. <b>Nome, apelido, endereço e telefone do comprador não são pedidos às APIs nem guardados.</b></td></tr>
+    <tr><td><b>Autorizações dos marketplaces</b> (tokens)</td><td>Mercado Livre e Shopee, na hora da conexão</td><td>Ler os dados acima. Ficam cifradas (AES-256-GCM) no banco e nunca aparecem na tela.</td></tr>
+    <tr><td><b>Planilhas enviadas</b> (vendas, anúncios, custos, dados fiscais)</td><td>Arquivos que a sua empresa escolhe enviar</td><td>Completar os cálculos. Relatórios de venda de terceiros podem trazer o <b>apelido do comprador</b> no marketplace; ele é usado só em contas somadas (por exemplo, taxa de recompra) e na lista de pedidos dentro do app.</td></tr>
+    <tr><td><b>Informações digitadas:</b> custos, mínimo e máximo de estoque, movimentações, fornecedores, pedidos de compra, decisões, tarefas, caixa, concorrentes</td><td>Os usuários da sua empresa</td><td>Funcionamento das telas correspondentes</td></tr>
+    <tr><td><b>Registros técnicos</b> (data, hora e tentativas de login)</td><td>Gerados pelo servidor a cada conexão</td><td>Segurança (por exemplo, segurar tentativas repetidas de senha) e diagnóstico de falhas. O histórico de segurança da sua empresa (mudanças de senha, de acesso e da verificação em duas etapas, com quem fez e quando) fica junto com os dados dela e é apagado com eles.</td></tr>
   </table>
-  <p>As planilhas de vendas podem conter nomes de usuário de compradores nos marketplaces. Esses dados <b>nunca saem do seu aparelho</b>; o app apenas os lê para fazer contas. Recomendamos importar relatórios sem dados pessoais sempre que possível.</p>
-  <p>O app <b>não</b> acessa contatos, localização, câmera, microfone, fotos, mensagens, lista de aplicativos ou identificadores de publicidade.</p>
+  <p>Os aplicativos de Android e de iPhone/iPad <b>não</b> acessam contatos, localização, microfone, mensagens, lista de aplicativos nem identificador de publicidade, e não têm acesso à sua galeria de fotos (só ao arquivo que você mesmo escolher para enviar). O de Android só pede acesso à internet. O de iPhone/iPad usa a câmera, o Face ID e as notificações só se você permitir (seção 3.2).</p>
 
   <h2>3.1 Sobre o acesso por senha</h2>
-  <p>Ao abrir o app pela primeira vez você cria um nome e uma senha. Eles existem <b>somente neste aparelho</b>: não há servidor, não há cadastro online e o desenvolvedor não tem como ver nem recuperar a senha. A tela de entrada limita tentativas erradas seguidas. Se você usar a versão para computador e gerar um link compartilhado, quem recebe o link entra com um código de acesso e só consegue <b>ver</b> os dados, nunca alterar.</p>
+  <p>Uma empresa nova entra por convite: quem recebe cadastra a empresa e o primeiro administrador ("master"). Dentro da empresa, os outros acessos são criados por um master, que define o que cada pessoa pode ver ou alterar. A tela de entrada segura tentativas erradas seguidas, e cada pessoa pode ligar a verificação em duas etapas (código de 6 números no celular) em <b>Usuários → Sua conta</b>. Esquecer a senha não apaga nada: um master gera um código de acesso novo para a pessoa. Nem a nossa equipe consegue ler a sua senha. Se a sua empresa gerar um link compartilhado, quem recebe o link entra com um código e só consegue <b>ver</b> os dados, nunca alterar (e nome de comprador não aparece nesse link).</p>
+  <p><b>Recuperar a senha por e-mail:</b> um master pode cadastrar um e-mail de recuperação para cada pessoa (é opcional). Esse e-mail só passa a valer depois que alguém abre o link de confirmação enviado a ele (o link vale 24 horas); quando o e-mail é trocado, o endereço antigo recebe um aviso. Com o e-mail confirmado, a pessoa pede em "Esqueci a minha senha", na tela de entrada, e recebe um link que vale <b>uma vez só e por 1 hora</b> para criar a senha nova; o servidor guarda só um resumo do link, e a tela responde igual exista ou não o login. A senha nova encerra as sessões abertas e desconecta os aparelhos (inclusive o app de iPhone/iPad). Sem e-mail confirmado, vale o código gerado por um master.</p>
 
-  <h2>4. Onde os dados ficam</h2>
-  <p>Ficam no armazenamento privado do aplicativo, que outros aplicativos não conseguem ler. O backup automático do Android está desativado para este app, então os dados <b>não são copiados para o Google Drive nem para a nuvem</b>.</p>
+  <h2>3.2 Os aplicativos de celular (Android e iPhone/iPad)</h2>
+  <p>Os dois aplicativos abrem só o ECI (https://ecicore.tech) e recusam conexão sem criptografia; os outros links abrem fora do app. Não têm anúncios, nem ferramenta de terceiros para medir uso, nem identificador de publicidade. O de iPhone/iPad faz também o seguinte:</p>
+  <ul>
+    <li><b>O que fica no aparelho:</b> o acesso (se "Manter conectado neste aparelho" estiver ligado), a "chave do aparelho" no cofre do iPhone (Keychain, só neste aparelho, fora do backup do iCloud) e o último resumo do dia: nome da empresa, o seu primeiro nome, faturamento e pedidos de hoje e de ontem, até 3 decisões abertas com o valor e quantos produtos podem acabar. Esse resumo aparece no widget (que você pode pôr na tela de início ou na tela de bloqueio) e na tela "Sem internet". A chave serve <b>só para ler esse resumo</b>: não é a sua senha e não abre o resto do ECI. Para o widget ficar em dia, o app busca o resumo de tempos em tempos, na hora que o iPhone escolher.</li>
+    <li><b>Câmera, só quando você pede:</b> para ler o código de barras de um produto e achá-lo no estoque (a leitura é feita no próprio aparelho, e só o número lido vai para a tela de estoque) ou para tirar uma foto na hora de escolher um arquivo para enviar ao ECI.</li>
+    <li><b>Face ID ou Touch ID, se você ligar "Pedir Face ID para abrir":</b> quem confere é o próprio iPhone. O ECI não recebe nem guarda a sua biometria.</li>
+    <li><b>Avisos (notificações), se você permitir:</b> o servidor guarda o código de notificação deste aparelho (cifrado) e manda, entre 7h e 22h, até três tipos de aviso: o resumo do dia pronto com decisões abertas, produto novo perto de acabar e pergunta de comprador esperando resposta. O aviso leva só um título, uma frase com números (por exemplo, "3 decisões abertas para hoje"), o número no ícone e a tela que abre ao tocar: <b>sem nome de comprador, de loja ou de conta</b>. Quem entrega o aviso é o serviço de notificações da Apple (APNs), que recebe o código do aparelho e o texto do aviso (seção 5). Cada tipo de aviso pode ser desligado em <b>Usuários → Notificações no iPhone</b>, e todos nos Ajustes do iPhone.</li>
+    <li><b>Sem compras dentro do app:</b> no app de iPhone/iPad não aparece preço, recarga, pacote nem pagamento.</li>
+  </ul>
 
-  <h2>5. Conexões de rede</h2>
-  <p>O app declara a permissão de internet apenas porque a interface conversa com o motor de cálculo que roda <b>dentro do próprio aparelho</b> (endereço local 127.0.0.1), protegido por um código aleatório gerado a cada abertura. O app não contata servidores do desenvolvedor nem de terceiros. Se você tocar em um link externo (por exemplo, a página de desenvolvedores de um marketplace), ele abre no seu navegador, e a política desse site passa a valer.</p>
+  <h2>3.3 O que o próprio ECI mede, sem saber quem é</h2>
+  <p>Não usamos ferramentas de terceiros para medir o uso. O próprio ECI mede só duas coisas, para saber se o serviço está bom:</p>
+  <ul>
+    <li><b>Velocidade das telas:</b> uma vez a cada abertura, o navegador ou o app manda os tempos de carregamento e de resposta da tela (as medidas conhecidas como "Web Vitals") e quantos erros de programa aconteceram, só pelo tipo do erro, nunca a mensagem. Vai <b>sem nome, sem empresa e sem dizer qual tela</b>. O servidor guarda só contagens por dia: quantas aberturas ficaram boas, médias ou ruins, e quais navegadores, sistemas e versões do app foram usados. Essas contagens ficam <b>no máximo 30 dias</b>: as mais velhas são apagadas todo dia.</li>
+    <li><b>Quantas pessoas usam:</b> para contar quantas pessoas diferentes usaram o ECI em cada dia e o maior número de pessoas online em cada hora, o servidor guarda uma marca embaralhada (HMAC-SHA256) feita com uma chave sorteada para aquele dia. A chave é apagada quando o dia vira e, daí em diante, a marca não diz mais de quem é. Das empresas clientes, a plataforma vê <b>só a quantidade</b>: nem nomes, nem de qual empresa. Essas contagens somem em 35 dias.</li>
+  </ul>
 
-  <h2>6. Compartilhamento</h2>
-  <p>O app não compartilha dados com ninguém. Quando <b>você</b> toca em exportar (por exemplo, tabela em CSV ou planilha-modelo), o app abre a janela de compartilhamento do Android e você escolhe o destino. Nada é enviado sem essa ação.</p>
+  <h2>4. Onde os dados ficam, e quem da nossa equipe vê</h2>
+  <ul>
+    <li><b>Um banco de dados por empresa.</b> Os dados de cada empresa cliente ficam num banco e numa pasta só dela, no servidor. Uma empresa nunca vê os dados de outra.</li>
+    <li><b>Sem tela para a nossa equipe olhar os seus dados.</b> O painel da plataforma mostra só o cadastro e a carteira da empresa (número, nome, data do cadastro, situação, saldo e gasto) e números somados do serviço (seção 3.3), nunca vendas, custos ou estoque. O acesso técnico ao servidor fica restrito à manutenção e não é usado para consultar dados de cliente. Uma ação de suporte feita a pedido da empresa (por exemplo, liberar uma senha nova) fica registrada no histórico de segurança da própria empresa.</li>
+    <li><b>Cópia de segurança diária</b> do servidor, guardada por 14 dias.</li>
+    <li><b>Na versão instalada no computador</b>, os dados ficam na pasta do programa, naquele aparelho, e não vão para a nuvem.</li>
+  </ul>
+
+  <h2>5. Com quem os dados são compartilhados</h2>
+  <p>Não vendemos dados, não mostramos anúncios e não criamos perfis de compradores. O ECI só compartilha dados nestes casos:</p>
+  <ul>
+    <li><b>Provedor de hospedagem</b> (Hostinger): mantém o servidor onde os dados ficam; não usa os dados para fins próprios.</li>
+    <li><b>Mercado Livre e Shopee:</b> o ECI lê os dados da sua própria loja pelas APIs oficiais. Enviar alguma coisa para o marketplace só acontece a mando da sua empresa: a resposta a perguntas de compradores (só se a empresa ligar esse recurso) e a alteração de preço, estoque ou situação de um anúncio que um usuário com permissão propõe e aplica. Esse recurso vem desligado, tudo fica registrado e pode ser desfeito.</li>
+    <li><b>Anthropic (inteligência artificial), opcional:</b> só quando a empresa usa os recursos de IA. Vão os números da tela e dados de produto, com os nomes de lojas e de contas trocados por rótulos. Se a empresa usar o robô de perguntas ou a Voz do cliente, vai também o texto das perguntas e comentários, sem e-mail, telefone e CPF (um nome escrito no meio do texto pode passar). No "Perguntar à IA" (selecionar um texto da tela e perguntar o que ele significa), vão o trecho escolhido, um pouco do texto em volta, a pergunta e o nome da tela; antes de sair, e-mail, CPF, CNPJ, telefone, CEP e os nomes de compradores que estão nas vendas da empresa são tirados, e nomes de lojas e de contas viram rótulos. O ECI não guarda esse trecho nem a resposta. A Anthropic fica nos Estados Unidos, o que é uma transferência internacional de dados.</li>
+    <li><b>Apple (avisos no iPhone/iPad), só se você permitir as notificações:</b> o serviço de notificações da Apple recebe o código de notificação do aparelho e o texto curto do aviso (seção 3.2), só para entregá-lo. A Apple fica fora do Brasil, o que é uma transferência internacional de dados.</li>
+    <li><b>Provedor de e-mail da plataforma, só para quem tem e-mail de recuperação:</b> a confirmação do e-mail, o link de recuperação de senha e o aviso de troca de e-mail saem por uma caixa de e-mail da plataforma (envio por SMTP). O provedor dessa caixa recebe o seu endereço, o seu nome e a mensagem, só para entregá-la.</li>
+    <li><b>Asaas (pagamento), quando a empresa põe crédito:</b> para gerar a cobrança, o ECI envia ao Asaas o nome, o CPF ou CNPJ, o e-mail e o telefone que a empresa informar. O pagamento é feito na página do próprio Asaas, instituição de pagamento autorizada pelo Banco Central do Brasil: <b>o ECI não vê, não recebe e não guarda os dados do seu cartão.</b></li>
+    <li><b>Autoridades:</b> quando houver obrigação legal ou ordem judicial.</li>
+  </ul>
+  <p>Quando <b>você</b> manda exportar (por exemplo, uma tabela em Excel ou CSV), o arquivo vai para o seu aparelho e você escolhe o que fazer com ele. Nada é enviado sem essa ação. Do mesmo jeito, os avisos por e-mail da tela Marketplaces (se a empresa ligar) saem pela caixa de e-mail que a própria empresa configura, para os endereços que ela escolhe.</p>
+
+  <h2>6. Segurança</h2>
+  <ul>
+    <li>Toda conexão com o servidor usa <b>HTTPS</b>, com certificado válido; os aplicativos de Android e de iPhone/iPad recusam conexão sem criptografia.</li>
+    <li>Senha guardada só como resumo irreversível, limite de tentativas erradas e verificação em duas etapas à disposição.</li>
+    <li>Autorizações dos marketplaces e chaves de API cifradas no banco de dados.</li>
+    <li>Permissão por perfil: quem só visualiza não altera nada.</li>
+    <li>Cópia de segurança diária do servidor, guardada por 14 dias.</li>
+    <li>O que fazemos, e como você confere cada item, está na <a href="seguranca.html">página de segurança</a>.</li>
+  </ul>
 
   <h2 id="exclusao">7. Por quanto tempo guardamos, como apagar os dados e excluir o acesso</h2>
   <ul>
-    <li>Os dados ficam até você apagá-los.</li>
-    <li>Em <b>Dados e planilhas → Privacidade e seus dados → Apagar todos os dados do app</b> o app remove planilhas, estoque, decisões, configurações <b>e o seu acesso (nome e senha)</b>. É a exclusão da conta.</li>
-    <li>Esqueceu a senha? Na tela de entrada, toque em <b>Esqueci minha senha</b> e digite APAGAR: o app apaga tudo e você cria um acesso novo.</li>
-    <li>Você também pode usar <b>Configurações do Android → Apps → E-Commerce Intelligence → Armazenamento → Limpar dados</b>, ou desinstalar o app.</li>
+    <li>Os dados ficam guardados enquanto a sua empresa usar o serviço.</li>
+    <li><b>Baixar tudo:</b> um administrador ("master") baixa uma cópia de todos os dados da empresa em <b>Dados e planilhas → Privacidade e seus dados → Baixar todos os dados (ZIP)</b>. Por segurança, senhas, códigos e autorizações dos marketplaces ficam de fora.</li>
+    <li><b>Excluir a sua conta, você mesmo, direto no app:</b> na tela <b>Usuários</b>, em <b>Excluir minha conta</b> (no navegador e nos aplicativos), digite EXCLUIR, a sua senha e, se usar a verificação em duas etapas, o código. Saem para sempre o seu nome, o seu login, a sua senha, o seu e-mail, a verificação em duas etapas, as sessões abertas, os aparelhos conectados (inclusive a chave do app de iPhone/iPad) e as suas escolhas de avisos. Os dados da empresa ficam com a empresa (vendas, estoque, caixa, pedidos e o registro do que foi feito), com "Usuário removido" no lugar do seu nome (se outra pessoa da empresa tiver exatamente o mesmo nome, ele fica nesses registros, porque não dá para saber quem fez). Não tem volta.</li>
+    <li><b>Se você é o único master da empresa:</b> a conta não é excluída sozinha, para a empresa não ficar sem administrador. Antes, passe o perfil master para outra pessoa em <b>Usuários</b>, ou apague tudo com "Encerrar a empresa e apagar tudo" (abaixo).</li>
+    <li><b>Pelo administrador ou por e-mail:</b> um master também pode desativar o seu acesso na tela <b>Usuários</b> e apagar ali mesmo os seus dados pessoais. Se não conseguir entrar, peça por e-mail para <a href="mailto:rgrtec@gmail.com">rgrtec@gmail.com</a>, com o assunto "Excluir minha conta do ECI": como os dados são da empresa, repassamos o pedido ao administrador dela.</li>
+    <li><b>Encerrar a empresa e apagar tudo:</b> um administrador usa <b>Dados e planilhas → Privacidade e seus dados → Encerrar a empresa e apagar tudo</b>. O banco e as planilhas são apagados, os acessos param de funcionar e as conexões com os marketplaces são desligadas. No banco geral fica só o registro de que a empresa existiu (número, nome, datas e situação). As cópias de segurança diárias somem sozinhas em até 14 dias.</li>
+    <li><b>Desligar o acesso às lojas:</b> remova a conexão na tela Marketplaces e, se quiser, cancele a autorização do aplicativo no painel do Mercado Livre ou da Shopee.</li>
+    <li><b>No celular:</b> sair da conta ou desinstalar o aplicativo apaga o acesso guardado no aparelho; não apaga os dados do servidor. No iPhone/iPad, sair apaga também a chave do aparelho, o resumo guardado e o número no ícone, e a chave deixa de valer no servidor. Ao desinstalar, o iPhone pode manter a chave no cofre (Keychain): ela é apagada se você instalar o app de novo e, no servidor, deixa de valer depois de 90 dias sem uso. Para cortar na hora, use Sair antes de desinstalar.</li>
+    <li><b>Na versão instalada no computador:</b> em <b>Dados e planilhas → Privacidade e seus dados → Apagar todos os dados</b> o programa remove planilhas, estoque, decisões, configurações <b>e o acesso</b>. Quem esquece a senha nessa versão não tem como recuperá-la: na tela de entrada, "Esqueci minha senha" apaga tudo e você cria um acesso novo.</li>
   </ul>
 
   <h2>8. Crianças</h2>
-  <p>O app é uma ferramenta profissional e não é direcionado a menores de 18 anos.</p>
+  <p>O ECI é uma ferramenta profissional e não é direcionado a menores de 18 anos.</p>
 
   <h2>9. Seus direitos (LGPD)</h2>
-  <p>Como o desenvolvedor não recebe nem armazena seus dados, o controle sobre as informações importadas é seu, no seu aparelho: você pode ver, corrigir, exportar e apagar tudo diretamente no app. Para qualquer dúvida sobre esta política, fale com o contato da seção 1.</p>
+  <p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018) você pode pedir confirmação de que tratamos seus dados, acesso, correção, portabilidade, informação sobre com quem compartilhamos e a eliminação dos dados. Escreva para <a href="mailto:rgrtec@gmail.com">rgrtec@gmail.com</a>. Boa parte disso a própria empresa faz sozinha, direto no app (seção 7). Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
 
-  <h2>10. Segurança</h2>
-  <p>O motor de cálculo aceita conexões somente do próprio app, exige um código aleatório por sessão, não é acessível pela rede (somente o endereço local do aparelho) e a interface não carrega código de sites externos.</p>
+  <h2>10. Marcas</h2>
+  <p>Mercado Livre, Shopee, Metrizap, Apple, iPhone, iPad, Face ID, Android e demais nomes citados pertencem aos seus respectivos titulares. O E-Commerce Intelligence é um sistema independente, sem vínculo, patrocínio ou aprovação dessas empresas.</p>
 
-  <h2>11. Marcas</h2>
-  <p>Mercado Livre, Shopee, Metrizap e demais nomes citados pertencem aos seus respectivos titulares. O E-Commerce Intelligence é um aplicativo independente, sem vínculo, patrocínio ou aprovação dessas empresas.</p>
-
-  <h2>12. Mudanças nesta política</h2>
-  <p>Se o app passar a tratar dados de outra forma, esta política será atualizada antes e a data de vigência acima será alterada.</p>
+  <h2>11. Mudanças nesta política</h2>
+  <p>Se o ECI passar a tratar dados de outra forma, esta política será atualizada antes e a data de vigência acima será alterada.</p>
 </main>
 </body>
 </html>

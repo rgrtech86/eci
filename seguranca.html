@@ -30,6 +30,8 @@
   .resumo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0 0 12px; }
   .resumo li { margin: 0; display: flex; gap: 10px; align-items: flex-start; border: 1px solid rgba(52,211,153,.3); background: rgba(52,211,153,.07); border-radius: 14px; padding: 12px 14px; color: #d5f7e8; font-size: 15.5px; }
   .resumo li::before { content: "✓"; color: #6ee7b7; font-weight: 800; }
+  .resumo a { color: inherit; text-decoration-color: rgba(110,231,183,.55); }
+  .resumo a:hover { color: #fff; }
   section { border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); border-radius: 20px; padding: 22px 24px; margin-top: 18px; scroll-margin-top: 16px; }
   h2 { font-size: 21px; line-height: 1.3; color: #fff; margin: 0 0 4px; }
   .o-que { color: #98a2c0; font-size: 14.5px; margin: 0 0 12px; }
@@ -54,13 +56,17 @@
 
   <h1>Segurança no ECI</h1>
   <p class="lead">O que protege a sua conta, os dados da sua empresa e o seu pagamento. Aqui só entra o que você mesmo pode conferir.</p>
-  <p class="meta">Vale para o ECI online, no endereço <b>https://ecicore.tech</b> · atualizado em 14/12/2026</p>
+  <p class="meta">Vale para o ECI online, no endereço <b>https://ecicore.tech</b> · atualizado em 17/12/2026</p>
 
   <ul class="resumo">
-    <li>Conexão criptografada (HTTPS) em todas as páginas</li>
-    <li>Cada empresa com o seu próprio banco de dados</li>
-    <li>Senha protegida e verificação em duas etapas</li>
-    <li>Pagamento na página do Asaas: o ECI não vê o seu cartão</li>
+    <li><a href="#conexao">Conexão criptografada (HTTPS) em todas as páginas</a></li>
+    <li><a href="#dados">Cada empresa com o seu próprio banco de dados</a></li>
+    <li><a href="#conta">Senha protegida e verificação em duas etapas</a></li>
+    <li><a href="#marketplaces">Ligação oficial com o Mercado Livre e com a Shopee</a></li>
+    <li><a href="#alteracoes">Nada muda na sua loja sem você aprovar</a></li>
+    <li><a href="#comprador">Nenhum dado pessoal de comprador pelas APIs</a></li>
+    <li><a href="#auditoria">Auditoria de segurança interna, 8 rodadas</a></li>
+    <li><a href="#pagamento">Pagamento na página do Asaas: o ECI não vê o seu cartão</a></li>
   </ul>
 
   <section id="conexao">
@@ -98,8 +104,55 @@
     </ul>
   </section>
 
+  <section id="marketplaces">
+    <h2>4. A ligação com o Mercado Livre e a Shopee</h2>
+    <p class="o-que">O que é: como o ECI conversa com as suas lojas. Sempre pelo caminho oficial de cada marketplace, e só depois que você autoriza.</p>
+    <ul>
+      <li><b>Shopee: aplicativo aprovado na Shopee Open Platform.</b> O ECI passou pela análise da Shopee (o "Go-Live") e está em produção, na categoria <i>ERP System</i> — o mesmo tipo de aplicativo que os sistemas de gestão usam para ler uma loja.</li>
+      <li><b>Mercado Livre: aplicativo registrado no DevCenter</b>, o painel de desenvolvedores do próprio Mercado Livre. A conexão usa o OAuth oficial, o mesmo "entrar com a conta" de sempre.</li>
+      <li><b>Quem autoriza é você.</b> A tela que pede a autorização é do próprio marketplace, não do ECI. Nunca pedimos, nem recebemos, a senha da sua loja.</li>
+      <li><b>Dá para cancelar quando quiser</b>, no ECI ou na sua conta do marketplace. Sem a autorização, o ECI para de ler na mesma hora.</li>
+      <li><b>As chaves da autorização ficam cifradas</b> (AES-256-GCM) no banco da sua empresa. Elas não voltam numa tela, num relatório nem numa mensagem de erro.</li>
+    </ul>
+    <p class="confira"><b>Como conferir:</b> na hora de conectar, olhe o endereço do navegador — ele é da Shopee ou do Mercado Livre. Depois, a autorização fica na lista de aplicativos conectados da sua conta no marketplace, e é de lá que você pode tirá-la.</p>
+  </section>
+
+  <section id="alteracoes">
+    <h2>5. Nada muda na sua loja sem você aprovar</h2>
+    <p class="o-que">O que é: o ECI foi feito para LER a sua loja. Alterar preço, estoque ou a situação do anúncio é a única parte que mexe de verdade — e ela tem trava em cima de trava.</p>
+    <ul>
+      <li><b>Vem desligada de fábrica.</b> Enquanto ninguém ligar, o ECI só lê. Quem liga e desliga é o dono da empresa.</li>
+      <li><b>Toda mudança vira uma proposta.</b> O ECI mostra o valor de antes e o de depois e espera você clicar em Aplicar. Nada sai sozinho.</li>
+      <li><b>Confere antes e depois.</b> Antes de aplicar, o ECI lê o anúncio de novo: se o valor de hoje não é o da proposta, não aplica. Depois, lê outra vez para ver se o marketplace guardou mesmo.</li>
+      <li><b>Dá para desfazer.</b> Cada alteração fica registrada (o que era, o que ficou, quando e a resposta do marketplace) e pode voltar ao valor anterior.</li>
+      <li><b>Travas de bom senso.</b> Mudança de preço acima de 50% só passa com confirmação; preço abaixo do piso de lucro do anúncio não vira nem proposta; e o estoque que está no armazém do marketplace (Full do ML, armazém da Shopee) o ECI não altera.</li>
+    </ul>
+  </section>
+
+  <section id="comprador">
+    <h2>6. O ECI não guarda dado pessoal de comprador</h2>
+    <p class="o-que">O que é: o que o ECI faz com os dados de quem compra de você. Ele trabalha com produto, preço, quantidade e taxa — não com gente.</p>
+    <ul>
+      <li><b>Pelas APIs do Mercado Livre e da Shopee, o ECI não pede nem guarda nome, endereço, telefone ou usuário do comprador.</b> Das vendas ele lê produto, SKU, quantidade, preço, taxa e frete. No cadastro do aplicativo da Shopee, o acesso a dado sensível está declarado como <b>não necessário</b>.</li>
+      <li><b>No painel compartilhado por link (somente leitura), nome de comprador não aparece.</b></li>
+      <li><b>Antes de ir para a inteligência artificial, saem os dados pessoais que o ECI reconhece.</b> Nos textos que você mesmo cola (comentários, reclamações, perguntas), e-mail, telefone e CPF viram "[dado removido]" antes de sair; no "Perguntar à IA", saem também CNPJ, CEP e os nomes de compradores das suas vendas. Um nome escrito no meio de um texto livre pode passar: é por isso que a própria tela pede que você não cole dados de comprador.</li>
+      <li><b>Sendo franco:</b> se a planilha de vendas que você sobe tiver uma coluna de comprador, ela fica no banco da <b>sua</b> empresa, como qualquer dado seu, e serve só para contar quantos clientes voltaram a comprar. Esse nome não sai dali, não vai para a IA e não aparece para a nossa equipe.</li>
+    </ul>
+  </section>
+
+  <section id="auditoria" class="franco">
+    <h2>7. Auditoria de segurança: a nossa, não a de terceiros</h2>
+    <p class="o-que">O que é: a revisão de segurança que o ECI passa — dita com todas as letras, inclusive o que ela não é.</p>
+    <ul>
+      <li><b>Foram 8 rodadas de auditoria no próprio código</b>, a última em 14/12/2026. A rodada 8 não encontrou nenhuma falha de vazamento entre empresas; os 3 pontos levantados para validar foram corrigidos e viraram teste automático.</li>
+      <li><b>É auditoria INTERNA, feita pela nossa equipe.</b> Nenhuma empresa de fora avaliou nem certificou o ECI. Não temos ISO 27001, PCI DSS nem SOC 2 — e não dizemos que temos.</li>
+      <li><b>O relatório não é público</b>, porque descreve o código por dentro. Se a sua empresa precisar de uma avaliação independente, fale com a gente que a gente combina.</li>
+      <li><b>Cada correção virou teste.</b> O ECI tem uma bateria de testes automáticos que roda a cada mudança, incluindo os que conferem a separação entre empresas.</li>
+    </ul>
+  </section>
+
   <section id="pagamento">
-    <h2>4. Pagamento</h2>
+    <h2>8. Pagamento</h2>
     <p class="o-que">O que é: como você põe crédito no ECI sem que os dados do seu cartão passem por nós.</p>
     <ul>
       <li><b>O pagamento é feito na página do Asaas</b>, instituição de pagamento autorizada pelo Banco Central do Brasil desde 2021. Lá você escolhe Pix, boleto ou cartão.</li>
@@ -111,7 +164,7 @@
   </section>
 
   <section id="privacidade">
-    <h2>5. Privacidade e LGPD</h2>
+    <h2>9. Privacidade e LGPD</h2>
     <p class="o-que">O que é: as regras sobre o que guardamos, para quê e por quanto tempo.</p>
     <ul>
       <li>Os dados são da sua empresa. Não vendemos dados e não mostramos anúncios.</li>
@@ -120,16 +173,17 @@
   </section>
 
   <section id="selos" class="franco">
-    <h2>6. O que não prometemos</h2>
+    <h2>10. Os selos do nosso site, e o que não prometemos</h2>
     <p class="o-que">O que é: uma conversa franca sobre selos e promessas.</p>
     <ul>
+      <li><b>Os selos que você vê no site e na tela de entrada são o resumo desta página.</b> Cada um leva ao item que o explica aqui em cima. Quem escreve esses selos somos nós: eles valem pelo que você pode conferir, não pelo desenho.</li>
+      <li><b>Não exibimos selos comprados</b>, nem a marca de empresa nenhuma que tenha nos avaliado — porque não houve. Um selo colado na página não muda a segurança dela. O que vale é o cadeado do navegador, o certificado e as práticas descritas aqui.</li>
       <li><b>Nenhum sistema ligado à internet é livre de risco.</b> Por isso não usamos promessas absolutas. Preferimos mostrar o que fazemos e como você confere.</li>
-      <li><b>Não exibimos selos comprados.</b> Um selo colado na página não muda a segurança dela. O que vale é o cadeado do navegador, o certificado e as práticas descritas aqui.</li>
     </ul>
   </section>
 
   <section id="relatar">
-    <h2>7. Achou uma falha? Avise a gente</h2>
+    <h2>11. Achou uma falha? Avise a gente</h2>
     <p class="o-que">O que é: o caminho para quem encontrou um problema de segurança no ECI.</p>
     <ul>
       <li>Escreva para o contato indicado na seção 1 da <a href="https://ecicore.tech/privacidade.html">Política de Privacidade</a>, com o assunto <b>"Segurança"</b>.</li>

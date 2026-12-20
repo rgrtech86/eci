@@ -11,6 +11,15 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="ECI: saiba quanto sobra de verdade em cada venda">
 <meta property="og:description" content="Mercado Livre e Shopee numa tela só, lucro por produto, estoque sem faltar nem encalhar e uma IA que explica os números em português simples.">
+<meta property="og:url" content="https://www.ecisolution.com.br/">
+<meta property="og:site_name" content="ECI · E-Commerce Intelligence">
+<!-- Arte própria (1200×630), feita a partir de icon.svg/simbolo.svg e das fontes do site; os números do cartão são de exemplo. -->
+<meta property="og:image" content="https://www.ecisolution.com.br/img/compartilhar.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ECI: saiba quanto sobra de verdade em cada venda. Exemplo de uma venda com preço, custo, taxa, frete, imposto e o que sobra.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
 <script>(function(r){r.className="js";function v(){if(!window.eciPronto)r.className=""}addEventListener("error",v);addEventListener("load",v)})(document.documentElement)</script>
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -86,7 +95,8 @@
   .topo nav a { color: var(--suave); text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 8px 0; transition: color .2s; }
   .topo nav a:hover { color: #fff; }
   .topo .acoes { display: flex; gap: 10px; }
-  @media (max-width: 1080px) { .topo nav { display: none; } .topo .acoes { margin-left: auto; } }
+  @media (max-width: 1220px) { .topo nav { display: none; } .topo .acoes { margin-left: auto; } }
+  @media (min-width: 1221px) and (max-width: 1320px) { .topo nav { gap: 20px; } }
   @media (max-width: 520px) { .topo .wrap { height: 62px; gap: 12px; } .topo .so-grande { display: none; } .marca svg { width: 34px; height: 34px; } .marca b { font-size: 23px; } .marca .marca-sub { font-size: 7.3px; letter-spacing: .14em; } }
 
   /* ---------- entradas ao rolar (só com JavaScript; sem ele, tudo aparece) */
@@ -234,8 +244,8 @@
   .dores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .dor { display: flex; flex-direction: column; text-decoration: none; color: inherit; padding: 28px; min-height: 100%; }
   .dor:hover { color: inherit; transform: translateY(-4px); }
-  .dor .aspas { font: 700 46px/1 var(--titulo); color: rgba(167,139,250,.55); height: 30px; }
-  .dor blockquote { margin: 10px 0 26px; font-size: 20px; line-height: 1.4; font-weight: 550; color: #fff; letter-spacing: -.01em; }
+  .dor-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: rgba(251,113,133,.1); box-shadow: inset 0 0 0 1px rgba(251,113,133,.32); color: var(--ruim); }
+  .dor .dor-txt { margin: 18px 0 24px; font-size: 20px; line-height: 1.4; font-weight: 550; color: #fff; letter-spacing: -.01em; }
   .dor .resp { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 15px; font-weight: 600; color: var(--bom-2); }
   .dor .resp .ic { width: 18px; height: 18px; margin-left: auto; transition: transform .25s var(--suavizar); }
   .dor:hover .resp .ic { transform: translateX(4px); }
@@ -385,6 +395,41 @@
   .chip .ic { width: 16px; height: 16px; color: var(--bom); stroke-width: 2.3; }
   .seg-link { text-align: center; margin: 26px 0 0; font-size: 15.5px; }
 
+  /* ---------- "?" que abre a explicação, sem script (<details>): o texto longo fica recolhido */
+  .q { margin: 0; }
+  .q > summary { list-style: none; position: absolute; top: 16px; right: 16px; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(103,232,249,.45); background: rgba(34,211,238,.08); color: var(--ciano-2); font-size: 14px; font-weight: 700; line-height: 1; cursor: pointer; transition: background .2s, color .2s; }
+  .q > summary::-webkit-details-marker, .mais > summary::-webkit-details-marker, .tp-abrir > summary::-webkit-details-marker { display: none; }
+  .q > summary:hover, .q[open] > summary { background: var(--ciano-2); color: #06202a; }
+  .q > p { margin: 12px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--suave); }
+  .tem-q h3 { padding-right: 34px; }
+  .mais > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14.5px; font-weight: 600; color: var(--violeta-3); }
+  .mais > summary::before { content: "?"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(103,232,249,.45); color: var(--ciano-2); font-size: 12.5px; font-weight: 700; flex: none; }
+  .mais > summary:hover { color: #fff; }
+  .mais[open] > summary::before { background: var(--ciano-2); color: #06202a; }
+  .mais > p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--suave); text-align: left; }
+
+  /* ---------- chamada para a calculadora grátis (página à parte: calculadora.html) */
+  .calc-caixa { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 72px; padding: 28px 32px; border-radius: 24px; border: 1px solid rgba(103,232,249,.35); background: linear-gradient(110deg, rgba(34,211,238,.11), rgba(139,92,246,.13)); }
+  .calc-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: rgba(34,211,238,.14); box-shadow: inset 0 0 0 1px rgba(103,232,249,.4); color: var(--ciano-2); flex: none; }
+  .calc-ic .ic { width: 28px; height: 28px; }
+  .calc-caixa > div { flex: 1 1 320px; }
+  .calc-caixa h2 { font-size: clamp(22px, 2.2vw, 30px); }
+  .calc-caixa p { margin: 6px 0 0; font-size: 16px; color: var(--suave); }
+
+  /* ---------- selos de confianca: a faixa logo abaixo do heroi. Cada selo e um fato, e leva a explicacao dele. */
+  .selos { border-bottom: 1px solid var(--linha); background: rgba(255,255,255,.015); }
+  .selos .wrap { padding-top: 34px; padding-bottom: 34px; }
+  .selos-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 22px; margin-bottom: 18px; }
+  .selos-cab h2 { font-size: 21px; }
+  .selos-cab p { margin: 0; font-size: 14.5px; color: var(--apagado); }
+  .selos-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .selos-lista a { display: flex; gap: 12px; height: 100%; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 16px; background: rgba(255,255,255,.03); color: var(--tinta); text-decoration: none; transition: border-color .25s var(--suavizar), background .25s var(--suavizar), transform .25s var(--suavizar); }
+  .selos-lista a:hover, .selos-lista a:focus-visible { border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.07); color: #fff; transform: translateY(-3px); }
+  .selos-lista .ic { width: 20px; height: 20px; margin-top: 2px; color: var(--bom-2); stroke-width: 2.1; }
+  .selos-lista b { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .selos-lista small { display: block; margin-top: 5px; font-size: 13px; line-height: 1.45; color: var(--apagado); }
+  .selos-pe { margin: 18px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--apagado); }
+
   /* ---------- passos */
   .passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: p; position: relative; }
   .passo { padding: 28px; counter-increment: p; }
@@ -411,7 +456,14 @@
   .tp td { text-align: right; white-space: nowrap; padding-left: 12px; color: #fff; font-weight: 600; }
   .tp td + td { color: var(--apagado); font-weight: 500; }
   .tp-nota { font-size: 13px; color: var(--apagado); margin: 8px 0 0; }
-  .tp-total { margin: 0; padding-top: 18px; border-top: 1px solid var(--linha-2); font-size: 16px; color: var(--suave); text-align: center; }
+  .tp-total { margin: 0; font-size: 16px; color: var(--suave); }
+  .tp-abrir { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--linha-2); }
+  .tp-abrir > summary { list-style: none; display: flex; align-items: center; justify-content: center; gap: 12px; width: fit-content; margin: 0 auto; min-height: 46px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--linha-2); background: rgba(255,255,255,.05); font-size: 15px; font-weight: 650; color: var(--tinta); cursor: pointer; transition: background .2s, border-color .2s; }
+  .tp-abrir > summary:hover { background: rgba(255,255,255,.09); border-color: rgba(167,139,250,.6); }
+  .tp-abrir > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--violeta-3); border-bottom: 2px solid var(--violeta-3); transform: translateY(-2px) rotate(45deg); transition: transform .25s var(--suavizar); }
+  .tp-abrir[open] > summary { margin-bottom: 26px; }
+  .tp-abrir > .tp-nota { margin: 0 0 18px; }
+  .tp-abrir[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
   .tp-total b { color: #fff; }
   .extras { margin-top: 18px; }
   .extra { padding: 26px; }
@@ -429,6 +481,7 @@
   .precos-pe { max-width: 1040px; margin: 30px auto 0; text-align: center; font-size: 15.5px; color: var(--suave); }
   .precos-pe p { margin: 0 0 10px; }
   .precos-pe .rodape { font-size: 13.5px; color: var(--apagado); margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--linha); text-align: left; }
+  .precos-pe .mais.rodape { text-align: center; }
   .nq { white-space: nowrap; }
 
   /* ---------- dúvidas */
@@ -478,6 +531,8 @@
     .fio-v { display: block; width: 2px; height: 34px; margin: 0 auto; background: repeating-linear-gradient(180deg, var(--violeta-2) 0 5px, transparent 5px 12px); }
     .fontes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (max-width: 1080px) { .selos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
   @media (max-width: 860px) {
     .secao { padding: 78px 0; }
     .cab { margin-bottom: 40px; }
@@ -491,6 +546,8 @@
     .fim { padding-bottom: 84px; }
   }
   @media (max-width: 640px) {
+    .selos .wrap { padding-top: 28px; padding-bottom: 28px; }
+    .selos-lista { grid-template-columns: 1fr; }
     body { font-size: 16.5px; }
     .wrap { padding: 0 18px; }
     .heroi { padding: 24px 0 52px; }
@@ -540,11 +597,14 @@
     .pontos { gap: 14px; margin-top: 24px; }
     .pontos li { font-size: 16px; gap: 12px; }
     .dor { padding: 20px 18px 16px; }
-    .dor .aspas { display: none; }
-    .dor blockquote { font-size: 18px; margin: 0 0 16px; }
+    .dor-ic { width: 38px; height: 38px; }
+    .dor .dor-txt { font-size: 18px; margin: 12px 0 16px; }
     .dor .resp { padding-top: 14px; font-size: 14.5px; }
     .mini, .seg-c, .passo { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 18px; }
     .mini-ic, .seg-ic { grid-row: 1 / span 2; margin: 0; }
+    .mini .q, .seg-c .q { grid-column: 2; }
+    .calc-caixa { margin-top: 48px; padding: 22px 18px; }
+    .calc-caixa .btn { width: 100%; }
     .mini h3, .seg-c h3, .passo h3 { font-size: 17.5px; margin-bottom: 4px; }
     .mini p, .seg-c p, .passo p { font-size: 15px; }
     .passo-n { grid-row: 1 / span 2; margin: 0; }
@@ -619,6 +679,7 @@
   <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
   <symbol id="i-celular" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/></symbol>
   <symbol id="i-lampada" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2v.1h5V16c0-.8.4-1.500 1-2A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.500" width="14" height="19" rx="2.500"/><path d="M8.500 7h7M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01M8.500 14.800h.01M12 14.800h.01M15.500 14.800h.01M8.500 18h.01M12 18h.01M15.500 18h.01"/></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.100l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.400.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.7 2.400.8 3.200.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200l-.4-.2Z"/></symbol>
 </svg>
 
@@ -635,6 +696,7 @@
       <a href="#seguranca">Segurança</a>
       <a href="#comecar">Como começar</a>
       <a href="#precos">Preços</a>
+      <a href="calculadora.html">Calculadora</a>
       <a href="#faq">Dúvidas</a>
     </nav>
     <div class="acoes">
@@ -653,12 +715,11 @@
       <div class="heroi-texto">
         <span class="pilula"><i></i>Para quem vende no Mercado Livre e na Shopee</span>
         <h1>Saiba quanto <span class="grad">sobra de verdade</span> em cada venda.</h1>
-        <p class="lead">O ECI junta as vendas das suas lojas, desconta custo, taxa, frete e imposto, e mostra <b>em português simples</b> onde você ganha, onde perde e o que fazer.</p>
+        <p class="lead">Suas lojas numa tela só, já sem custo, taxa, frete e imposto. <b>Em português simples</b>: onde você ganha, onde perde e o que fazer.</p>
         <div class="ctas">
           <a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja."><svg class="ic zap-ic" aria-hidden="true"><use href="#i-zap"/></svg>Quero testar na minha loja</a>
-          <a class="btn sec" href="index.html">Ver demonstração<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="btn sec" href="index.html">Como o ECI funciona<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
         </div>
-        <p class="nota">A demonstração usa dados fictícios e não pede cadastro.</p>
         <ul class="provas">
           <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Mercado Livre + Shopee juntos</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Números explicados, sem economês</li>
@@ -727,29 +788,55 @@
     <div class="wrap"><span>Funciona com</span><b>Mercado Livre</b><b>Mercado Livre Full</b><b>Shopee</b><span>no computador e no celular</span></div>
   </div>
 
-  <!-- ====================== a dor ====================== -->
+  <!-- ====================== selos de confianca ======================
+       Regra desta faixa: so entra fato que o cliente possa conferir, e cada selo leva ao item que o explica em
+       seguranca.html. Nada de selo comprado, de certificado que o ECI nao tem nem de marca de terceiro. -->
+  <div class="selos">
+    <div class="wrap">
+      <div class="selos-cab" data-r>
+        <h2>Confiança é o que dá para conferir.</h2>
+        <p>Clique num selo: a gente explica o que ele é, e o que não é.</p>
+      </div>
+      <ul class="selos-lista">
+        <li data-r><a href="seguranca.html#conexao"><svg class="ic" aria-hidden="true"><use href="#i-cadeado"/></svg><span><b>Conexão protegida (HTTPS)</b><small>O cadeado do navegador.</small></span></a></li>
+        <li data-r style="--d:1"><a href="seguranca.html#marketplaces"><svg class="ic" aria-hidden="true"><use href="#i-loja"/></svg><span><b>Aplicativo aprovado na Shopee</b><small>Go-Live aprovado, categoria ERP System.</small></span></a></li>
+        <li data-r style="--d:2"><a href="seguranca.html#marketplaces"><svg class="ic" aria-hidden="true"><use href="#i-ligar"/></svg><span><b>API oficial do Mercado Livre</b><small>App registrado no DevCenter.</small></span></a></li>
+        <li data-r style="--d:3"><a href="seguranca.html#dados"><svg class="ic" aria-hidden="true"><use href="#i-banco"/></svg><span><b>Um banco de dados por empresa</b><small>Nenhuma outra empresa o vê.</small></span></a></li>
+        <li data-r style="--d:4"><a href="seguranca.html#alteracoes"><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg><span><b>Nada muda na sua loja sem você aprovar</b><small>Vem desligado e dá para desfazer.</small></span></a></li>
+        <li data-r style="--d:5"><a href="seguranca.html#comprador"><svg class="ic" aria-hidden="true"><use href="#i-olho"/></svg><span><b>Sem dado pessoal de comprador</b><small>Sem nome, endereço ou telefone.</small></span></a></li>
+        <li data-r style="--d:6"><a href="seguranca.html#conta"><svg class="ic" aria-hidden="true"><use href="#i-chave"/></svg><span><b>Senha e chaves protegidas</b><small>Senha embaralhada, chaves cifradas.</small></span></a></li>
+        <li data-r style="--d:7"><a href="seguranca.html#auditoria"><svg class="ic" aria-hidden="true"><use href="#i-busca"/></svg><span><b>Auditoria interna: 8 rodadas</b><small>Nossa equipe. Não é certificado de fora.</small></span></a></li>
+      </ul>
+      <p class="selos-pe" data-r>Selos nossos: nenhum foi comprado e nenhuma empresa de fora nos avaliou. <a href="seguranca.html">Veja a página de segurança</a>.</p>
+    </div>
+  </div>
+
+  <!-- ====================== a dor ======================
+       NÃO são depoimentos: são situações comuns de quem vende, escritas por nós, sem aspas e sem nome.
+       Depoimento de cliente só entra nesta página com autorização por escrito da pessoa (texto, nome e loja aprovados
+       por ela), e nunca inventado nem "adaptado". Regra dos donos: só o que é verdade. -->
   <section class="secao" id="problema">
     <div class="wrap">
       <div class="cab" data-r>
         <span class="olho">O problema</span>
-        <h2>Vender muito não é o mesmo que lucrar.</h2>
-        <p class="sub">O marketplace mostra quanto você vendeu. Não mostra quanto sobrou depois do custo do produto, da taxa, do frete e do imposto. Já pensou alguma destas?</p>
+        <h2>Você já passou por isso?</h2>
+        <p class="sub">O marketplace mostra quanto você vendeu. Não mostra quanto sobrou.</p>
       </div>
       <div class="dores">
         <a class="cartao luz dor" href="#lucro" data-r>
-          <span class="aspas" aria-hidden="true">“</span>
-          <blockquote>Vendo bastante, mas no fim do mês não sei quanto sobrou.</blockquote>
-          <span class="resp">O ECI mostra o lucro de cada produto<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
+          <span class="dor-ic"><svg class="ic" aria-hidden="true"><use href="#i-grafico"/></svg></span>
+          <p class="dor-txt">Vender bastante e, no fim do mês, não saber quanto sobrou.</p>
+          <span class="resp">O lucro de cada produto<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
         </a>
         <a class="cartao luz dor" href="#junto" data-r style="--d:1">
-          <span class="aspas" aria-hidden="true">“</span>
-          <blockquote>Abro o Mercado Livre, abro a Shopee e somo tudo na mão.</blockquote>
-          <span class="resp">O ECI junta tudo numa tela só<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
+          <span class="dor-ic"><svg class="ic" aria-hidden="true"><use href="#i-loja"/></svg></span>
+          <p class="dor-txt">Abrir o Mercado Livre, abrir a Shopee e somar tudo na mão.</p>
+          <span class="resp">Tudo numa tela só<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
         </a>
         <a class="cartao luz dor" href="#estoque" data-r style="--d:2">
-          <span class="aspas" aria-hidden="true">“</span>
-          <blockquote>Meu produto campeão acabou e eu só vi quando zerou.</blockquote>
-          <span class="resp">O ECI avisa antes de faltar<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
+          <span class="dor-ic"><svg class="ic" aria-hidden="true"><use href="#i-caixa"/></svg></span>
+          <p class="dor-txt">Ver o produto campeão acabar só quando o estoque já zerou.</p>
+          <span class="resp">Aviso antes de faltar<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
         </a>
       </div>
     </div>
@@ -761,17 +848,19 @@
       <div class="cab" data-r>
         <span class="olho">Tudo junto</span>
         <h2>Mercado Livre e Shopee na mesma tela.</h2>
-        <p class="sub">Chega de abrir um painel de cada vez. O ECI soma as suas lojas e mostra o total. Quando quiser, você vê cada uma separada.</p>
+        <p class="sub">O ECI soma as suas lojas. Quando quiser, você vê cada uma separada.</p>
       </div>
       <div class="juntar">
         <div class="fontes">
-          <div class="cartao fonte ml" data-r>
-            <div class="fonte-topo"><span class="fonte-ic"><svg class="ic" aria-hidden="true"><use href="#i-ligar"/></svg></span><div><h3>Mercado Livre</h3><span class="como">Pela conexão oficial</span></div></div>
-            <p>Você autoriza com a sua conta e as vendas chegam sozinhas. O ECI nunca pede a senha da sua loja.</p>
+          <div class="cartao fonte ml tem-q" data-r>
+            <div class="fonte-topo"><span class="fonte-ic"><svg class="ic" aria-hidden="true"><use href="#i-ligar"/></svg></span><div><h3>Mercado Livre</h3><span class="como">Conexão oficial (API)</span></div></div>
+            <p>Você autoriza na página do Mercado Livre. Sem senha.</p>
+            <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a conexão com o Mercado Livre">?</summary><p>App registrado no DevCenter do Mercado Livre. Você autoriza com a sua conta e as vendas chegam sozinhas. O ECI nunca pede a senha da sua loja, e a autorização pode ser cancelada quando você quiser.</p></details>
           </div>
-          <div class="cartao fonte sh" data-r style="--d:1">
-            <div class="fonte-topo"><span class="fonte-ic"><svg class="ic" aria-hidden="true"><use href="#i-arquivo"/></svg></span><div><h3>Shopee</h3><span class="como">Pelo relatório de pedidos</span></div></div>
-            <p>Você baixa o relatório no painel da Shopee e envia no ECI. A conexão automática está em liberação pela própria Shopee.</p>
+          <div class="cartao fonte sh tem-q" data-r style="--d:1">
+            <div class="fonte-topo"><span class="fonte-ic"><svg class="ic" aria-hidden="true"><use href="#i-ligar"/></svg></span><div><h3>Shopee</h3><span class="como">Conexão oficial (API)</span></div></div>
+            <p>App aprovado pela Shopee. Você autoriza na página da Shopee.</p>
+            <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a conexão com a Shopee">?</summary><p>O app do ECI passou pela análise da Shopee Open Platform (Go-Live) e está em produção, na categoria ERP System. Com a sua autorização, o ECI lê os pedidos (com tarifas e repasse), os anúncios (preço, estoque e SKU) e o desempenho da loja. Nunca pede a sua senha. O relatório de pedidos exportado do painel continua servindo para trazer o histórico antigo, de antes da conexão.</p></details>
           </div>
         </div>
         <svg class="fios" viewBox="0 0 96 300" preserveAspectRatio="none" aria-hidden="true"><path class="f1" d="M0 72 C52 72 44 150 96 150"/><path class="f2" d="M0 228 C52 228 44 150 96 150"/></svg>
@@ -803,11 +892,11 @@
       <div class="cab" data-r>
         <span class="olho">Lucro de verdade</span>
         <h2>Quanto sobra em cada produto.</h2>
-        <p class="sub">O ECI pega o preço de venda e desconta tudo o que sai. O que sobra é o seu <button type="button" class="termo" data-t="lucro">lucro</button>. Em porcentagem, é a sua <button type="button" class="termo" data-t="margem">margem</button>.</p>
+        <p class="sub">Preço de venda menos tudo o que sai: o que sobra é o seu <button type="button" class="termo" data-t="lucro">lucro</button>. Em porcentagem, a sua <button type="button" class="termo" data-t="margem">margem</button>.</p>
         <ul class="pontos">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Produto por produto</b>Do que mais dá lucro ao que dá prejuízo, com o <button type="button" class="termo" data-t="sku">SKU</button> de cada um.</div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>O falso campeão aparece</b>Aquele produto que vende muito e quase não deixa dinheiro. A <button type="button" class="termo" data-t="abc">curva ABC</button> mostra quem carrega o seu lucro.</div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>O custo, você informa uma vez</b>Por planilha ou enviando as notas de compra. A <button type="button" class="termo" data-t="taxa">taxa do marketplace</button> o ECI já desconta em cada venda.</div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Produto por produto, com o <button type="button" class="termo" data-t="sku">SKU</button></b></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>A <button type="button" class="termo" data-t="abc">curva ABC</button> mostra o falso campeão</b></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Custo informado uma vez; a <button type="button" class="termo" data-t="taxa">taxa do marketplace</button> já sai descontada</b></div></li>
         </ul>
       </div>
       <div data-r style="--d:1">
@@ -828,7 +917,15 @@
           </div>
           <div class="veredito" id="veredito"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>De cada R$ 100 vendidos, sobram R$ 31 pra você.</b><small>Margem de 30,9%. Este é um produto para nunca deixar faltar.</small></div></div>
         </div>
-        <p class="legenda">Produtos, preços e taxas fictícios, só para mostrar a conta. No ECI entram os números da sua loja.</p>
+        <p class="legenda">Dados fictícios, só para mostrar a conta.</p>
+      </div>
+    </div>
+    <!-- Calculadora grátis: página à parte (calculadora.html), feita em outro trabalho. -->
+    <div class="wrap">
+      <div class="calc-caixa" id="calculadora" data-r>
+        <span class="calc-ic"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span>
+        <div><h2>Faça a conta de uma venda agora, grátis</h2><p>Preço, custo, taxa e frete: veja quanto sobra.</p></div>
+        <a class="btn pri" href="calculadora.html">Abrir a calculadora<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </div>
     </div>
   </section>
@@ -839,11 +936,11 @@
       <div class="cab" data-r>
         <span class="olho">Estoque</span>
         <h2>Nem faltar, nem encalhar.</h2>
-        <p class="sub">O ECI acompanha o ritmo de vendas de cada produto e mostra a <button type="button" class="termo" data-t="cobertura">cobertura</button>: quantos dias o estoque ainda dura.</p>
+        <p class="sub">Quantos dias o estoque ainda dura, no ritmo de hoje: a <button type="button" class="termo" data-t="cobertura">cobertura</button>.</p>
         <ul class="pontos">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Aviso antes de acabar</b>Você compra na hora certa e evita a <button type="button" class="termo" data-t="ruptura">ruptura</button>.</div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Produto parado aparece</b>Estoque que não gira é dinheiro preso. O <button type="button" class="termo" data-t="minmax">mínimo e o máximo</button> de cada item deixam isso claro.</div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Lista de compra e reposição do Full</b>Quanto comprar de cada fornecedor e quanto mandar para o <button type="button" class="termo" data-t="full">Full</button>.</div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Aviso antes da <button type="button" class="termo" data-t="ruptura">ruptura</button></b></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>O <button type="button" class="termo" data-t="minmax">mínimo e o máximo</button> de cada item</b></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Quanto comprar e quanto mandar ao <button type="button" class="termo" data-t="full">Full</button></b></div></li>
         </ul>
       </div>
       <div data-r style="--d:1">
@@ -853,25 +950,25 @@
           <div class="est ruim">
             <div class="est-prod"><b>Carregador veicular USB</b><span class="sku">SKU 1030 · 18 unidades</span></div>
             <div class="trilho" aria-hidden="true"><span></span><span></span><span></span><i style="--p:11%"></i></div>
-            <div class="est-info"><span class="selo"><svg class="ic" aria-hidden="true"><use href="#i-alerta"/></svg>Comprar agora</span><br>Acaba em <b>6 dias</b>. Sugestão: 120 unidades.</div>
+            <div class="est-info"><span class="selo"><svg class="ic" aria-hidden="true"><use href="#i-alerta"/></svg>Comprar agora</span><br>Acaba em <b>6 dias</b>. Comprar 120.</div>
           </div>
           <div class="est bom">
             <div class="est-prod"><b>Pano de microfibra, kit 10</b><span class="sku">SKU 1022 · 240 unidades</span></div>
             <div class="trilho" aria-hidden="true"><span></span><span></span><span></span><i style="--p:50%"></i></div>
-            <div class="est-info"><span class="selo"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Na medida</span><br>Dura <b>34 dias</b>. Nada a fazer agora.</div>
+            <div class="est-info"><span class="selo"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Na medida</span><br>Dura <b>34 dias</b>.</div>
           </div>
           <div class="est atencao">
             <div class="est-prod"><b>Tapete automotivo PVC</b><span class="sku">SKU 1020 · 420 unidades</span></div>
             <div class="trilho" aria-hidden="true"><span></span><span></span><span></span><i style="--p:88%"></i></div>
-            <div class="est-info"><span class="selo"><svg class="ic" aria-hidden="true"><use href="#i-caixa"/></svg>Sobrando</span><br>Dura <b>150 dias</b>. É dinheiro parado.</div>
+            <div class="est-info"><span class="selo"><svg class="ic" aria-hidden="true"><use href="#i-caixa"/></svg>Sobrando</span><br>Dura <b>150 dias</b>: dinheiro parado.</div>
           </div>
           <div class="est ruim">
             <div class="est-prod"><b>Plug adaptador 12V duplo</b><span class="sku">SKU 1007 · 12 unidades no Full</span></div>
             <div class="trilho" aria-hidden="true"><span></span><span></span><span></span><i style="--p:8%"></i></div>
-            <div class="est-info"><span class="selo"><svg class="ic" aria-hidden="true"><use href="#i-alerta"/></svg>Repor o Full</span><br>No Full dura <b>4 dias</b>. Enviar 60 unidades.</div>
+            <div class="est-info"><span class="selo"><svg class="ic" aria-hidden="true"><use href="#i-alerta"/></svg>Repor o Full</span><br>Dura <b>4 dias</b>. Enviar 60.</div>
           </div>
         </div>
-        <p class="legenda">Produtos e quantidades fictícios. O ECI sugere; quem decide a compra é você.</p>
+        <p class="legenda">Dados fictícios. O ECI sugere; quem decide é você.</p>
       </div>
     </div>
   </section>
@@ -882,28 +979,28 @@
       <div class="cab" data-r>
         <span class="olho">Oportunidades</span>
         <h2>E mostra onde tem dinheiro na mesa.</h2>
-        <p class="sub">Além do lucro e do estoque, o ECI aponta onde dá para vender mais sem trabalhar no escuro.</p>
+        <p class="sub">Onde dá para vender mais, sem trabalhar no escuro.</p>
       </div>
       <div class="grade4">
         <div class="cartao luz mini" data-r>
           <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-busca"/></svg></span>
           <h3>Vendas que se perderam</h3>
-          <p>Os produtos que vendiam bem e pararam, com o motivo provável: anúncio inativo, preço que subiu ou ritmo que caiu.</p>
+          <p>O que parou de vender, com o motivo provável.</p>
         </div>
         <div class="cartao luz mini" data-r style="--d:1">
           <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-etiqueta"/></svg></span>
           <h3>Onde vale dar desconto</h3>
-          <p>Antes de baixar o preço, veja quanto deve vender a mais e quanto vai sobrar, sem passar da margem mínima que você escolher.</p>
+          <p>Quanto vender a mais, sem furar a sua margem mínima.</p>
         </div>
         <div class="cartao luz mini" data-r style="--d:2">
           <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-trofeu"/></svg></span>
           <h3>Seu melhor mês</h3>
-          <p>O seu mês recorde ao lado dos últimos 30 dias, para ver o que mudou: preço, produtos, cancelamentos.</p>
+          <p>O seu recorde ao lado dos últimos 30 dias.</p>
         </div>
         <div class="cartao luz mini" data-r style="--d:3">
           <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-pulso"/></svg></span>
           <h3>Cancelamentos e devoluções</h3>
-          <p>Onde as suas vendas são desfeitas: por conta, por produto e por forma de envio, com alerta quando passa do normal.</p>
+          <p>Por conta, produto e envio, com alerta.</p>
         </div>
       </div>
     </div>
@@ -915,34 +1012,31 @@
       <div class="cab" data-r>
         <span class="olho">Inteligência artificial</span>
         <h2>A IA explica. <span class="grad">Você decide.</span></h2>
-        <p class="sub">Em vez de te deixar sozinho com um monte de gráfico, os agentes de IA do ECI escrevem o que está acontecendo e o que fazer primeiro. Do jeito que a gente fala.</p>
-        <ul class="pontos">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Número nenhum é inventado</b>Quem faz as contas é o sistema, com as suas vendas. A IA recebe os números prontos e só explica.</div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Sempre com o porquê</b>Cada sugestão vem com o motivo e o impacto estimado em reais.</div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><div><b>Nada muda sozinho</b>O ECI sugere. Qualquer mudança na sua loja só acontece se você aprovar.</div></li>
+        <p class="sub">Os agentes de IA escrevem o que está acontecendo e o que fazer primeiro, do jeito que a gente fala.</p>
+        <ul class="provas">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Nenhum número inventado</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Sempre com o porquê</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Nada muda sem a sua aprovação</li>
         </ul>
       </div>
       <div>
         <div class="cartao ia" data-r>
           <div class="ia-topo">
             <span class="ia-av"><svg class="ic" aria-hidden="true"><use href="#i-ia"/></svg></span>
-            <div><b>Agente Financeiro</b><span>leu as suas vendas dos últimos 30 dias</span></div>
+            <div><b>Agente Financeiro</b><span>leu os últimos 30 dias</span></div>
             <span class="ex">Exemplo</span>
           </div>
           <div class="ia-corpo">
-            <p class="ia-l" style="--i:0">Seu lucro no período foi de <b>R$&nbsp;9.184</b>. De cada R$&nbsp;100 que entraram, <b>sobraram R$&nbsp;19</b>. Dois pontos pedem atenção:</p>
+            <p class="ia-l" style="--i:0">Lucro de <b>R$&nbsp;9.184</b>: de cada R$&nbsp;100, <b>sobraram R$&nbsp;19</b>. Um ponto pede atenção:</p>
             <ol class="ia-acoes">
-              <li class="ia-l" style="--i:1"><span class="ia-n" aria-hidden="true">1</span><div><b>O Tapete automotivo PVC <span class="sku">(SKU 1020)</span> está dando prejuízo.</b> Vendeu 84 unidades e cada uma tirou R$&nbsp;2,10 do seu bolso. O frete está comendo o lucro.
+              <li class="ia-l" style="--i:1"><span class="ia-n" aria-hidden="true">1</span><div><b>Tapete automotivo PVC <span class="sku">(SKU 1020)</span> dá prejuízo.</b> Cada uma das 84 vendas tirou R$&nbsp;2,10 do seu bolso: é o frete.
                 <span class="ia-sug">O que fazer: subir o preço para R$&nbsp;64,90.</span>
-                <span class="ia-meta"><span class="imp"><svg class="ic" aria-hidden="true"><use href="#i-sobe"/></svg>Você deixa de perder cerca de R$&nbsp;176 por mês</span><span class="apr"><svg class="ic" aria-hidden="true"><use href="#i-cadeado"/></svg>Só com a sua aprovação</span></span></div></li>
-              <li class="ia-l" style="--i:2"><span class="ia-n" aria-hidden="true">2</span><div><b>O Carregador veicular USB <span class="sku">(SKU 1030)</span> acaba em 6 dias.</b> Ele vende cerca de 3 por dia. Se faltar, você para de vender.
-                <span class="ia-sug">O que fazer: comprar 120 unidades esta semana.</span>
-                <span class="ia-meta"><span class="imp"><svg class="ic" aria-hidden="true"><use href="#i-sobe"/></svg>Evita perder cerca de R$&nbsp;15 de lucro por dia</span><span class="apr"><svg class="ic" aria-hidden="true"><use href="#i-cadeado"/></svg>Só com a sua aprovação</span></span></div></li>
+                <span class="ia-meta"><span class="imp"><svg class="ic" aria-hidden="true"><use href="#i-sobe"/></svg>Deixa de perder cerca de R$&nbsp;176/mês</span><span class="apr"><svg class="ic" aria-hidden="true"><use href="#i-cadeado"/></svg>Só com a sua aprovação</span></span></div></li>
             </ol>
           </div>
-          <div class="ia-pe ia-l" style="--i:3"><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg><span>Os números acima foram calculados pelo sistema. A IA só escreveu a explicação.</span></div>
+          <div class="ia-pe ia-l" style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg><span>Números do sistema. A IA só escreveu a explicação.</span></div>
         </div>
-        <p class="legenda">Exemplo ilustrativo, com dados fictícios. Os agentes de IA são módulos opcionais do ECI.</p>
+        <p class="legenda">Dados fictícios. Os agentes de IA são opcionais.</p>
       </div>
     </div>
   </section>
@@ -953,7 +1047,7 @@
       <div class="cab" data-r>
         <span class="olho">Sem economês</span>
         <h2>Não conhece um termo? A gente explica.</h2>
-        <p class="sub">Você não precisa entender de finanças para usar o ECI. Escolha uma palavra e veja o que ela quer dizer, do jeito que se fala no dia a dia.</p>
+        <p class="sub">Escolha uma palavra e veja o que ela quer dizer.</p>
       </div>
       <div class="glossario" data-r>
         <div class="g-lista" role="tablist" aria-label="Termos explicados">
@@ -1024,45 +1118,45 @@
       <div class="cab centro" data-r>
         <span class="olho">Segurança e privacidade</span>
         <h2>Seus dados são só seus.</h2>
-        <p class="sub">Vendas e custos são o segredo do seu negócio. O ECI foi feito para ninguém mais ver: nem outra empresa, nem a nossa equipe.</p>
+        <p class="sub">Nem outra empresa, nem a nossa equipe vê as suas vendas e custos.</p>
       </div>
       <div class="grade3">
-        <div class="cartao luz seg-c" data-r>
+        <div class="cartao luz seg-c tem-q" data-r>
           <span class="seg-ic"><svg class="ic" aria-hidden="true"><use href="#i-banco"/></svg></span>
           <h3>Um banco de dados só seu</h3>
-          <p>Cada empresa tem o próprio banco de dados, separado. Nenhuma outra empresa vê as suas lojas, vendas ou custos.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Um banco de dados só seu">?</summary><p>Cada empresa tem o próprio banco de dados, separado. Nenhuma outra empresa vê as suas lojas, vendas ou custos.</p></details>
         </div>
-        <div class="cartao luz seg-c" data-r style="--d:1">
+        <div class="cartao luz seg-c tem-q" data-r style="--d:1">
           <span class="seg-ic"><svg class="ic" aria-hidden="true"><use href="#i-olho"/></svg></span>
           <h3>Nossa equipe não vê seus dados</h3>
-          <p>O ECI não tem tela para olhar os dados de um cliente. Do nosso lado aparecem só o nome da empresa e a data do cadastro.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Nossa equipe não vê seus dados">?</summary><p>O ECI não tem tela para olhar os dados de um cliente. Do nosso lado aparecem só o nome da empresa e a data do cadastro.</p></details>
         </div>
-        <div class="cartao luz seg-c" data-r style="--d:2">
+        <div class="cartao luz seg-c tem-q" data-r style="--d:2">
           <span class="seg-ic"><svg class="ic" aria-hidden="true"><use href="#i-loja"/></svg></span>
           <h3>Sem senha da sua loja</h3>
-          <p>A loja é ligada pela autorização oficial do marketplace. Nunca pedimos a senha, e você cancela a autorização quando quiser.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Sem senha da sua loja">?</summary><p>A loja é ligada pela autorização oficial do marketplace. Nunca pedimos a senha, e você cancela a autorização quando quiser.</p></details>
         </div>
-        <div class="cartao luz seg-c" data-r>
+        <div class="cartao luz seg-c tem-q" data-r>
           <span class="seg-ic"><svg class="ic" aria-hidden="true"><use href="#i-chave"/></svg></span>
           <h3>Senha e chaves protegidas</h3>
-          <p>Da sua senha guardamos só um resumo embaralhado, que nem nós conseguimos ler. As chaves de acesso às lojas ficam cifradas.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Senha e chaves protegidas">?</summary><p>Da sua senha guardamos só um resumo embaralhado, que nem nós conseguimos ler. As chaves de acesso às lojas ficam cifradas.</p></details>
         </div>
-        <div class="cartao luz seg-c" data-r style="--d:1">
+        <div class="cartao luz seg-c tem-q" data-r style="--d:1">
           <span class="seg-ic"><svg class="ic" aria-hidden="true"><use href="#i-pino"/></svg></span>
           <h3>Dados no Brasil</h3>
-          <p>Servidor dedicado no Brasil, com cópia de segurança todos os dias e conexão protegida (o cadeado do navegador).</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Dados no Brasil">?</summary><p>Servidor dedicado no Brasil, com cópia de segurança todos os dias e conexão protegida (o cadeado do navegador).</p></details>
         </div>
-        <div class="cartao luz seg-c" data-r style="--d:2">
+        <div class="cartao luz seg-c tem-q" data-r style="--d:2">
           <span class="seg-ic"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg></span>
           <h3>Você manda nos seus dados</h3>
-          <p>Baixe tudo ou encerre a conta e apague tudo quando quiser. Não vendemos dados e não mostramos anúncios.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Você manda nos seus dados">?</summary><p>Baixe tudo ou encerre a conta e apague tudo quando quiser. Não vendemos dados e não mostramos anúncios.</p></details>
         </div>
       </div>
       <div class="seg-pe" data-r>
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Verificação em duas etapas</span>
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Cadastro só por convite</span>
-        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Feito pensando na LGPD: os dados são da sua empresa</span>
-        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Pagamento na página do Asaas: o ECI não vê o seu cartão</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>LGPD: os dados são da sua empresa</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Pagamento no Asaas: o ECI não vê o seu cartão</span>
       </div>
       <p class="seg-link" data-r><a href="seguranca.html">Ver a página de segurança</a> · <a href="privacidade.html">Ler a política de privacidade</a></p>
     </div>
@@ -1079,17 +1173,17 @@
         <li class="cartao passo" data-r>
           <div class="passo-n"><svg class="ic" aria-hidden="true"><use href="#i-convite"/></svg></div>
           <h3>Receba o convite</h3>
-          <p>Chame a gente no WhatsApp. Você recebe um link para criar a conta da sua empresa.</p>
+          <p>Chame no WhatsApp e receba o link da sua conta.</p>
         </li>
         <li class="cartao passo" data-r style="--d:1">
           <div class="passo-n"><svg class="ic" aria-hidden="true"><use href="#i-ligar"/></svg></div>
-          <h3>Traga as suas vendas</h3>
-          <p>No Mercado Livre, autorize a conexão oficial. Na Shopee, envie o relatório de pedidos.</p>
+          <h3>Conecte as suas lojas</h3>
+          <p>Autorize a conexão oficial do Mercado Livre e da Shopee.</p>
         </li>
         <li class="cartao passo" data-r style="--d:2">
           <div class="passo-n"><svg class="ic" aria-hidden="true"><use href="#i-grafico"/></svg></div>
           <h3>Pronto</h3>
-          <p>Vendas, estoque e lucro na tela, no computador ou no celular. Informe o custo dos produtos para ver o lucro de verdade.</p>
+          <p>Informe o custo dos produtos e veja o lucro de verdade.</p>
         </li>
       </ol>
       <div class="passos-cta" data-r>
@@ -1105,34 +1199,42 @@
       <div class="cab centro" data-r>
         <span class="olho">Preços</span>
         <h2>Pague só o que usar.</h2>
-        <p class="sub">Sem plano e sem mensalidade. A base do ECI é grátis. Você põe crédito na carteira e liga só as funções que quiser: cada uma cobra por dia ligado.</p>
+        <p class="sub">A base é grátis. Ponha crédito na carteira e ligue só o que quiser.</p>
       </div>
       <div class="grade4">
-        <div class="cartao luz mini" data-r>
+        <div class="cartao luz mini tem-q" data-r>
           <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg></span>
           <h3>A base é grátis</h3>
-          <p>Painel, vendas, lucro por produto e financeiro, com 2 contas de marketplace, 1 usuário e até 1.000 pedidos por mês. As vendas são lidas a cada 6 horas. Não precisa de saldo e não tem prazo.</p>
+          <p>2 contas · 1 usuário · 1.000 pedidos/mês. Sem prazo.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a base grátis">?</summary><p>Painel, vendas, lucro por produto e financeiro, com 2 contas de marketplace, 1 usuário e até 1.000 pedidos por mês. As vendas são lidas a cada 6 horas. Não precisa de saldo e não tem prazo.</p></details>
         </div>
-        <div class="cartao luz mini" data-r style="--d:1">
+        <div class="cartao luz mini tem-q" data-r style="--d:1">
           <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-banco"/></svg></span>
           <h3>Uma carteira, sem mensalidade</h3>
-          <p>Você recarrega em reais, por Pix, boleto ou cartão, na página do Asaas. O saldo não vence.</p>
+          <p>Pix, boleto ou cartão. O saldo não vence.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a carteira">?</summary><p>Você recarrega em reais, por Pix, boleto ou cartão, na página do Asaas. O saldo não vence.</p></details>
         </div>
-        <div class="cartao luz mini" data-r style="--d:2">
+        <div class="cartao luz mini tem-q" data-r style="--d:2">
           <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-pulso"/></svg></span>
           <h3>Cada função cobra por dia</h3>
-          <p>Cada função tem um preço por mês. Ligada, ela cobra a diária (o preço do mês dividido por 30) só nos dias em que ficou ligada. Você liga e desliga quando quiser.</p>
+          <p>Diária = preço do mês ÷ 30.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a diária">?</summary><p>Cada função tem um preço por mês. Ligada, ela cobra a diária (o preço do mês dividido por 30) só nos dias em que ficou ligada. Você liga e desliga quando quiser.</p></details>
         </div>
-        <div class="cartao luz mini" data-r style="--d:3">
+        <div class="cartao luz mini tem-q" data-r style="--d:3">
           <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg></span>
-          <h3>Teto de R$ 297 por mês</h3>
-          <p>Somadas, as funções nunca passam de R$ 9,90 por dia nem de R$ 297 no mês. Passou disso, o resto do dia (ou do mês) sai de graça: com as funções no teto todo dia, o 31º dia do mês não é cobrado. A IA e a capacidade extra ficam fora do teto.</p>
+          <h3>Teto de <span class="nq">R$ 297</span> por mês</h3>
+          <p>E no máximo R$ 9,90 por dia.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre o teto">?</summary><p>Somadas, as funções nunca passam de R$ 9,90 por dia nem de R$ 297 no mês. Passou disso, o resto do dia (ou do mês) sai de graça: com as funções no teto todo dia, o 31º dia do mês não é cobrado. A IA e a capacidade extra ficam fora do teto.</p></details>
         </div>
       </div>
       <!-- Os preços vêm de docs/COBRANCA.md (data-mes, em reais; data-dia = mês ÷ 30, arredondado para cima no centavo).
            Mudou lá, mude aqui: testes/seguranca_site_test.py confere função por função. -->
       <div class="cartao tp" data-r id="tabela-precos">
-        <div class="tp-topo"><h3>Preço de cada função</h3><p>O valor por mês e, ao lado, quanto sai por dia ligado.</p></div>
+        <div class="tp-topo"><h3>Preço de cada função</h3><p>De R$ 5 a R$ 39 por mês</p></div>
+        <p class="tp-total">Todas as 37 funções ligadas somam R$ 537 por mês. Com o teto, você paga no máximo <b>R$ 297 por mês</b>.</p>
+        <details class="tp-abrir">
+        <summary>Ver as 37 funções</summary>
+        <p class="tp-nota">O valor por mês e, ao lado, quanto sai por dia ligado.</p>
         <div class="tp-grade">
           <div class="tp-grupo" data-grupo="Iscas">
             <table>
@@ -1214,6 +1316,7 @@
                 <tr data-funcao="datas_fortes" data-mes="9" data-dia="0.30"><th scope="row">Plano para datas fortes</th><td>R$ 9</td><td>R$ 0,30</td></tr>
                 <tr data-funcao="acompanhamento" data-mes="9" data-dia="0.30"><th scope="row">Acompanhamento do cenário</th><td>R$ 9</td><td>R$ 0,30</td></tr>
                 <tr data-funcao="melhor_mes" data-mes="5" data-dia="0.17"><th scope="row">Melhor mês</th><td>R$ 5</td><td>R$ 0,17</td></tr>
+                <tr data-funcao="explicar" data-mes="5" data-dia="0.17"><th scope="row">Perguntar à IA</th><td>R$ 5</td><td>R$ 0,17</td></tr>
               </tbody>
             </table>
           </div>
@@ -1228,10 +1331,10 @@
             </table>
           </div>
         </div>
-        <p class="tp-total">Todas as 36 funções ligadas somam R$ 532 por mês. Com o teto, você paga no máximo <b>R$ 297 por mês</b>.</p>
+        </details>
       </div>
       <div class="grade3 extras">
-        <div class="cartao extra" data-r id="capacidade-extra">
+        <div class="cartao extra tem-q" data-r id="capacidade-extra">
           <h3>Capacidade extra</h3>
           <p class="fora">Fora do teto. Só para quem passa da base grátis.</p>
           <ul>
@@ -1240,9 +1343,9 @@
             <li data-extra="leitura_hora" data-mes="19"><span>Vendas lidas de hora em hora</span><b>R$ 19 <small>por mês</small></b></li>
             <li data-extra="faixa_pedidos" data-mes="15"><span>Cada 1.000 pedidos no mês além de 1.000</span><b>R$ 15 <small>uma vez no mês</small></b></li>
           </ul>
-          <p class="obs">As três primeiras também são cobradas por dia, como as funções.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a capacidade extra">?</summary><p>As três primeiras também são cobradas por dia, como as funções.</p></details>
         </div>
-        <div class="cartao extra" data-r style="--d:1" id="ia-por-uso">
+        <div class="cartao extra tem-q" data-r style="--d:1" id="ia-por-uso">
           <h3>IA por uso</h3>
           <p class="fora">Fora do teto. Só cobra quando a IA responde.</p>
           <ul>
@@ -1251,29 +1354,31 @@
             <li data-ia="robo"><span>Resposta do robô de perguntas</span><b>R$ 1,50</b></li>
             <li data-ia="gerador_anuncios"><span>Anúncio gerado <small>(em breve)</small></span><b>R$ 3,90</b></li>
           </ul>
-          <p class="obs">Com a sua própria chave da Anthropic salva no app, a IA não gasta saldo.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a IA por uso">?</summary><p>Com a sua própria chave da Anthropic salva no app, a IA não gasta saldo.</p></details>
         </div>
-        <div class="cartao extra" data-r style="--d:2" id="recarga">
+        <div class="cartao extra tem-q" data-r style="--d:2" id="recarga">
           <h3>Recarga e bônus</h3>
-          <p class="fora">De R$ 100, 200, 500 ou 1.000, ou outro valor de R$ 100 a R$ 5.000.</p>
+          <p class="fora">De R$ 100 a R$ 5.000.</p>
           <ul>
             <li data-bonus="200"><span>A partir de R$ 200</span><b>+5% de crédito</b></li>
             <li data-bonus="500"><span>A partir de R$ 500</span><b>+10% de crédito</b></li>
             <li data-bonus="1000"><span>A partir de R$ 1.000</span><b>+15% de crédito</b></li>
+            <li><span>Fundador: 20 primeiras empresas</span><b>+30% por 12 meses</b></li>
           </ul>
-          <p class="obs"><b>Fundador:</b> as 20 primeiras empresas que recarregarem ganham +30% em toda recarga, por 12 meses. Vale o maior bônus: os dois não somam.</p>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a recarga e os bônus">?</summary><p>De R$ 100, 200, 500 ou 1.000, ou outro valor de R$ 100 a R$ 5.000. <b>Fundador:</b> as 20 primeiras empresas que recarregarem ganham +30% em toda recarga, por 12 meses. Vale o maior bônus: os dois não somam.</p></details>
         </div>
       </div>
       <div class="cartao teste7" data-r id="teste">
         <div>
           <h3>Teste grátis de 7 dias</h3>
-          <p>Toda empresa nova começa com todas as funções ligadas de graça por 7 dias, menos a IA e a capacidade extra, sem informar cartão. No fim, o ECI mostra quais funções você usou e quanto custa deixar só elas ligadas. Sem recarga, você continua na base grátis.</p>
+          <p>Todas as funções ligadas, sem cartão.</p>
+          <details class="mais"><summary>Como funciona o teste</summary><p>Toda empresa nova começa com todas as funções ligadas de graça por 7 dias, menos a IA e a capacidade extra, sem informar cartão. No fim, o ECI mostra quais funções você usou e quanto custa deixar só elas ligadas. Sem recarga, você continua na base grátis.</p></details>
         </div>
         <a class="btn pri" href="https://ecicore.tech">Testar 7 dias grátis</a>
       </div>
       <div class="precos-pe" data-r>
         <p>Hoje o cadastro é por convite. Ainda não tem o seu? <a target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja.">Peça pelo WhatsApp</a>.</p>
-        <p class="rodape">Acabou o saldo? As funções pagas pausam, com os dados guardados, e voltam sozinhas depois da recarga. Nada é apagado. O pagamento é feito na página do Asaas (Pix, boleto ou cartão): o ECI não vê nem guarda os dados do seu cartão. <a href="seguranca.html">Veja como protegemos o ECI</a>.</p>
+        <details class="mais rodape"><summary>E se o saldo acabar?</summary><p>Acabou o saldo? As funções pagas pausam, com os dados guardados, e voltam sozinhas depois da recarga. Nada é apagado. O pagamento é feito na página do Asaas (Pix, boleto ou cartão): o ECI não vê nem guarda os dados do seu cartão. <a href="seguranca.html">Veja como protegemos o ECI</a>.</p></details>
       </div>
     </div>
   </section>
@@ -1287,7 +1392,7 @@
       </div>
       <div class="faq" data-r>
         <details><summary>Preciso entender de finanças ou de planilha?</summary><p>Não. O ECI faz as contas e mostra o resultado em português simples. Quando aparece uma palavra como margem ou cobertura, a explicação vem junto.</p></details>
-        <details><summary>Como o ECI pega as minhas vendas?</summary><p>No Mercado Livre, pela conexão oficial: você autoriza com a sua conta e as vendas chegam sozinhas. Na Shopee, por enquanto, você baixa o relatório de pedidos no painel da Shopee e envia no ECI. A conexão automática da Shopee depende da liberação da própria Shopee.</p></details>
+        <details><summary>Como o ECI pega as minhas vendas?</summary><p>Pela conexão oficial dos dois marketplaces: você autoriza com a sua conta, na página do próprio Mercado Livre ou da própria Shopee, e as vendas chegam sozinhas. Se preferir, também dá para enviar o relatório de pedidos exportado do painel — serve para trazer o histórico antigo, de antes de você conectar.</p></details>
         <details><summary>Preciso passar a senha da minha loja?</summary><p>Nunca. A autorização é feita na página do próprio marketplace, e você pode cancelar quando quiser.</p></details>
         <details><summary>O ECI mexe nos meus anúncios ou nos meus preços?</summary><p>Sozinho, nunca. O ECI analisa e sugere. Qualquer mudança na sua loja só acontece se você aprovar.</p></details>
         <details><summary>A IA pode inventar um número?</summary><p>Os números não saem da IA. Quem calcula é o sistema, com as suas vendas e os seus custos. A IA recebe os números prontos e só explica o que eles querem dizer e o que fazer.</p></details>
@@ -1296,7 +1401,7 @@
         <details><summary>Como é o pagamento? É seguro?</summary><p>Você paga na página do Asaas, instituição de pagamento autorizada pelo Banco Central, por Pix, boleto ou cartão. O ECI não vê nem guarda os dados do seu cartão, e o crédito entra na sua carteira quando o próprio Asaas confirma o pagamento. Os detalhes estão na <a href="seguranca.html">página de segurança</a>.</p></details>
         <details><summary>Funciona no celular?</summary><p>Sim. O ECI abre no navegador do celular, do tablet e do computador.</p></details>
         <details><summary>Tenho mais de uma conta. Funciona?</summary><p>Sim. Você vê cada conta separada e o total de todas juntas.</p></details>
-        <details><summary>Posso ver antes de contratar?</summary><p>Sim. A <a href="index.html">demonstração</a> abre as telas com dados fictícios, sem cadastro.</p></details>
+        <details><summary>Posso ver antes de contratar?</summary><p>Sim, de duas formas: a página <a href="index.html">como o ECI funciona</a> explica o programa tela por tela, e a base do ECI é grátis, sem prazo — peça o convite no WhatsApp e use com as suas próprias vendas. Uma demonstração aberta ao público, sem cadastro, não está no ar.</p></details>
         <details><summary>E se eu quiser sair?</summary><p>Você pode baixar todos os seus dados e encerrar a conta da empresa quando quiser. Ao encerrar, o banco de dados e as planilhas da sua empresa são apagados.</p></details>
       </div>
     </div>
@@ -1307,12 +1412,12 @@
     <div class="wrap">
       <div class="fim-caixa" data-r>
         <h2>Descubra quanto sobra das <span class="grad">suas vendas</span>.</h2>
-        <p>Chame no WhatsApp e peça o seu convite. Se preferir, veja antes a demonstração.</p>
+        <p>Peça o seu convite no WhatsApp, ou veja antes como o ECI funciona.</p>
         <div class="ctas">
           <a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja."><svg class="ic zap-ic" aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
-          <a class="btn sec" href="index.html">Ver demonstração<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="btn sec" href="index.html">Como o ECI funciona<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
         </div>
-        <p class="nota"><span class="nq">WhatsApp (11) 96355-3111</span><span class="pt-meio"> · </span><span class="nq">a demonstração usa dados fictícios</span></p>
+        <p class="nota"><span class="nq">WhatsApp (11) 96355-3111</span><span class="pt-meio"> · </span><span class="nq">a base é grátis, sem prazo</span></p>
       </div>
     </div>
   </section>
@@ -1332,6 +1437,7 @@
           <li><a href="#estoque">Estoque</a></li>
           <li><a href="#ia">A IA que explica</a></li>
           <li><a href="#precos">Preços</a></li>
+          <li><a href="calculadora.html">Calculadora grátis</a></li>
           <li><a href="#faq">Dúvidas</a></li>
         </ul>
       </div>
@@ -1341,7 +1447,7 @@
           <li>WhatsApp <a class="nq" href="https://wa.me/5511963553111" target="_blank" rel="noopener">(11) 96355-3111</a></li>
           <li><a href="mailto:rgrtec@gmail.com">rgrtec@gmail.com</a></li>
           <li><a href="https://ecicore.tech">Entrar no ECI</a></li>
-          <li><a href="index.html">Demonstração</a></li>
+          <li><a href="index.html">Como o ECI funciona</a></li>
           <li><a href="seguranca.html">Segurança</a></li>
           <li><a href="privacidade.html">Privacidade</a></li>
         </ul>
