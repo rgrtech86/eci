@@ -4,8 +4,7 @@
  * - Carregado no <head> SEM defer: só decide se a tela vai aparecer e põe a capa escura (html.ent-vai, em css/entrada.css),
  *   para a página não piscar antes; a tela é montada quando o HTML termina de chegar. Se algo falhar, a capa some sozinha
  *   (2,5 s) e a página segue normal: a página inteira continua no HTML (Google e leitores de tela leem tudo).
- * - Aparece uma vez por aba: guarda só a marca "eci-entrada" = "1" no sessionStorage (fica no navegador, some ao fechar a aba,
- *   não vai a servidor nenhum). Sem sessionStorage, aparece a cada carregamento (com "Pular").
+ * - Aparece a cada carregamento da página (pedido dos donos, 20/12), sempre com "Pular". Não guarda nada no navegador.
  * - Não aparece: com endereço com #seção (quem veio de um link para uma parte da página, como o menu da calculadora), para
  *   robôs de busca e no navegador controlado por teste automático (a não ser com ?entrada=1 no endereço, que o
  *   testes/entrada_site_test.py usa). ?entrada=0 desliga.
@@ -15,27 +14,25 @@
  */
 (function () {
   "use strict";
-  var w = window, d = document, raiz = d.documentElement, CHAVE = "eci-entrada";
+  var w = window, d = document, raiz = d.documentElement;
   var busca = location.search;
   var forcar = /[?&]entrada=1\b/.test(busca);
 
-  function jaViu() { try { return w.sessionStorage.getItem(CHAVE) === "1"; } catch (e) { return false; } }
-  function marcar() { try { w.sessionStorage.setItem(CHAVE, "1"); } catch (e) { /* sem armazenamento: aparece de novo no próximo carregamento */ } }
 
-  if (/[?&]entrada=0\b/.test(busca) || jaViu() || location.hash.length > 1) return;
+  if (/[?&]entrada=0\b/.test(busca) || location.hash.length > 1) return;
   if (!forcar && (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent || ""))) return;
   if (!("querySelector" in d) || !w.requestAnimationFrame) return;
 
   raiz.classList.add("ent-vai");
 
   /* ---------- o que a IA fala, e quando cada palavra começa (s), medido no próprio áudio ---------- */
-  var TEXTO = "Olá, eu sou a inteligência do ECI. Eu junto o Mercado Livre e a Shopee numa tela só, e mostro quanto sobra de verdade em cada venda. Seja bem-vindo!";
-  var DESTAQUE = { 21: 1, 22: 1, 23: 1 };              // "sobra de verdade" (posição da palavra, a partir de 0)
+  var TEXTO = "Olá, eu sou a inteligência do ECI. Mercado Livre e Shopee numa tela só, com a gestão completa: vendas, estoque, preços e lucro. Do primeiro pedido ao topo das vendas, eu estou com você. Seja bem-vindo!";
+  var DESTAQUE = { 16: 1, 17: 1, 26: 1, 27: 1, 28: 1, 29: 1 };   // "gestão completa" e "ao topo das vendas"
   var VOZES = {
-    masculina: { nome: "masculina", arq: "audio/boas-vindas-masculina.mp3", dur: 10.16,
-      t: [0.3, 0.74, 0.8, 0.96, 1.06, 1.62, 1.8, 2.66, 2.92, 3.14, 3.3, 3.5, 3.94, 4.16, 4.3, 4.74, 4.88, 5.26, 5.62, 6.16, 6.62, 6.88, 7.34, 7.46, 7.84, 8.06, 8.26, 9.16, 9.56] },
-    feminina: { nome: "feminina", arq: "audio/boas-vindas-feminina.mp3", dur: 10.75,
-      t: [0.3, 0.88, 0.92, 1.08, 1.2, 1.82, 1.96, 2.92, 3.08, 3.36, 3.52, 3.74, 4.22, 4.54, 4.68, 4.98, 5.14, 5.42, 5.76, 6.4, 6.78, 7.02, 7.46, 7.6, 7.96, 8.26, 8.52, 9.46, 9.86] }
+    masculina: { nome: "masculina", arq: "audio/boas-vindas-masculina.mp3", dur: 14.14,
+      t: [0.3, 0.86, 0.92, 1.08, 1.14, 1.72, 1.9, 2.94, 3.4, 3.7, 3.82, 4.4, 4.54, 4.84, 5.54, 5.68, 5.74, 6.1, 7.24, 7.64, 8.06, 8.34, 8.5, 9.3, 9.44, 9.74, 10.26, 10.4, 10.74, 10.84, 11.62, 11.68, 11.92, 12.12, 13.06, 13.42] },
+    feminina: { nome: "feminina", arq: "audio/boas-vindas-feminina.mp3", dur: 14.44,
+      t: [0.3, 0.88, 0.92, 1.08, 1.2, 1.8, 1.96, 2.9, 3.38, 3.8, 3.92, 4.3, 4.38, 4.68, 5.28, 5.42, 5.5, 5.82, 6.88, 7.4, 7.96, 8.3, 8.46, 9.4, 9.48, 9.86, 10.38, 10.52, 10.8, 10.88, 11.68, 11.76, 12.02, 12.24, 13.16, 13.54] }
   };
   var calmo = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -56,10 +53,10 @@
         '<p class="ent-marca ent-sobe d0"><b>ECI</b><span>E-Commerce Intelligence</span></p>' +
         '<div class="ent-pilha">' +
           '<div class="ent-convite">' +
-            '<h2 id="ent-titulo" class="ent-h ent-sobe d1">Saiba quanto <span class="ent-grad">sobra de verdade</span> em cada venda</h2>' +
+            '<h2 id="ent-titulo" class="ent-h ent-sobe d1">Gestão completa, do primeiro pedido <span class="ent-grad">ao topo das vendas</span></h2>' +
             '<p class="ent-sub ent-sobe d2"><span><i class="ml"></i>Mercado Livre</span><span>+</span><span><i class="sh"></i>Shopee</span><span>numa tela só.</span></p>' +
             '<div class="ent-botoes ent-sobe d3">' +
-              '<button type="button" class="ent-btn pri" data-ent="ouvir"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Entrar e ouvir<small>10 s</small></button>' +
+              '<button type="button" class="ent-btn pri" data-ent="ouvir"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Entrar e ouvir<small>14 s</small></button>' +
               '<button type="button" class="ent-btn sec" data-ent="entrar">Entrar sem som ' + I_SETA + "</button>" +
             "</div>" +
             '<div class="ent-voz ent-sobe d4"><span id="ent-voz-rot">Voz da IA</span>' +
@@ -99,7 +96,6 @@
 
     audio.src = voz.arq;
     d.body.appendChild(caixa);
-    marcar();
     raiz.classList.add("ent-aberta");
     raiz.classList.remove("ent-vai");
     // a página por baixo fica fora do alcance do teclado e do leitor de tela enquanto a tela está aberta
