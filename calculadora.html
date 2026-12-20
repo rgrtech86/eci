@@ -326,7 +326,7 @@
             <div class="campo" id="campo-ml-fixa">
               <span class="rot"><label for="f-ml-fixa">Tarifa fixa</label>
                 <span class="dica"><button type="button" class="q" aria-expanded="false" aria-controls="d-ml-fixa" aria-label="Sobre a tarifa fixa do Mercado Livre">?</button>
-                  <span class="balao dir" id="d-ml-fixa" role="note" hidden><b>Só abaixo de R$ 79, por unidade.</b> Desde 02/03/2026 o valor muda com o peso e o tamanho do pacote. Preenchemos com o de um item leve (até 0,3 kg): R$ 5,65 até R$ 18,99; R$ 6,55 até R$ 48,99; R$ 7,75 até R$ 78,99. Mais pesado? Pegue o valor no Simulador de Custos do Mercado Livre e digite aqui.</span></span>
+                  <span class="balao dir" id="d-ml-fixa" role="note" hidden><b>Só abaixo de R$ 79, por unidade.</b> É o custo de envio que o Mercado Livre cobra mesmo quando o comprador paga o frete, e muda com o peso e o tamanho do pacote. Preenchemos com a tabela oficial para item até 0,3 kg (Full, Coleta e Agências; reputação verde, MercadoLíder ou sem reputação): R$ 5,65 até R$ 18,99 (no máximo metade do preço); R$ 6,85 até R$ 48,99; R$ 8,15 até R$ 78,99. Mais pesado, Flex ou outra reputação? Pegue o valor no Simulador de Custos do Mercado Livre e digite aqui.</span></span>
               </span>
               <span class="entrada"><span>R$</span><input id="f-ml-fixa" data-reais inputmode="decimal" placeholder="0,00" aria-label="Tarifa fixa do Mercado Livre em reais"></span>
             </div>
@@ -350,7 +350,7 @@
           <div class="campo">
             <span class="rot"><label for="f-sh-frete">Frete que você paga</label> <span class="opc">(em geral, zero)</span>
               <span class="dica"><button type="button" class="q" aria-expanded="false" aria-controls="d-sh" aria-label="Sobre as taxas da Shopee">?</button>
-                <span class="balao" id="d-sh" role="note" hidden><b>Na Shopee a taxa muda pela faixa de preço</b>, não pela categoria (tabela de 01/10/2026): até R$ 79,99 = 20% + R$ 4,50; de R$ 80 a R$ 99,99 = 14% + R$ 16; de R$ 100 a R$ 199,99 = 14% + R$ 20; a partir de R$ 200 = 14% + R$ 26. Abaixo de R$ 9, a parte fixa é metade do preço. CPF com mais de 450 pedidos em 90 dias paga mais R$ 3 por item. O frete grátis já está dentro da taxa: só preencha se você paga algum frete à parte.</span></span>
+                <span class="balao" id="d-sh" role="note" hidden><b>Na Shopee a taxa muda pela faixa de preço</b>, não pela categoria (tabela de 01/10/2026): até R$ 79,99 = 20% + R$ 4,50; de R$ 80 a R$ 99,99 = 14% + R$ 16; de R$ 100 a R$ 199,99 = 14% + R$ 20; a partir de R$ 200 = 14% + R$ 26. Abaixo de R$ 9, a parte fixa é metade do preço. CPF com mais de 450 pedidos em 90 dias paga mais R$ 3 por item; vendedor CPF com produto abaixo de R$ 12 tem uma tabela menor, que a calculadora não detalha. O frete grátis já está dentro da taxa: só preencha se você paga algum frete à parte.</span></span>
             </span>
             <span class="entrada"><span>R$</span><input id="f-sh-frete" data-reais inputmode="decimal" placeholder="0,00" aria-label="Frete que você paga na Shopee em reais"></span>
           </div>
@@ -363,7 +363,7 @@
           <p id="veredito">Digite o preço de venda para ver a conta.</p>
           <span class="regra-data">Regras de dez/2026
             <span class="dica"><button type="button" class="q" aria-expanded="false" aria-controls="d-regras" aria-label="De onde vêm as regras">?</button>
-              <span class="balao dir" id="d-regras" role="note" hidden><b>Conta por unidade, igual à do ECI.</b> Valores lidos em páginas públicas em 20/12/2026: Shopee, tabela de 01/10/2026; Mercado Livre, custos de 02/03/2026. As regras mudam: confira as regras atuais no marketplace antes de mudar um preço. Não inclui anúncios pagos, cupons, afiliados nem devoluções.</span></span>
+              <span class="balao dir" id="d-regras" role="note" hidden><b>Conta por unidade, igual à do ECI.</b> Valores conferidos nas páginas oficiais em 20/12/2026: Shopee, Política de Comissão (atualizada em 01/10/2026); Mercado Livre, tarifas de venda e tabela &#8220;Custos dos Envios&#8221;. As regras mudam: confira as regras atuais no marketplace antes de mudar um preço. Não inclui anúncios pagos, cupons, afiliados nem devoluções.</span></span>
           </span>
         </div>
 
@@ -421,18 +421,18 @@
             </table>
           </div>
           <div>
-            <h3><span class="lk s1"></span>Tarifa fixa Mercado Livre (item leve)</h3>
+            <h3><span class="lk s1"></span>Tarifa fixa Mercado Livre (item até 0,3 kg)</h3>
             <table>
               <tbody>
                 <tr data-ate="19"><th scope="row">até R$ 18,99</th><td>R$ 5,65</td></tr>
-                <tr data-ate="49"><th scope="row">R$ 19 a R$ 48,99</th><td>R$ 6,55</td></tr>
-                <tr data-ate="79"><th scope="row">R$ 49 a R$ 78,99</th><td>R$ 7,75</td></tr>
+                <tr data-ate="49"><th scope="row">R$ 19 a R$ 48,99</th><td>R$ 6,85</td></tr>
+                <tr data-ate="79"><th scope="row">R$ 49 a R$ 78,99</th><td>R$ 8,15</td></tr>
                 <tr data-ate=""><th scope="row">a partir de R$ 79</th><td>frete por sua conta</td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <p class="nota-regras">Valores por unidade vendida. Regras de dez/2026; confira as regras atuais no marketplace.</p>
+        <p class="nota-regras">Estimativa por unidade vendida, não é o valor oficial do marketplace. As taxas mudam por categoria, reputação, peso, tamanho, tipo de envio e promoções: confira as regras atuais no marketplace antes de mudar um preço.</p>
       </div>
     </form>
   </section>
@@ -457,6 +457,7 @@
 </a>
 
 <footer>
+  <!-- IDENTIFICAÇÃO DA EMPRESA (Decreto 7.962/2013, art. 2º): falta a razão social, o CNPJ e o endereço. Os donos ainda não informaram: NÃO inventar. -->
   <div class="wrap">
     <span>E-Commerce Intelligence · RGRTECH © 2026. Mercado Livre e Shopee são marcas dos seus titulares; o ECI não tem vínculo com essas empresas.</span>
     <nav aria-label="Rodapé">

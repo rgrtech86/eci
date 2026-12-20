@@ -12,8 +12,13 @@
  * as linhas da tela sempre fecham com a sobra. testes/calculadora_site_test.py confere com o Python, centavo a centavo.
  *
  * Os VALORES: o código do ECI não guarda taxa de marketplace (ele lê a tarifa de cada pedido); só o limite de R$ 79 do frete
- * grátis do ML está no código (regras_taxas.PARTIDA, ml.frete_gratis). Os demais valores abaixo foram lidos em páginas
- * públicas em 20/12/2026, com fonte e data, como pede o Sismógrafo. Ao mudar uma regra, troque aqui e na frase "Regras de ..." da página.
+ * grátis do ML está no código (regras_taxas.PARTIDA, ml.frete_gratis). Os demais valores abaixo foram conferidos nas páginas
+ * OFICIAIS em 20/12/2026, com fonte e data, como pede o Sismógrafo:
+ *  - Shopee: Política de Comissão para vendedores CNPJ e CPF (Centro de Educação do Vendedor, atualizada em 01/10/2026);
+ *  - Mercado Livre: tarifa de venda (Central de aprendizagem, "Como funcionam as taxas") e a tabela "Custos dos Envios"
+ *    (Ajuda 40538: Full, Coleta e Agências; reputação verde, MercadoLíder ou sem reputação). Antes vinham de blogs, e a tarifa
+ *    fixa do ML estava errada em duas faixas (R$ 6,55 e R$ 7,75; o certo, para item até 0,3 kg, é R$ 6,85 e R$ 8,15).
+ * Ao mudar uma regra, troque aqui, na tabela e nos "?" da página e em testes/calculadora_site_test.py.
  */
 (function () {
   "use strict";
@@ -26,14 +31,17 @@
         fonte: "código do ECI (backend/regras_taxas.py, ml.frete_gratis)" },
       comissao: {
         "Clássico": { chave: "ml.comissao.classico", forma: "percentual", parametros: { pct: 14.0, teto: null },
+          fonte: "https://vendedores.mercadolivre.com.br/nota/como-funcionam-as-taxas-do-mercado-livre",
           nota: "Muda por categoria (cerca de 10% a 14%). Padrão: o mais alto da faixa, para não prometer lucro a mais." },
         "Premium": { chave: "ml.comissao.premium", forma: "percentual", parametros: { pct: 19.0, teto: null },
+          fonte: "https://vendedores.mercadolivre.com.br/nota/como-funcionam-as-taxas-do-mercado-livre",
           nota: "Muda por categoria (cerca de 15% a 19%). Padrão: o mais alto da faixa, para não prometer lucro a mais." }
       },
       tarifa_fixa: { chave: "ml.tarifa_fixa", forma: "fixa_por_faixa", vigencia: "2026-03-02",
-        parametros: { faixas: [{ ate: 19.0, valor: 5.65 }, { ate: 49.0, valor: 6.55 }, { ate: 79.0, valor: 7.75 }, { ate: null, valor: 0.0 }] },
-        nota: "Desde 02/03/2026 o custo por unidade abaixo de R$ 79 muda com o peso e o tamanho. Valores de item leve (até 0,3 kg).",
-        fonte: "https://blog.tecnospeed.com.br/?p=34484" }
+        parametros: { faixas: [{ ate: 19.0, valor: 5.65 }, { ate: 49.0, valor: 6.85 }, { ate: 79.0, valor: 8.15 }, { ate: null, valor: 0.0 }] },
+        metade_abaixo_de: 19.0,   // abaixo de R$ 19, o custo é no máximo metade do preço (nota * da tabela oficial)
+        nota: "Abaixo de R$ 79 o custo por unidade muda com o peso e o tamanho (cobrado mesmo se o comprador paga o envio). Valores de item até 0,3 kg, Full, Coleta e Agências, reputação verde, MercadoLíder ou sem reputação.",
+        fonte: "https://www.mercadolivre.com.br/ajuda/40538" }
     },
     shopee: {
       vigencia: "2026-10-01",
@@ -43,7 +51,7 @@
         parametros: { faixas: [{ ate: 80.0, valor: 4.5 }, { ate: 100.0, valor: 16.0 }, { ate: 200.0, valor: 20.0 }, { ate: null, valor: 26.0 }] } },
       metade_abaixo_de: 9.0,      // abaixo de R$ 9, a taxa fixa é no máximo metade do preço (CNPJ)
       extra_cpf_volume: 3.0,      // CPF com mais de 450 pedidos em 90 dias: + R$ 3 por item
-      fonte: "https://centraldovarejo.com.br/?p=46956"
+      fonte: "https://seller.shopee.com.br/edu/article/26839/Comissao-para-vendedores-CNPJ-e-CPF-em-2026"
     }
   };
 
@@ -90,7 +98,10 @@
     var pctMl = num(m.pct, REGRAS.ml.comissao[tipo].parametros.pct);
     var acima = preco >= REGRAS.ml.frete_gratis.parametros.limite;
     var fixaMl = num(m.fixa, null);
-    if (fixaMl === null || acima) fixaMl = taxaUnidade("fixa_por_faixa", REGRAS.ml.tarifa_fixa.parametros, preco);
+    if (fixaMl === null || acima) {
+      fixaMl = taxaUnidade("fixa_por_faixa", REGRAS.ml.tarifa_fixa.parametros, preco);
+      if (preco < REGRAS.ml.tarifa_fixa.metade_abaixo_de) fixaMl = Math.min(fixaMl, preco / 2);
+    }
     var ml = fechar("Mercado Livre", precoC, {
       comissao: cent(taxaUnidade("percentual", { pct: pctMl, teto: null }, preco)),
       fixa: cent(fixaMl),
@@ -183,7 +194,9 @@
     // a tarifa fixa do ML só existe abaixo de R$ 79
     $("#f-ml-fixa").disabled = acima;
     $("#campo-ml-fixa").classList.toggle("apagado", acima);
-    $("#f-ml-fixa").placeholder = acima ? "0,00" : brl(cent(taxaUnidade("fixa_por_faixa", REGRAS.ml.tarifa_fixa.parametros, preco))).replace("R$ ", "");
+    var fixaTab = taxaUnidade("fixa_por_faixa", REGRAS.ml.tarifa_fixa.parametros, preco);
+    if (preco < REGRAS.ml.tarifa_fixa.metade_abaixo_de) fixaTab = Math.min(fixaTab, preco / 2);
+    $("#f-ml-fixa").placeholder = acima ? "0,00" : brl(cent(fixaTab)).replace("R$ ", "");
     $("#f-ml-pct").placeholder = pctCurto(REGRAS.ml.comissao[tipoMl].parametros.pct);
 
     var vazio = !(preco > 0);
