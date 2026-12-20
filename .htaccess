@@ -28,5 +28,5 @@ RedirectMatch 404 /\.git
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-vPYPBqeDuzpOEEGxX8Pg874PVMTz/11JGtDKQCe09fM=' 'sha256-LI8KkEl+RvgKkcojA+imx6euF9c+CWPtwnKWWWTMaIw=' 'sha256-n3xvdmEMrm785/VMSsL2UDyw3+mpZZHdqfu3Fdtb664='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-vPYPBqeDuzpOEEGxX8Pg874PVMTz/11JGtDKQCe09fM=' 'sha256-LI8KkEl+RvgKkcojA+imx6euF9c+CWPtwnKWWWTMaIw=' 'sha256-x45ap20Cgung5TdbYja+qdI6U/6GAc22JiiT3ybm+gc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 </IfModule>
