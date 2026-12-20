@@ -24,6 +24,9 @@
 <script>(function(r){r.className="js";function v(){if(!window.eciPronto)r.className=""}addEventListener("error",v);addEventListener("load",v)})(document.documentElement)</script>
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/simulador.js" defer></script>
+<link rel="stylesheet" href="css/entrada.css">
+<script src="js/entrada.js"></script>
 <style>
   @font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url(fonts/inter-var.woff2) format("woff2"); }
   @font-face { font-family: "Sora"; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/sora-700.woff2) format("woff2"); }
@@ -637,6 +640,140 @@
     .zonas-leg + .est .trilho { margin-bottom: 18px; }
     .total-pe b { font-size: 17px; }
   }
+  /* ---------- simulador de recarga (seção Preços; a conta está em js/simulador.js, com os valores de backend/cobranca.py) */
+  .sim { margin-top: 18px; padding: 30px; border-color: rgba(103,232,249,.3); background: linear-gradient(180deg, rgba(34,211,238,.07), rgba(139,92,246,.06) 55%, rgba(255,255,255,.02)); box-shadow: 0 40px 100px -60px rgba(34,211,238,.55); }
+  html:not(.js) .sim, html:not(.js) .sim-placar { display: none; }
+  .sim [hidden] { display: none !important; }
+  .sim-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 22px; }
+  .sim-cab h3 { display: flex; align-items: center; gap: 12px; font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--titulo); letter-spacing: -.02em; color: #fff; }
+  .sim-cab h3 .ic { width: 26px; height: 26px; color: var(--ciano-2); }
+  .sim-cab p { margin: 0; font-size: 14.5px; color: var(--apagado); }
+  .sim-grade { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 26px; align-items: start; }
+  .sim-esq { position: sticky; top: 92px; display: grid; gap: 14px; }
+  .sim-bloco { border: 1px solid var(--linha); border-radius: 18px; background: rgba(7,11,22,.55); padding: 18px; }
+  .sim-rot { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ciano-2); margin: 0 0 12px; }
+  .sim-linha { display: grid; grid-template-columns: minmax(0, 1fr) 132px; align-items: center; gap: 14px; }
+  .sim-entrada { display: flex; align-items: center; border: 1px solid var(--linha-2); background: rgba(255,255,255,.05); border-radius: 12px; transition: border-color .2s, background .2s; }
+  .sim-entrada:focus-within { border-color: rgba(103,232,249,.7); background: rgba(255,255,255,.08); }
+  .sim-entrada span { padding-left: 12px; font-size: 14.5px; font-weight: 600; color: var(--apagado); }
+  .sim-entrada input { flex: 1; min-width: 0; width: 100%; height: 46px; border: 0; background: none; outline: none; padding: 0 12px 0 6px; font: 650 19px/1 var(--fonte); font-variant-numeric: tabular-nums; color: #fff; }
+  .sim-aviso { margin: 8px 0 0; font-size: 12.5px; color: #fde68a; }
+  /* a barra (input range) */
+  .sim-barra { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; --p: 50%; }
+  .sim-barra::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #7c3aed, #22d3ee var(--p), rgba(255,255,255,.1) var(--p)); }
+  .sim-barra::-moz-range-track { height: 8px; border-radius: 99px; background: rgba(255,255,255,.1); }
+  .sim-barra::-moz-range-progress { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #7c3aed, #22d3ee); }
+  .sim-barra::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: #fff; border: 4px solid #8b5cf6; box-shadow: 0 0 0 6px rgba(139,92,246,.25), 0 6px 16px rgba(0,0,0,.5); transition: box-shadow .2s; }
+  .sim-barra::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid #8b5cf6; box-shadow: 0 0 0 6px rgba(139,92,246,.25); }
+  .sim-barra:focus-visible { outline: none; }
+  .sim-barra:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 8px rgba(103,232,249,.45); }
+  .sim-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .sim-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 99px; border: 1px solid var(--linha-2); background: rgba(255,255,255,.04); font-size: 14px; font-weight: 600; color: var(--suave); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+  .sim-chip:hover { color: #fff; border-color: rgba(167,139,250,.6); }
+  .sim-chip[aria-pressed="true"] { color: #fff; background: rgba(139,92,246,.3); border-color: rgba(167,139,250,.75); }
+  #sim-atalhos { margin-top: 12px; }
+  /* crédito e faixas de bônus */
+  .sim-credito { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--linha); }
+  .sim-credito small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bom-2); }
+  .sim-credito strong { display: block; font: 700 clamp(30px, 3vw, 38px)/1.1 var(--titulo); letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sim-selo { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; color: #a7f3d0; background: rgba(52,211,153,.13); border: 1px solid rgba(52,211,153,.45); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sim-conta { width: 100%; margin: 0; font-size: 14px; color: var(--suave); }
+  .sim-faixas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 14px; }
+  .sim-faixa { position: relative; display: block; padding: 10px 0 0; font-size: 11.5px; line-height: 1.3; color: var(--apagado); text-align: center; }
+  .sim-faixa::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; border-radius: 99px; background: rgba(255,255,255,.1); transition: background .3s; }
+  .sim-faixa b { display: block; font-size: 13px; color: var(--suave); }
+  .sim-faixa small { display: block; font-size: 10.5px; }
+  .sim-faixa.passou::before { background: rgba(52,211,153,.45); }
+  .sim-faixa.on::before { background: var(--bom); box-shadow: 0 0 12px rgba(52,211,153,.6); }
+  .sim-faixa.on b { color: var(--bom-2); }
+  .sim-falta { margin: 10px 0 0; font-size: 13.5px; font-weight: 600; color: #fde68a; text-align: center; }
+  .sim-falta.max { color: var(--bom-2); }
+  /* resultado */
+  .sim-res { border-color: rgba(167,139,250,.45); background: linear-gradient(180deg, rgba(139,92,246,.2), rgba(139,92,246,.06)); }
+  .sim-dura { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .sim-dura strong { font: 700 clamp(32px, 3.2vw, 42px)/1.05 var(--titulo); letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; }
+  .sim-dura span { font-size: 14px; font-weight: 600; color: var(--violeta-3); }
+  .sim-ate { margin: 6px 0 0; font-size: 14.5px; color: var(--suave); }
+  .sim-custo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linha); font-size: 14.5px; color: var(--suave); }
+  .sim-custo b { color: #fff; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .sim-custo s { color: var(--apagado); font-variant-numeric: tabular-nums; }
+  .sim-teto { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: #06202a; background: var(--ciano-2); }
+  .sim-teto .ic { width: 14px; height: 14px; stroke-width: 2.6; }
+  .sim-extra { width: 100%; margin: 0; font-size: 12.5px; color: var(--apagado); }
+  .sem-nada .sim-custo { display: none; }
+  .sem-nada .sim-dura strong { font-size: clamp(26px, 2.4vw, 32px); }
+  /* IA por uso */
+  .sim-ia { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sim-ia li { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid var(--linha); font-size: 12.5px; line-height: 1.35; color: var(--apagado); }
+  .sim-ia b { font-size: 19px; color: #fff; font-variant-numeric: tabular-nums; }
+  .sim-ia span { color: var(--suave); }
+  /* as funções */
+  .sim-dir { display: grid; gap: 16px; min-width: 0; }
+  .sim-base { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 14px; border-radius: 14px; border: 1px dashed rgba(52,211,153,.45); background: rgba(52,211,153,.06); font-size: 14px; color: var(--suave); }
+  .sim-base > .ic { width: 18px; height: 18px; margin-top: 2px; color: var(--bom); stroke-width: 2.4; }
+  .sim-base b { color: #fff; }
+  .sim-base > span { flex: 1; }
+  .sim-grupo { margin-bottom: 14px; }
+  .sim-grupo-tit { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--apagado); }
+  .sim-grupo.tem .sim-grupo-tit { color: var(--violeta-3); }
+  .sim-f { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 6px 0 12px; border-radius: 10px; border: 1px solid var(--linha-2); background: rgba(255,255,255,.03); font-size: 13.5px; font-weight: 550; color: var(--suave); text-align: left; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+  .sim-f::before { content: ""; width: 14px; height: 14px; flex: none; border-radius: 4px; border: 1.5px solid rgba(255,255,255,.3); transition: background .2s, border-color .2s; }
+  .sim-f:hover { color: #fff; border-color: rgba(167,139,250,.6); }
+  .sim-f-preco { padding: 2px 7px; border-radius: 7px; background: rgba(255,255,255,.06); font-size: 12px; font-weight: 700; color: var(--apagado); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sim-f[aria-pressed="true"] { color: #fff; background: rgba(139,92,246,.22); border-color: rgba(167,139,250,.7); }
+  .sim-f[aria-pressed="true"]::before { border-color: var(--violeta-2); background: var(--violeta-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2306111f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .sim-f[aria-pressed="true"] .sim-f-preco { background: rgba(255,255,255,.14); color: #fff; }
+  .sim-combos { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .sim-combos .sim-rot { width: 100%; margin-bottom: 2px; }
+  .sim-chip.combo { border-color: rgba(103,232,249,.4); }
+  .sim-chip.limpar { color: var(--apagado); border-style: dashed; }
+  /* capacidade extra */
+  .sim-cap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sim-cap > div { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--linha); background: rgba(255,255,255,.03); font-size: 13.5px; color: var(--suave); }
+  .sim-cap small { font-size: 12px; color: var(--apagado); }
+  .sim-passo { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+  .sim-passo button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--linha-2); background: rgba(255,255,255,.05); font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; }
+  .sim-passo button:hover:not(:disabled) { border-color: rgba(167,139,250,.7); color: #fff; }
+  .sim-passo button:disabled { opacity: .35; cursor: default; }
+  .sim-passo output { min-width: 24px; text-align: center; font-size: 18px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+  .sim-liga { position: relative; width: 50px; height: 28px; margin-top: auto; border-radius: 99px; border: 1px solid var(--linha-2); background: rgba(255,255,255,.08); cursor: pointer; transition: background .2s, border-color .2s; }
+  .sim-liga::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s var(--suavizar); }
+  .sim-liga[aria-pressed="true"] { background: var(--violeta); border-color: var(--violeta-2); }
+  .sim-liga[aria-pressed="true"]::after { transform: translateX(22px); }
+  /* "?" com balão (o mesmo da calculadora) */
+  .sim-dica { position: relative; display: inline-flex; vertical-align: middle; }
+  .sim-q { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(103,232,249,.45); background: rgba(34,211,238,.08); color: var(--ciano-2); font-size: 11.5px; font-weight: 700; line-height: 1; padding: 0; cursor: pointer; display: inline-grid; place-items: center; text-transform: none; letter-spacing: 0; }
+  .sim-q:hover, .sim-q[aria-expanded="true"] { background: var(--ciano-2); color: #06202a; }
+  .sim-balao { position: absolute; z-index: 40; top: 27px; left: -12px; width: min(300px, calc(100vw - 48px)); margin: 0; background: #1a2340; border: 1px solid rgba(103,232,249,.4); border-radius: 14px; padding: 12px 14px; box-shadow: 0 22px 50px -14px rgba(0,0,0,.8); font-size: 13.5px; font-weight: 400; line-height: 1.5; color: var(--suave); text-transform: none; letter-spacing: 0; text-align: left; }
+  .sim-balao b { color: #fff; }
+  .sim-balao.dir { left: auto; right: -12px; }
+  /* chamada no pé */
+  .sim-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 22px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--linha); }
+  .sim-pe p { flex: 1 1 300px; margin: 0; font-size: 13.5px; color: var(--apagado); }
+  .sim-pe .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  /* placar fixo do celular */
+  .sim-placar { position: fixed; left: 10px; right: 82px; bottom: 12px; z-index: 59; display: none; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 16px; background: rgba(17,26,49,.95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(167,139,250,.45); box-shadow: 0 16px 40px -12px rgba(0,0,0,.8); font-size: 12px; color: var(--apagado); text-decoration: none; }
+  .sim-placar span { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .sim-placar b { font-size: 16px; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  @media (max-width: 1080px) {
+    .sim-grade { grid-template-columns: minmax(0, 1fr); }
+    .sim-esq { position: static; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .sim-esq > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .sim { padding: 20px 14px; }
+    .sim-esq { grid-template-columns: minmax(0, 1fr); }
+    .sim-bloco { padding: 16px 14px; }
+    .sim-linha { grid-template-columns: minmax(0, 1fr) 116px; gap: 10px; }
+    .sim-cap { grid-template-columns: minmax(0, 1fr); }
+    .sim-cap > div { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .sim-cap > div > span { flex: 1 1 60%; }
+    .sim-passo, .sim-liga { margin-top: 0; }
+    .sim-f { font-size: 13px; }
+    .sim-pe .ctas, .sim-pe .btn { width: 100%; }
+    .sim-placar.ver { display: flex; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
@@ -674,7 +811,7 @@
   <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3.500 12.200V4.500a1 1 0 0 1 1-1h7.700a2 2 0 0 1 1.400.6l7 7a2 2 0 0 1 0 2.800l-6.700 6.700a2 2 0 0 1-2.800 0l-7-7a2 2 0 0 1-.6-1.400Z"/><circle cx="8" cy="8" r="1.300"/></symbol>
   <symbol id="i-trofeu" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8.500 20h7"/></symbol>
   <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l2.500-6 4 12 2.500-6h5"/></symbol>
-  <symbol id="i-convite" viewBox="0 0 24 24"><path d="M3.500 9V6.500a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1V9a3 3 0 0 0 0 6v2.500a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V15a3 3 0 0 0 0-6Z"/><path d="M14 6.500v2M14 11v2M14 15.500v2"/></symbol>
+  <symbol id="i-conta" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.800-3.700 3.900-6 7.500-6s6.700 2.300 7.500 6"/></symbol>
   <symbol id="i-ligar" viewBox="0 0 24 24"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3A4.500 4.500 0 0 0 13 4.600l-1.200 1.200M14 10a4.500 4.500 0 0 0-6.400 0l-3 3a4.500 4.500 0 0 0 6.400 6.400l1.200-1.200"/></symbol>
   <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
   <symbol id="i-celular" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/></symbol>
@@ -701,7 +838,7 @@
     </nav>
     <div class="acoes">
       <a class="btn sec peq" href="https://ecicore.tech">Entrar</a>
-      <a class="btn pri peq so-grande" target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja.">Quero testar</a>
+      <a class="btn pri peq so-grande" href="https://ecicore.tech/#/criar-conta">Criar conta grátis</a>
     </div>
   </div>
 </header>
@@ -715,9 +852,9 @@
       <div class="heroi-texto">
         <span class="pilula"><i></i>Para quem vende no Mercado Livre e na Shopee</span>
         <h1>Saiba quanto <span class="grad">sobra de verdade</span> em cada venda.</h1>
-        <p class="lead">Suas lojas numa tela só, já sem custo, taxa, frete e imposto. <b>Em português simples</b>: onde você ganha, onde perde e o que fazer.</p>
+        <p class="lead">Suas lojas numa tela só, descontando taxa, frete, imposto e o custo que você informar. <b>Em português simples</b>: onde você ganha, onde perde e o que fazer.</p>
         <div class="ctas">
-          <a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja."><svg class="ic zap-ic" aria-hidden="true"><use href="#i-zap"/></svg>Quero testar na minha loja</a>
+          <a class="btn pri" href="https://ecicore.tech/#/criar-conta">Criar conta grátis</a>
           <a class="btn sec" href="index.html">Como o ECI funciona<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
         </div>
         <ul class="provas">
@@ -866,7 +1003,7 @@
         <svg class="fios" viewBox="0 0 96 300" preserveAspectRatio="none" aria-hidden="true"><path class="f1" d="M0 72 C52 72 44 150 96 150"/><path class="f2" d="M0 228 C52 228 44 150 96 150"/></svg>
         <span class="fio-v" aria-hidden="true"></span>
         <div class="cartao total" data-r style="--d:2">
-          <div class="cartao-topo"><b><svg aria-hidden="true"><use href="#eci"/></svg>Suas lojas, somadas</b><span class="ex">Exemplo</span></div>
+          <div class="cartao-topo"><b><svg aria-hidden="true"><use href="#eci"/></svg>Suas lojas, somadas</b><span class="ex">Exemplo · dados fictícios</span></div>
           <span class="total-rot">Faturamento dos últimos 30 dias</span>
           <div class="total-val">R$&nbsp;48.320</div>
           <div class="partes" role="img" aria-label="Mercado Livre: 58% do faturamento, R$ 28.040. Shopee: 42%, R$ 20.280.">
@@ -924,7 +1061,7 @@
     <div class="wrap">
       <div class="calc-caixa" id="calculadora" data-r>
         <span class="calc-ic"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span>
-        <div><h2>Faça a conta de uma venda agora, grátis</h2><p>Preço, custo, taxa e frete: veja quanto sobra.</p></div>
+        <div><h2>Faça a conta de uma venda agora, grátis</h2><p>Preço, custo, taxa e frete: uma estimativa de quanto sobra.</p></div>
         <a class="btn pri" href="calculadora.html">Abrir a calculadora<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </div>
     </div>
@@ -968,7 +1105,7 @@
             <div class="est-info"><span class="selo"><svg class="ic" aria-hidden="true"><use href="#i-alerta"/></svg>Repor o Full</span><br>Dura <b>4 dias</b>. Enviar 60.</div>
           </div>
         </div>
-        <p class="legenda">Dados fictícios. O ECI sugere; quem decide é você.</p>
+        <p class="legenda">Dados fictícios. O ECI sugere; quem decide é você. Funções pagas: veja os <a href="#precos">preços</a>.</p>
       </div>
     </div>
   </section>
@@ -1003,6 +1140,7 @@
           <p>Por conta, produto e envio, com alerta.</p>
         </div>
       </div>
+      <p class="legenda" data-r>Cancelamentos e devoluções estão na base grátis; as outras três são funções pagas (<a href="#precos">preços</a>). O ECI mostra onde agir: não promete aumento de vendas.</p>
     </div>
   </section>
 
@@ -1014,7 +1152,7 @@
         <h2>A IA explica. <span class="grad">Você decide.</span></h2>
         <p class="sub">Os agentes de IA escrevem o que está acontecendo e o que fazer primeiro, do jeito que a gente fala.</p>
         <ul class="provas">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Nenhum número inventado</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Números calculados pelo sistema</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Sempre com o porquê</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Nada muda sem a sua aprovação</li>
         </ul>
@@ -1036,7 +1174,7 @@
           </div>
           <div class="ia-pe ia-l" style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg><span>Números do sistema. A IA só escreveu a explicação.</span></div>
         </div>
-        <p class="legenda">Dados fictícios. Os agentes de IA são opcionais.</p>
+        <p class="legenda">Dados fictícios. A IA é opcional e paga por uso. Texto gerado por IA pode ter erro: confira e decida você.</p>
       </div>
     </div>
   </section>
@@ -1118,7 +1256,7 @@
       <div class="cab centro" data-r>
         <span class="olho">Segurança e privacidade</span>
         <h2>Seus dados são só seus.</h2>
-        <p class="sub">Nem outra empresa, nem a nossa equipe vê as suas vendas e custos.</p>
+        <p class="sub">Nenhuma outra empresa vê as suas vendas e custos, e a nossa equipe não tem tela para isso.</p>
       </div>
       <div class="grade3">
         <div class="cartao luz seg-c tem-q" data-r>
@@ -1128,8 +1266,8 @@
         </div>
         <div class="cartao luz seg-c tem-q" data-r style="--d:1">
           <span class="seg-ic"><svg class="ic" aria-hidden="true"><use href="#i-olho"/></svg></span>
-          <h3>Nossa equipe não vê seus dados</h3>
-          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Nossa equipe não vê seus dados">?</summary><p>O ECI não tem tela para olhar os dados de um cliente. Do nosso lado aparecem só o nome da empresa e a data do cadastro.</p></details>
+          <h3>Sem tela para a nossa equipe</h3>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Sem tela para a nossa equipe">?</summary><p>O ECI não tem tela para olhar os dados de um cliente. Do nosso lado aparecem só o cadastro e a carteira (nome, data do cadastro, situação, saldo e gasto). O acesso técnico ao servidor é restrito à manutenção.</p></details>
         </div>
         <div class="cartao luz seg-c tem-q" data-r style="--d:2">
           <span class="seg-ic"><svg class="ic" aria-hidden="true"><use href="#i-loja"/></svg></span>
@@ -1149,12 +1287,13 @@
         <div class="cartao luz seg-c tem-q" data-r style="--d:2">
           <span class="seg-ic"><svg class="ic" aria-hidden="true"><use href="#i-baixar"/></svg></span>
           <h3>Você manda nos seus dados</h3>
-          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Você manda nos seus dados">?</summary><p>Baixe tudo ou encerre a conta e apague tudo quando quiser. Não vendemos dados e não mostramos anúncios.</p></details>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais: Você manda nos seus dados">?</summary><p>Baixe tudo ou encerre a conta e apague tudo quando quiser; as cópias de segurança somem em até 14 dias. Não vendemos dados e não mostramos anúncios.</p></details>
         </div>
       </div>
       <div class="seg-pe" data-r>
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Verificação em duas etapas</span>
-        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Cadastro só por convite</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Cadastro pelo site só com e-mail confirmado</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Proteção contra cadastro automático</span>
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>LGPD: os dados são da sua empresa</span>
         <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Pagamento no Asaas: o ECI não vê o seu cartão</span>
       </div>
@@ -1171,23 +1310,24 @@
       </div>
       <ol class="passos">
         <li class="cartao passo" data-r>
-          <div class="passo-n"><svg class="ic" aria-hidden="true"><use href="#i-convite"/></svg></div>
-          <h3>Receba o convite</h3>
-          <p>Chame no WhatsApp e receba o link da sua conta.</p>
+          <div class="passo-n"><svg class="ic" aria-hidden="true"><use href="#i-conta"/></svg></div>
+          <h3>Crie a sua conta</h3>
+          <p>Cadastre a empresa no site e confirme o seu e-mail pelo link.</p>
         </li>
         <li class="cartao passo" data-r style="--d:1">
           <div class="passo-n"><svg class="ic" aria-hidden="true"><use href="#i-ligar"/></svg></div>
           <h3>Conecte as suas lojas</h3>
-          <p>Autorize a conexão oficial do Mercado Livre e da Shopee.</p>
+          <p>Autorize a conexão oficial do Mercado Livre e da Shopee, ou mande o relatório de pedidos.</p>
         </li>
         <li class="cartao passo" data-r style="--d:2">
           <div class="passo-n"><svg class="ic" aria-hidden="true"><use href="#i-grafico"/></svg></div>
           <h3>Pronto</h3>
-          <p>Informe o custo dos produtos e veja o lucro de verdade.</p>
+          <p>Veja o diagnóstico grátis e informe o custo dos produtos para ver o lucro de verdade.</p>
         </li>
       </ol>
       <div class="passos-cta" data-r>
-        <a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja."><svg class="ic zap-ic" aria-hidden="true"><use href="#i-zap"/></svg>Pedir meu convite</a>
+        <a class="btn pri" href="https://ecicore.tech/#/criar-conta">Criar conta grátis</a>
+        <a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja."><svg class="ic zap-ic" aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
         <span>Já tem conta? <a href="https://ecicore.tech">Entrar no ECI</a></span>
       </div>
     </div>
@@ -1200,6 +1340,7 @@
         <span class="olho">Preços</span>
         <h2>Pague só o que usar.</h2>
         <p class="sub">A base é grátis. Ponha crédito na carteira e ligue só o que quiser.</p>
+        <p><span class="pilula"><i></i>Cobrança começa em breve: hoje ninguém paga nada</span></p>
       </div>
       <div class="grade4">
         <div class="cartao luz mini tem-q" data-r>
@@ -1223,15 +1364,95 @@
         <div class="cartao luz mini tem-q" data-r style="--d:3">
           <span class="mini-ic"><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg></span>
           <h3>Teto de <span class="nq">R$ 297</span> por mês</h3>
-          <p>E no máximo R$ 9,90 por dia.</p>
+          <p>Só nas funções. E no máximo R$ 9,90 por dia.</p>
           <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre o teto">?</summary><p>Somadas, as funções nunca passam de R$ 9,90 por dia nem de R$ 297 no mês. Passou disso, o resto do dia (ou do mês) sai de graça: com as funções no teto todo dia, o 31º dia do mês não é cobrado. A IA e a capacidade extra ficam fora do teto.</p></details>
         </div>
       </div>
+      <!-- Simulador de recarga: a conta e a lista de funções estão em js/simulador.js, com os valores de backend/cobranca.py.
+           testes/simulador_precos_test.py confere com o cobranca.py, centavo a centavo e dia a dia. -->
+      <div class="cartao sim" data-r id="simulador">
+        <div class="sim-cab">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Simule a sua recarga</h3>
+          <p>Arraste a barra e marque o que quer ligar.</p>
+        </div>
+        <div class="sim-grade">
+          <div class="sim-esq">
+            <div class="sim-bloco">
+              <p class="sim-rot"><label for="sim-campo">Quanto você quer colocar</label>
+                <span class="sim-dica"><button type="button" class="sim-q" aria-expanded="false" aria-controls="sim-q-recarga" aria-label="Saiba mais sobre a recarga">?</button>
+                  <span class="sim-balao" id="sim-q-recarga" role="note" hidden>De R$ 100 a R$ 5.000, por Pix, boleto ou cartão. O bônus entra como crédito a mais e sai junto se a recarga for estornada ou contestada. <b>Fundador:</b> as 20 primeiras empresas ganham +30% em toda recarga, por 12 meses contados da primeira recarga (no lugar do bônus da faixa).</span></span></p>
+              <div class="sim-linha">
+                <input class="sim-barra" type="range" id="sim-barra" aria-label="Quanto você quer colocar (barra)">
+                <div class="sim-entrada"><span>R$</span><input id="sim-campo" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+              </div>
+              <p class="sim-aviso" id="sim-aviso" hidden>A recarga vai de R$ 100 a R$ 5.000.</p>
+              <div class="sim-chips" id="sim-atalhos" role="group" aria-label="Valores sugeridos"></div>
+              <div class="sim-credito">
+                <div><small>Fica disponível</small><strong id="sim-credito" aria-live="polite">–</strong></div>
+                <span class="sim-selo" id="sim-selo-bonus" hidden></span>
+                <p class="sim-conta" id="sim-conta"></p>
+              </div>
+              <div class="sim-faixas" id="sim-faixas" aria-hidden="true"></div>
+              <p class="sim-falta" id="sim-falta"></p>
+            </div>
+            <div class="sim-bloco sim-res" id="sim-resultado">
+              <p class="sim-rot"><span>Com <span id="sim-n">–</span>, o crédito dura</span>
+                <span class="sim-dica"><button type="button" class="sim-q" aria-expanded="false" aria-controls="sim-q-dura" aria-label="Saiba como a duração é contada">?</button>
+                  <span class="sim-balao" id="sim-q-dura" role="note" hidden>Cada função ligada cobra a diária: o preço do mês ÷ 30, arredondado para cima no centavo. Somadas, as funções pagam no máximo R$ 9,90 por dia e R$ 297 no mês. A conta começa hoje e vai dia a dia, sem a IA por uso. Os 7 dias do teste grátis não entram.</span></span></p>
+              <div class="sim-dura" aria-live="polite"><strong id="sim-dura">–</strong><span id="sim-meses"></span></div>
+              <p class="sim-ate" id="sim-ate"></p>
+              <div class="sim-custo">
+                <span><s id="sim-soma" hidden></s> <b id="sim-dia">–</b> por dia</span>
+                <span><b id="sim-mes">–</b> por mês</span>
+                <span class="sim-teto" id="sim-teto" hidden><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg>Funções no teto</span>
+                <p class="sim-extra" id="sim-extra" hidden></p>
+              </div>
+            </div>
+            <div class="sim-bloco">
+              <p class="sim-rot">Ou use o crédito em IA
+                <span class="sim-dica"><button type="button" class="sim-q" aria-expanded="false" aria-controls="sim-q-ia" aria-label="Saiba mais sobre a IA por uso">?</button>
+                  <span class="sim-balao" id="sim-q-ia" role="note" hidden>A IA é paga por uso, fora do teto, e só cobra quando responde. O "Perguntar à IA" é diferente: é uma função de R$ 5 por mês, na lista ao lado. Com a sua própria chave da Anthropic salva no app, a IA não gasta saldo. O robô lê as perguntas sozinho só no Mercado Livre, por enquanto. Texto gerado por IA pode ter erro: confira antes de decidir.</span></span></p>
+              <ul class="sim-ia">
+                <li><b data-ia-n="agente">–</b><span>análises de agente</span>R$ 3,00 cada</li>
+                <li><b data-ia-n="pergunte">–</b><span>perguntas no Pergunte ao ECI</span>R$ 0,99 cada</li>
+                <li><b data-ia-n="robo">–</b><span>respostas do robô de perguntas</span>R$ 1,50 cada</li>
+                <li><b data-ia-n="anuncio">–</b><span>anúncios gerados (em breve)</span>R$ 3,90 cada</li>
+              </ul>
+            </div>
+          </div>
+          <div class="sim-dir">
+            <div class="sim-combos" id="sim-combos" role="group" aria-label="Atalhos de combinação"><p class="sim-rot">O que você quer ligar</p></div>
+            <p class="sim-base"><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><span><b>Base grátis já incluída:</b> painel, vendas, lucro e financeiro · 2 contas · 1 usuário · 1.000 pedidos/mês.</span></p>
+            <div id="sim-funcoes"></div>
+            <div>
+              <p class="sim-rot">Capacidade extra
+                <span class="sim-dica"><button type="button" class="sim-q" aria-expanded="false" aria-controls="sim-q-cap" aria-label="Saiba mais sobre a capacidade extra">?</button>
+                  <span class="sim-balao dir" id="sim-q-cap" role="note" hidden>Fora do teto, cobrada por dia como as funções. Cada 1.000 pedidos no mês além de 1.000 custa R$ 15, uma vez no mês, e não entra nesta conta.</span></span></p>
+              <div class="sim-cap">
+                <div><span>Contas além de 2<br><small id="sim-preco-conta"></small></span>
+                  <div class="sim-passo"><button type="button" data-conta="contas_extra" data-passo="-1" aria-label="Uma conta a menos">−</button><output id="sim-contas" aria-live="polite">0</output><button type="button" data-conta="contas_extra" data-passo="1" aria-label="Uma conta a mais">+</button></div></div>
+                <div><span>Usuários além de 1<br><small id="sim-preco-usuario"></small></span>
+                  <div class="sim-passo"><button type="button" data-conta="usuarios_extra" data-passo="-1" aria-label="Um usuário a menos">−</button><output id="sim-usuarios" aria-live="polite">0</output><button type="button" data-conta="usuarios_extra" data-passo="1" aria-label="Um usuário a mais">+</button></div></div>
+                <div><span>Vendas de hora em hora<br><small id="sim-preco-hora"></small></span>
+                  <button type="button" class="sim-liga" id="sim-hora" aria-pressed="false" aria-label="Vendas lidas de hora em hora"></button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sim-pe">
+          <p>Simulação com os preços do ECI. A cobrança ainda não começou: hoje ninguém paga nada. Você liga e desliga as funções quando quiser.</p>
+          <div class="ctas">
+            <a class="btn pri" href="https://ecicore.tech/#/criar-conta">Criar conta grátis</a>
+            <a class="btn sec" href="https://ecicore.tech">Já tenho conta</a>
+          </div>
+        </div>
+      </div>
+      <div class="sim-placar" id="sim-placar" aria-hidden="true"><span>O crédito dura<b id="sim-placar-dura">–</b></span><span>custa<b id="sim-placar-dia">–</b></span></div>
       <!-- Os preços vêm de docs/COBRANCA.md (data-mes, em reais; data-dia = mês ÷ 30, arredondado para cima no centavo).
            Mudou lá, mude aqui: testes/seguranca_site_test.py confere função por função. -->
       <div class="cartao tp" data-r id="tabela-precos">
         <div class="tp-topo"><h3>Preço de cada função</h3><p>De R$ 5 a R$ 39 por mês</p></div>
-        <p class="tp-total">Todas as 37 funções ligadas somam R$ 537 por mês. Com o teto, você paga no máximo <b>R$ 297 por mês</b>.</p>
+        <p class="tp-total">Todas as 37 funções ligadas somam R$ 537 por mês. Com o teto, você paga no máximo <b>R$ 297 por mês</b> nas funções; IA e capacidade extra à parte.</p>
         <details class="tp-abrir">
         <summary>Ver as 37 funções</summary>
         <p class="tp-nota">O valor por mês e, ao lado, quanto sai por dia ligado.</p>
@@ -1286,6 +1507,7 @@
                 <tr data-funcao="impulso" data-mes="12" data-dia="0.40"><th scope="row">Impulsionar vendas</th><td>R$ 12</td><td>R$ 0,40</td></tr>
               </tbody>
             </table>
+            <p class="tp-nota">O preço do concorrente é você quem digita: o Mercado Livre não libera esse dado ao ECI.</p>
           </div>
           <div class="tp-grupo" data-grupo="Estoque">
             <table>
@@ -1329,6 +1551,7 @@
                 <tr data-funcao="atendimento" data-mes="12" data-dia="0.40"><th scope="row">Perguntas e mensagens</th><td>R$ 12</td><td>R$ 0,40</td></tr>
               </tbody>
             </table>
+            <p class="tp-nota">Cada resposta do robô é paga à parte (R$ 1,50). Ele lê as perguntas sozinho só no Mercado Livre, por enquanto; na Shopee, você cola a pergunta.</p>
           </div>
         </div>
         </details>
@@ -1351,10 +1574,10 @@
           <ul>
             <li data-ia="agentes"><span>Análise de um agente de IA</span><b>R$ 3,00</b></li>
             <li data-ia="pergunte"><span>Pergunta no Pergunte ao ECI</span><b>R$ 0,99</b></li>
-            <li data-ia="robo"><span>Resposta do robô de perguntas</span><b>R$ 1,50</b></li>
+            <li data-ia="robo"><span>Resposta do robô de perguntas <small>(automático só no ML)</small></span><b>R$ 1,50</b></li>
             <li data-ia="gerador_anuncios"><span>Anúncio gerado <small>(em breve)</small></span><b>R$ 3,90</b></li>
           </ul>
-          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a IA por uso">?</summary><p>Com a sua própria chave da Anthropic salva no app, a IA não gasta saldo.</p></details>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a IA por uso">?</summary><p>Com a sua própria chave da Anthropic salva no app, a IA não gasta saldo. Texto gerado por IA pode ter erro: confira antes de decidir.</p></details>
         </div>
         <div class="cartao extra tem-q" data-r style="--d:2" id="recarga">
           <h3>Recarga e bônus</h3>
@@ -1365,19 +1588,19 @@
             <li data-bonus="1000"><span>A partir de R$ 1.000</span><b>+15% de crédito</b></li>
             <li><span>Fundador: 20 primeiras empresas</span><b>+30% por 12 meses</b></li>
           </ul>
-          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a recarga e os bônus">?</summary><p>De R$ 100, 200, 500 ou 1.000, ou outro valor de R$ 100 a R$ 5.000. <b>Fundador:</b> as 20 primeiras empresas que recarregarem ganham +30% em toda recarga, por 12 meses. Vale o maior bônus: os dois não somam.</p></details>
+          <details class="q"><summary title="Saiba mais" aria-label="Saiba mais sobre a recarga e os bônus">?</summary><p>De R$ 100, 200, 500 ou 1.000, ou outro valor de R$ 100 a R$ 5.000. <b>Fundador:</b> as 20 primeiras empresas que recarregarem ganham +30% em toda recarga, por 12 meses contados da primeira recarga. Vale o maior bônus: os dois não somam. Se uma recarga for estornada ou contestada, o bônus dela sai junto.</p></details>
         </div>
       </div>
       <div class="cartao teste7" data-r id="teste">
         <div>
           <h3>Teste grátis de 7 dias</h3>
-          <p>Todas as funções ligadas, sem cartão.</p>
-          <details class="mais"><summary>Como funciona o teste</summary><p>Toda empresa nova começa com todas as funções ligadas de graça por 7 dias, menos a IA e a capacidade extra, sem informar cartão. No fim, o ECI mostra quais funções você usou e quanto custa deixar só elas ligadas. Sem recarga, você continua na base grátis.</p></details>
+          <p>Empresa nova: todas as funções ligadas, sem cartão. Quem já usa o ECI: 15 dias sem custo quando a cobrança começar. Conta criada antes disso também ganha os 15 dias.</p>
+          <details class="mais"><summary>Como funciona o teste</summary><p>Toda empresa nova começa com todas as funções ligadas de graça por 7 dias, menos a IA e a capacidade extra, sem informar cartão. No fim, o ECI mostra quais funções você usou e quanto custa deixar só elas ligadas. Sem recarga, você continua na base grátis. Quem já tinha conta quando a cobrança começar (inclusive quem criar a conta antes disso) não tem o teste: tem 15 dias sem custo, com as funções liberadas.</p></details>
         </div>
-        <a class="btn pri" href="https://ecicore.tech">Testar 7 dias grátis</a>
+        <a class="btn pri" href="https://ecicore.tech/#/criar-conta">Criar conta grátis</a>
       </div>
       <div class="precos-pe" data-r>
-        <p>Hoje o cadastro é por convite. Ainda não tem o seu? <a target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja.">Peça pelo WhatsApp</a>.</p>
+        <p>Qualquer empresa cria a conta sozinha: <a href="https://ecicore.tech/#/criar-conta">crie a sua aqui</a> e confirme o e-mail. Prefere falar com a gente? <a target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja.">Chame no WhatsApp</a>.</p>
         <details class="mais rodape"><summary>E se o saldo acabar?</summary><p>Acabou o saldo? As funções pagas pausam, com os dados guardados, e voltam sozinhas depois da recarga. Nada é apagado. O pagamento é feito na página do Asaas (Pix, boleto ou cartão): o ECI não vê nem guarda os dados do seu cartão. <a href="seguranca.html">Veja como protegemos o ECI</a>.</p></details>
       </div>
     </div>
@@ -1394,14 +1617,17 @@
         <details><summary>Preciso entender de finanças ou de planilha?</summary><p>Não. O ECI faz as contas e mostra o resultado em português simples. Quando aparece uma palavra como margem ou cobertura, a explicação vem junto.</p></details>
         <details><summary>Como o ECI pega as minhas vendas?</summary><p>Pela conexão oficial dos dois marketplaces: você autoriza com a sua conta, na página do próprio Mercado Livre ou da própria Shopee, e as vendas chegam sozinhas. Se preferir, também dá para enviar o relatório de pedidos exportado do painel — serve para trazer o histórico antigo, de antes de você conectar.</p></details>
         <details><summary>Preciso passar a senha da minha loja?</summary><p>Nunca. A autorização é feita na página do próprio marketplace, e você pode cancelar quando quiser.</p></details>
-        <details><summary>O ECI mexe nos meus anúncios ou nos meus preços?</summary><p>Sozinho, nunca. O ECI analisa e sugere. Qualquer mudança na sua loja só acontece se você aprovar.</p></details>
-        <details><summary>A IA pode inventar um número?</summary><p>Os números não saem da IA. Quem calcula é o sistema, com as suas vendas e os seus custos. A IA recebe os números prontos e só explica o que eles querem dizer e o que fazer.</p></details>
+        <details><summary>O ECI mexe nos meus anúncios ou nos meus preços?</summary><p>Sozinho, nunca. O ECI analisa e sugere: anúncio, preço e estoque só mudam se você aprovar cada mudança. O robô de perguntas vem desligado e só responde sozinho se você escolher esse modo.</p></details>
+        <details><summary>A IA pode errar?</summary><p>Pode, como toda IA. Por isso os números não saem dela: quem calcula é o sistema, com as suas vendas e os seus custos, e a IA só explica. Confira o número na tela antes de decidir: a decisão é sempre sua. A IA é opcional e cobrada por uso.</p></details>
         <details><summary>Preciso informar o custo dos meus produtos?</summary><p>Sim, para ver o lucro de verdade. O marketplace não sabe quanto você pagou em cada produto. Você informa uma vez, por planilha ou enviando as notas de compra.</p></details>
-        <details><summary>Alguém do ECI vê as minhas vendas?</summary><p>Não. Cada empresa tem o próprio banco de dados, e o ECI não tem tela para olhar os dados de um cliente. Veja a <a href="privacidade.html">política de privacidade</a>.</p></details>
+        <details><summary>Alguém do ECI vê as minhas vendas?</summary><p>Não há tela para isso. Cada empresa tem o próprio banco de dados, e o painel da plataforma mostra só o cadastro e a carteira. O acesso técnico ao servidor é restrito à manutenção. Veja a <a href="privacidade.html">política de privacidade</a>.</p></details>
         <details><summary>Como é o pagamento? É seguro?</summary><p>Você paga na página do Asaas, instituição de pagamento autorizada pelo Banco Central, por Pix, boleto ou cartão. O ECI não vê nem guarda os dados do seu cartão, e o crédito entra na sua carteira quando o próprio Asaas confirma o pagamento. Os detalhes estão na <a href="seguranca.html">página de segurança</a>.</p></details>
+        <details><summary>O ECI vai aumentar as minhas vendas?</summary><p>Não prometemos isso. O ECI mostra os números da sua loja e sugere o que fazer; vender mais ou lucrar mais depende das suas decisões e do mercado. Os exemplos desta página usam dados fictícios.</p></details>
+        <details><summary>O crédito vence? Posso pedir de volta?</summary><p>O saldo não vence. Se quiser o valor que não usou, peça pelo WhatsApp: a devolução é feita pelo Asaas. Se uma recarga for estornada ou contestada, o bônus dela sai junto.</p></details>
         <details><summary>Funciona no celular?</summary><p>Sim. O ECI abre no navegador do celular, do tablet e do computador.</p></details>
         <details><summary>Tenho mais de uma conta. Funciona?</summary><p>Sim. Você vê cada conta separada e o total de todas juntas.</p></details>
-        <details><summary>Posso ver antes de contratar?</summary><p>Sim, de duas formas: a página <a href="index.html">como o ECI funciona</a> explica o programa tela por tela, e a base do ECI é grátis, sem prazo — peça o convite no WhatsApp e use com as suas próprias vendas. Uma demonstração aberta ao público, sem cadastro, não está no ar.</p></details>
+        <details><summary>Como eu crio a minha conta?</summary><p>No botão "Criar conta grátis": você informa o nome da empresa, o seu nome, um usuário, o e-mail e uma senha, e aceita a política de privacidade. Depois abre o link que chega no seu e-mail (ele vale 24 horas). Sem a confirmação em 48 horas, o cadastro é apagado sozinho. Recebeu um convite da nossa equipe? Ele continua valendo.</p></details>
+        <details><summary>Posso ver antes de contratar?</summary><p>Sim, de duas formas: a página <a href="index.html">como o ECI funciona</a> explica o programa tela por tela, e a base do ECI é grátis, sem prazo — <a href="https://ecicore.tech/#/criar-conta">crie a sua conta</a> e use com as suas próprias vendas. Uma demonstração aberta ao público, sem cadastro, não está no ar.</p></details>
         <details><summary>E se eu quiser sair?</summary><p>Você pode baixar todos os seus dados e encerrar a conta da empresa quando quiser. Ao encerrar, o banco de dados e as planilhas da sua empresa são apagados.</p></details>
       </div>
     </div>
@@ -1412,9 +1638,10 @@
     <div class="wrap">
       <div class="fim-caixa" data-r>
         <h2>Descubra quanto sobra das <span class="grad">suas vendas</span>.</h2>
-        <p>Peça o seu convite no WhatsApp, ou veja antes como o ECI funciona.</p>
+        <p>Crie a sua conta grátis, ou veja antes como o ECI funciona.</p>
         <div class="ctas">
-          <a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja."><svg class="ic zap-ic" aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
+          <a class="btn pri" href="https://ecicore.tech/#/criar-conta">Criar conta grátis</a>
+          <a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/5511963553111?text=Ol%C3%A1!%20Quero%20testar%20o%20E-Commerce%20Intelligence%20na%20minha%20loja."><svg class="ic zap-ic" aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
           <a class="btn sec" href="index.html">Como o ECI funciona<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
         </div>
         <p class="nota"><span class="nq">WhatsApp (11) 96355-3111</span><span class="pt-meio"> · </span><span class="nq">a base é grátis, sem prazo</span></p>
@@ -1453,6 +1680,8 @@
         </ul>
       </div>
     </div>
+    <!-- IDENTIFICAÇÃO DA EMPRESA (Decreto 7.962/2013, art. 2º): falta pôr aqui a razão social, o CNPJ e o endereço de quem vende o ECI.
+         Os donos ainda não informaram: NÃO inventar. Quando vierem, pôr numa linha curta e repetir em calculadora.html, index.html e privacidade.html. -->
     <div class="marcas">
       <span>E-Commerce Intelligence · RGRTECH © 2026</span>
       <span>Mercado Livre e Shopee são marcas dos seus titulares. O ECI é um sistema independente, sem vínculo com essas empresas.</span>
