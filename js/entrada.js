@@ -29,9 +29,9 @@
   var TEXTO = "Olá, eu sou a inteligência do ECI. Mercado Livre e Shopee numa tela só, com a gestão completa: vendas, estoque, preços e lucro. Do primeiro pedido ao topo das vendas, eu estou com você. Seja bem-vindo!";
   var DESTAQUE = { 16: 1, 17: 1, 26: 1, 27: 1, 28: 1, 29: 1 };   // "gestão completa" e "ao topo das vendas"
   var VOZES = {
-    masculina: { nome: "masculina", arq: "audio/boas-vindas-masculina.mp3", dur: 14.14,
+    masculina: { nome: "masculina", arq: "audio/boas-vindas-masculina.mp3?v=20261220c", dur: 14.14,
       t: [0.3, 0.86, 0.92, 1.08, 1.14, 1.72, 1.9, 2.94, 3.4, 3.7, 3.82, 4.4, 4.54, 4.84, 5.54, 5.68, 5.74, 6.1, 7.24, 7.64, 8.06, 8.34, 8.5, 9.3, 9.44, 9.74, 10.26, 10.4, 10.74, 10.84, 11.62, 11.68, 11.92, 12.12, 13.06, 13.42] },
-    feminina: { nome: "feminina", arq: "audio/boas-vindas-feminina.mp3", dur: 14.44,
+    feminina: { nome: "feminina", arq: "audio/boas-vindas-feminina.mp3?v=20261220c", dur: 14.44,
       t: [0.3, 0.88, 0.92, 1.08, 1.2, 1.8, 1.96, 2.9, 3.38, 3.8, 3.92, 4.3, 4.38, 4.68, 5.28, 5.42, 5.5, 5.82, 6.88, 7.4, 7.96, 8.3, 8.46, 9.4, 9.48, 9.86, 10.38, 10.52, 10.8, 10.88, 11.68, 11.76, 12.02, 12.24, 13.16, 13.54] }
   };
   var calmo = w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
