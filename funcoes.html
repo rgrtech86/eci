@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://www.ecisolution.com.br/funcoes.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<title>Como o ECI funciona: todas as funções para Mercado Livre e Shopee</title>
+<meta name="description" content="Todas as funções do ECI, por área: vendas e lucro, anúncios, preços, estoque, inteligência e saúde das contas do Mercado Livre e da Shopee.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Como o ECI funciona: todas as funções">
+<meta property="og:description" content="Vendas, lucro, anúncios, preços, estoque e IA do Mercado Livre e da Shopee numa tela só.">
+<meta property="og:url" content="https://www.ecisolution.com.br/funcoes.html">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url(fonts/inter-var.woff2) format("woff2"); }
+  @font-face { font-family: "Sora"; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/sora-700.woff2) format("woff2"); }
+
+  :root {
+    color-scheme: dark;
+    --fundo: #070b16; --painel: #0d1324; --painel-2: #111a31;
+    --linha: rgba(255,255,255,.09); --linha-2: rgba(255,255,255,.16);
+    --tinta: #eef1fa; --suave: #c4cbe3; --apagado: #98a2c0;
+    --violeta: #8b5cf6; --violeta-2: #a78bfa; --violeta-3: #c4b5fd;
+    --ciano: #22d3ee; --ciano-2: #67e8f9;
+    --bom: #34d399; --bom-2: #6ee7b7; --atencao: #fbbf24; --ruim: #fb7185;
+    --serie-1: #8b6cf6; --serie-2: #14b0cc;   /* Mercado Livre e Shopee (o mesmo par da página de vendas) */
+    --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --titulo: "Sora", "Inter", system-ui, sans-serif;
+    --suavizar: cubic-bezier(.2,.7,.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { position: relative; margin: 0; background: var(--fundo); color: var(--tinta); font: 400 17px/1.6 var(--fonte); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body::before { content: ""; position: absolute; inset: 0 0 auto; height: 1000px; z-index: -1; pointer-events: none; background:
+    radial-gradient(1100px 620px at 10% -6%, rgba(139,92,246,.24), transparent 62%),
+    radial-gradient(900px 560px at 100% 0%, rgba(34,211,238,.11), transparent 58%); }
+  ::selection { background: rgba(139,92,246,.45); }
+  img, svg { display: block; max-width: 100%; }
+  a { color: var(--violeta-3); text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  button, input { font: inherit; color: inherit; }
+  p { margin: 0 0 14px; text-wrap: pretty; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  h1, h2 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.035em; color: #fff; }
+  h1 { font-size: clamp(34px, 4vw, 56px); line-height: 1.06; }
+  h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.1; }
+  :focus-visible { outline: 2px solid var(--ciano-2); outline-offset: 3px; border-radius: 6px; }
+  .pular { position: absolute; left: 16px; top: -60px; z-index: 100; background: #fff; color: #111; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+  .pular:focus { top: 12px; }
+  .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .grad { background: linear-gradient(110deg, #c4b5fd, #67e8f9 55%, #6ee7b7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* botões */
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; border: 1px solid transparent; font-weight: 650; font-size: 16px; line-height: 1.2; text-decoration: none; cursor: pointer; overflow: hidden; transition: transform .2s var(--suavizar), box-shadow .25s, border-color .2s, background .2s; }
+  .btn .ic { width: 19px; height: 19px; }
+  .btn.pri { color: #fff; background: linear-gradient(135deg, #7c3aed, #4f46e5); box-shadow: 0 12px 34px -12px rgba(124,58,237,.9), inset 0 1px 0 rgba(255,255,255,.22); }
+  .btn.pri:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 18px 44px -12px rgba(124,58,237,1), inset 0 1px 0 rgba(255,255,255,.3); }
+  .btn.sec { color: var(--tinta); background: rgba(255,255,255,.05); border-color: var(--linha-2); }
+  .btn.sec:hover { color: #fff; background: rgba(255,255,255,.09); border-color: rgba(167,139,250,.6); transform: translateY(-2px); }
+  .btn.peq { min-height: 42px; padding: 0 16px; font-size: 14.5px; border-radius: 12px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* topo */
+  .topo { position: sticky; top: 0; z-index: 50; background: rgba(7,11,22,.8); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--linha); }
+  .topo .wrap { display: flex; align-items: center; gap: 28px; height: 70px; }
+  .marca { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
+  .marca svg { width: 38px; height: 38px; }
+  .marca .nome { display: flex; flex-direction: column; gap: 4px; }
+  .marca b { font: 700 26px/1 var(--titulo); letter-spacing: .06em; }
+  .marca .marca-sub { font-size: 8px; font-weight: 600; line-height: 1; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #a3acc9; }
+  .topo nav { display: flex; gap: 26px; margin-left: auto; }
+  .topo nav a { color: var(--suave); text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 8px 0; transition: color .2s; }
+  .topo nav a:hover, .topo nav a[aria-current="page"] { color: #fff; }
+  .topo nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--marca-2, #22d3ee); }
+  .topo .acoes { display: flex; gap: 10px; }
+  @media (max-width: 1220px) { .topo nav { display: none; } .topo .acoes { margin-left: auto; } }
+  @media (min-width: 1221px) and (max-width: 1320px) { .topo nav { gap: 20px; } }
+
+  /* cabeça */
+  .cabeca { padding: 46px 0 30px; text-align: center; }
+  .pilula { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 12px; border-radius: 999px; border: 1px solid rgba(167,139,250,.35); background: rgba(139,92,246,.1); color: #ddd6fe; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+  .pilula i { width: 7px; height: 7px; border-radius: 50%; background: var(--bom); box-shadow: 0 0 0 4px rgba(52,211,153,.18); flex: none; }
+  .cabeca h1 { margin: 20px auto 14px; max-width: 16em; }
+  .cabeca .lead { font-size: clamp(17px, 1.4vw, 19.5px); color: var(--suave); max-width: 34em; margin: 0 auto; }
+  .selos { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 14px; color: var(--suave); }
+  .selos li { display: flex; align-items: center; gap: 7px; }
+  .selos .ic { width: 16px; height: 16px; color: var(--bom); stroke-width: 2.4; }
+
+  /* calculadora */
+  .calc { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 22px; align-items: start; padding-bottom: 20px; }
+  .caixa { border: 1px solid var(--linha); background: linear-gradient(180deg, #0e152a, #0a1020); border-radius: 24px; padding: 22px; box-shadow: 0 40px 100px -50px rgba(124,58,237,.6); }
+  .caixa h2.tit { font: 700 13px/1.2 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--ciano-2); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  .caixa h2.tit::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--violeta-2), var(--ciano)); }
+  .bloco + .bloco { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha); }
+  .bloco-tit { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 650; color: #fff; margin-bottom: 10px; }
+  .lk { display: inline-block; width: 14px; height: 4px; border-radius: 3px; flex: none; }
+  .lk.s1 { background: var(--serie-1); } .lk.s2 { background: var(--serie-2); }
+  .campo { display: block; margin-bottom: 12px; transition: opacity .2s; }
+  .campo.apagado { opacity: .45; }
+  .rot { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--suave); margin-bottom: 5px; }
+  .rot .opc { font-weight: 500; color: var(--apagado); }
+  .entrada { display: flex; align-items: center; border: 1px solid var(--linha-2); background: rgba(255,255,255,.04); border-radius: 12px; transition: border-color .2s, background .2s; }
+  .entrada:focus-within { border-color: rgba(103,232,249,.7); background: rgba(255,255,255,.07); }
+  .entrada span { padding: 0 0 0 13px; font-size: 15px; font-weight: 600; color: var(--apagado); }
+  .entrada span.fim { padding: 0 13px 0 0; }
+  .entrada input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; outline: none; padding: 0 13px 0 8px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; }
+  .entrada input::placeholder { color: #5f6a8a; font-weight: 500; }
+  .entrada input:disabled { cursor: not-allowed; }
+  .grande .entrada input { height: 54px; font-size: 22px; }
+  .dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .dupla > *, .grandes > * { min-width: 0; }
+  .mini-dica { display: block; font-size: 12px; color: var(--apagado); margin-top: 4px; }
+  .seg { display: flex; padding: 4px; gap: 2px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--linha); margin-bottom: 12px; }
+  .seg button { flex: 1; border: 0; background: none; padding: 8px 10px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: var(--apagado); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+  .seg button:hover { color: #fff; }
+  .seg button[aria-pressed="true"] { background: rgba(139,92,246,.28); color: #fff; box-shadow: inset 0 0 0 1px rgba(167,139,250,.45); }
+
+  /* "?" */
+  .dica { position: relative; display: inline-flex; }
+  button.q { width: 19px; height: 19px; border-radius: 50%; border: 1px solid rgba(103,232,249,.45); background: rgba(34,211,238,.08); color: var(--ciano-2); font-size: 11.5px; font-weight: 700; line-height: 1; padding: 0; cursor: pointer; display: inline-grid; place-items: center; }
+  button.q:hover, button.q[aria-expanded="true"] { background: rgba(34,211,238,.22); color: #fff; }
+  .balao { position: absolute; z-index: 40; top: 26px; left: -12px; width: min(300px, calc(100vw - 40px)); background: #1a2340; border: 1px solid rgba(103,232,249,.4); border-radius: 14px; padding: 12px 14px; box-shadow: 0 22px 50px -14px rgba(0,0,0,.8); font-size: 13.5px; font-weight: 400; line-height: 1.5; color: var(--suave); text-transform: none; letter-spacing: 0; }
+  .balao b { color: #fff; }
+  .balao.dir { left: auto; right: -12px; }
+
+  /* resultado */
+  .res-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+  #veredito { margin: 0; font-size: 16px; font-weight: 600; color: #fff; }
+  .regra-data { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--apagado); }
+  .canais { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .canal { position: relative; border: 1px solid var(--linha); background: rgba(255,255,255,.03); border-radius: 20px; padding: 18px 18px 14px; transition: border-color .3s, box-shadow .3s; }
+  .canal.vence { border-color: rgba(52,211,153,.45); box-shadow: 0 0 0 1px rgba(52,211,153,.2), 0 24px 60px -30px rgba(52,211,153,.5); }
+  .c-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .c-nome { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; color: #fff; }
+  .c-nome small { font-size: 12.5px; font-weight: 600; color: var(--apagado); }
+  .selo-vence { display: none; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #a7f3d0; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.4); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .selo-vence .ic { width: 13px; height: 13px; stroke-width: 2.6; }
+  .canal.vence .selo-vence { display: inline-flex; }
+  .sobra { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 10px 0 12px; }
+  .s-rot { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bom-2); }
+  .s-val { display: block; font: 700 clamp(30px, 3vw, 40px)/1.1 var(--titulo); letter-spacing: -.03em; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .s-marg { text-align: right; }
+  .s-marg .s-rot { color: var(--apagado); }
+  .s-marg b { display: block; font-size: 22px; font-weight: 700; color: var(--bom-2); font-variant-numeric: tabular-nums; }
+  .canal.prejuizo .s-val, .canal.prejuizo .s-marg b { color: var(--ruim); }
+  .canal.prejuizo .sobra .s-rot:first-child { color: var(--ruim); }
+  .barra { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.06); margin-bottom: 12px; }
+  .barra i { display: block; height: 100%; transition: width .35s var(--suavizar); }
+  .b-comissao { background: #a78bfa; } .b-fixa { background: #7c6ff0; } .b-frete { background: #38bdf8; } .b-imposto { background: #fbbf24; } .b-custo { background: #64748b; } .b-sobra { background: var(--bom); }
+  .linhas { list-style: none; margin: 0; padding: 0; }
+  .linhas li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px dashed rgba(255,255,255,.07); font-size: 14.5px; color: var(--suave); }
+  .linhas li:first-child { border-top: 0; }
+  .linhas .pt { display: inline-flex; align-items: center; gap: 8px; }
+  .linhas .pt i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+  .linhas small { font-size: 12px; color: var(--apagado); }
+  .linhas b { font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sem-frete { display: flex; align-items: center; gap: 7px; margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: #fde68a; }
+  .sem-frete .ic { width: 15px; height: 15px; color: var(--atencao); }
+  .vazio .canal { opacity: .55; }
+  .nota-regras { margin: 14px 0 0; font-size: 13px; color: var(--apagado); text-align: center; }
+  [hidden] { display: none !important; }
+
+  /* as regras usadas (referência rápida) */
+  .regras { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .regras h3 { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--apagado); margin: 0 0 8px; }
+  .regras table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .regras th, .regras td { padding: 6px 8px; text-align: left; border-top: 1px solid var(--linha); }
+  .regras th { font-weight: 500; color: var(--apagado); }
+  .regras td { font-weight: 600; color: #fff; text-align: right; white-space: nowrap; }
+  .regras tr.agora th, .regras tr.agora td { background: rgba(139,92,246,.16); }
+  .regras tr.agora th { color: #fff; border-radius: 8px 0 0 8px; }
+  .regras tr.agora td { border-radius: 0 8px 8px 0; }
+
+  /* celular: o resultado fica sempre à vista, embaixo */
+  .placar { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60; display: none; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: rgba(17,26,49,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--linha-2); box-shadow: 0 16px 40px -12px rgba(0,0,0,.8); text-decoration: none; color: var(--suave); font-size: 13px; }
+  .placar > span { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25; }
+  .placar b { font-size: 17px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .placar .lk { width: 10px; }
+  .placar .ic { width: 18px; height: 18px; color: var(--ciano-2); transform: rotate(90deg); }
+
+  /* chamada final */
+  .fim { padding: 64px 0 100px; }
+  .fim-caixa { position: relative; overflow: hidden; text-align: center; border-radius: 32px; padding: 64px 28px; border: 1px solid rgba(167,139,250,.35); background: radial-gradient(700px 320px at 50% 0%, rgba(139,92,246,.38), transparent 70%), radial-gradient(600px 300px at 80% 110%, rgba(34,211,238,.16), transparent 70%), #0d1324; }
+  .fim-caixa::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(60% 70% at 50% 30%, #000, transparent 80%); mask-image: radial-gradient(60% 70% at 50% 30%, #000, transparent 80%); }
+  .fim-caixa > * { position: relative; }
+  .fim-caixa h2 { max-width: 16em; margin: 0 auto; }
+  .fim-caixa p { font-size: 18px; color: var(--suave); max-width: 32em; margin: 18px auto 30px; text-wrap: balance; }
+  .fim-caixa .ctas { justify-content: center; }
+
+  footer { border-top: 1px solid var(--linha); padding: 34px 0 60px; font-size: 13.5px; color: var(--apagado); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer a { color: var(--suave); text-decoration: none; }
+  footer a:hover { color: #fff; text-decoration: underline; }
+
+  @media (max-width: 1080px) {
+    .calc { grid-template-columns: minmax(0, 1fr); }
+    .caixa.entradas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+    .caixa.entradas > h2.tit, .caixa.entradas > .bloco:first-of-type { grid-column: 1 / -1; }
+    .caixa.entradas > .bloco + .bloco { margin-top: 0; }
+    .caixa.entradas > .bloco:first-of-type .grandes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16.5px; }
+    .wrap { padding: 0 16px; }
+    .topo .wrap { height: 62px; gap: 12px; }
+    .marca svg { width: 34px; height: 34px; } .marca b { font-size: 23px; } .marca .marca-sub { font-size: 7.3px; letter-spacing: .14em; }
+    .so-grande { display: none !important; }
+    .cabeca { padding: 28px 0 22px; }
+    .caixa { padding: 16px; border-radius: 20px; }
+    .caixa.entradas { display: block; }
+    .caixa.entradas > .bloco + .bloco { margin-top: 18px; }
+    .caixa.entradas > .bloco:first-of-type .grandes { display: block; }
+    .canais, .regras { grid-template-columns: 1fr; }
+    .placar.ver { display: flex; }
+    footer { padding-bottom: 96px; }
+    .ctas .btn { width: 100%; }
+    .fim { padding: 40px 0 64px; }
+    .fim-caixa { padding: 44px 18px; border-radius: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+  /* ---------- página de funções */
+  .cabeca { padding: 56px 0 18px; }
+  .cabeca p.lead { color: var(--suave); font-size: 19px; max-width: 720px; margin-top: 16px; }
+  .atalhos { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 8px; }
+  .atalhos a { text-decoration: none; color: var(--suave); border: 1px solid var(--linha-2); background: rgba(255,255,255,.04); border-radius: 999px; padding: 7px 14px; font-size: 14.5px; font-weight: 600; }
+  .atalhos a:hover { color: #fff; border-color: rgba(167,139,250,.6); }
+  .atalhos a b { color: var(--ciano-2); font-weight: 700; margin-left: 4px; }
+  .grupo { padding: 34px 0 10px; scroll-margin-top: 90px; }
+  .grupo h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(24px, 2.4vw, 32px); }
+  .grupo h2 .emo { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: linear-gradient(135deg, rgba(139,92,246,.28), rgba(34,211,238,.16)); border: 1px solid var(--linha-2); }
+  .grupo h2 small { font: 600 14px/1 var(--fonte); color: var(--apagado); letter-spacing: 0; }
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+  .cartao { position: relative; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid var(--linha); border-radius: 16px; padding: 16px 16px 14px; transition: border-color .2s, transform .2s; }
+  .cartao:hover { border-color: rgba(167,139,250,.5); transform: translateY(-2px); }
+  .cartao .emo { font-size: 22px; line-height: 1; }
+  .cartao h3 { font-size: 16.5px; color: #fff; margin: 10px 0 4px; letter-spacing: -.01em; }
+  .cartao p { font-size: 14.5px; line-height: 1.5; color: var(--suave); margin: 0; }
+  .selo-ia { position: absolute; top: 12px; right: 12px; font: 700 11px/1 var(--fonte); letter-spacing: .04em; color: #0b1020; background: linear-gradient(110deg, #c4b5fd, #67e8f9); border-radius: 999px; padding: 5px 8px; }
+  .nota-rodape { color: var(--apagado); font-size: 14.5px; margin: 30px 0 0; }
+  .fim { text-align: center; padding: 56px 0 70px; }
+  .fim .acoes-fim { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  @media (prefers-reduced-motion: reduce) { .cartao { transition: none; } .cartao:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para as funções</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+    <linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+  </defs>
+  <symbol id="eci" viewBox="0 0 120 120"><path d="M33.24 89.72A40 40 0 1 1 90.64 34.29" fill="none" stroke="url(#gv)" stroke-width="14" stroke-linecap="round"/><path d="M97.59 73.68A40 40 0 0 1 46.32 97.59" fill="none" stroke="url(#gc)" stroke-width="14" stroke-linecap="round"/><circle cx="99.39" cy="53.06" r="8" fill="#22D3EE"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+  <symbol id="i-trofeu" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8.5 20h7"/></symbol>
+</svg>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="vendas.html" aria-label="ECI, E-Commerce Intelligence: página inicial">
+      <svg aria-hidden="true"><use href="#eci"/></svg>
+      <span class="nome"><b>ECI</b><span class="marca-sub">E-Commerce Intelligence</span></span>
+    </a>
+    <!-- o mesmo menu da página de vendas -->
+    <nav aria-label="Seções do site">
+      <a href="vendas.html#lucro">Lucro</a>
+      <a href="vendas.html#estoque">Estoque</a>
+      <a href="vendas.html#ia">A IA</a>
+      <a href="vendas.html#seguranca">Segurança</a>
+      <a href="vendas.html#comecar">Como começar</a>
+      <a href="vendas.html#precos">Preços</a>
+      <a href="calculadora.html">Calculadora</a>
+      <a href="vendas.html#faq">Dúvidas</a>
+    </nav>
+    <div class="acoes">
+      <a class="btn sec peq" href="https://ecicore.tech">Entrar</a>
+      <a class="btn pri peq so-grande" href="https://ecicore.tech/#/criar-conta">Criar conta grátis</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="cabeca">
+    <div class="wrap">
+      <span class="pilula"><i></i>Como o ECI funciona · atualizado em 20/12/2026</span>
+      <h1>Tudo o que o ECI faz, <span class="grad">da venda ao lucro</span></h1>
+      <p class="lead">50 funções para quem vende no Mercado Livre e na Shopee, numa tela só. Você liga só o que usar.</p>
+      <nav class="atalhos" aria-label="Áreas">
+        <a href="#visao">🧭 Visão geral<b>3</b></a>
+        <a href="#vendas">💰 Vendas e financeiro<b>10</b></a>
+        <a href="#anuncios">🏷️ Anúncios e catálogo<b>8</b></a>
+        <a href="#precos">⚖️ Preços e promoções<b>6</b></a>
+        <a href="#estoque">📦 Estoque e reposição<b>7</b></a>
+        <a href="#inteligencia">🧠 Inteligência<b>12</b></a>
+        <a href="#saude">🛡️ Saúde das contas<b>2</b></a>
+        <a href="#atendimento">💬 Atendimento e anúncios pagos<b>2</b></a>
+      </nav>
+    </div>
+  </section>
+  <section class="grupo" id="visao" aria-labelledby="t-visao">
+    <div class="wrap">
+      <h2 id="t-visao"><span class="emo" aria-hidden="true">🧭</span>Visão geral <small>3 funções</small></h2>
+      <div class="cartoes">
+        <article class="cartao"><span class="emo" aria-hidden="true">📊</span><h3>Dashboard</h3><p>Visão geral do negócio</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🎯</span><h3>Resumo do dia</h3><p>Até 3 decisões por dia, as que mais valem em R$, e o placar do que cada uma rendeu</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📝</span><h3>Tarefas prioritárias</h3><p>O que fazer primeiro para subir as contas e as vendas</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="grupo" id="vendas" aria-labelledby="t-vendas">
+    <div class="wrap">
+      <h2 id="t-vendas"><span class="emo" aria-hidden="true">💰</span>Vendas e financeiro <small>10 funções</small></h2>
+      <div class="cartoes">
+        <article class="cartao"><span class="emo" aria-hidden="true">🧾</span><h3>Vendas e pedidos</h3><p>Cada venda com tarifa, frete, imposto, custo e lucro</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🧮</span><h3>DRE por conta</h3><p>Receita, custos e lucro mês a mês, por conta e canal</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">％</span><h3>Comissões e tarifas</h3><p>Taxa efetiva de comissão por conta e anúncio</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🪙</span><h3>Rentabilidade ABC</h3><p>Curva ABC e anúncios no prejuízo</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🏦</span><h3>Financeiro</h3><p>Resultado do mês e ponto de equilíbrio</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🔥</span><h3>Mapa de calor</h3><p>Vendas por dia da semana e horário</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">👥</span><h3>Clientes e recompra</h3><p>Quais produtos fazem o cliente voltar</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">👛</span><h3>Previsão de recebíveis</h3><p>Quanto das vendas ainda vai cair, pelo prazo que você informar</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🪙</span><h3>Dinheiro de volta</h3><p>O que o marketplace pode te dever, com a prova, e quanto custa cada mudança de taxa</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🏦</span><h3>Caixa e contas</h3><p>Contas a pagar e a receber, saldo e o que vem pela frente</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="grupo" id="anuncios" aria-labelledby="t-anuncios">
+    <div class="wrap">
+      <h2 id="t-anuncios"><span class="emo" aria-hidden="true">🏷️</span>Anúncios e catálogo <small>8 funções</small></h2>
+      <div class="cartoes">
+        <article class="cartao"><span class="emo" aria-hidden="true">🗂️</span><h3>Catálogo e Full</h3><p>O que manter, escalar ou retirar</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🔎</span><h3>Raio-X dos anúncios</h3><p>Problemas que seguram a venda, com insights automáticos</p></article>
+        <article class="cartao"><span class="selo-ia" title="Usa inteligência artificial: cobrada por uso">IA</span><span class="emo" aria-hidden="true">✨</span><h3>Gerador de anúncios</h3><p>Títulos e descrição para Mercado Livre e Shopee, escritos com IA para você revisar</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📡</span><h3>Mercado Livre ao vivo</h3><p>Anúncios, pedidos, tarifas e frete lidos do Mercado Livre, cruzados com o estoque do ECI (depósito e Full)</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📡</span><h3>Shopee ao vivo</h3><p>Anúncios e pedidos lidos da Shopee, cruzados com o estoque do ECI</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🧩</span><h3>Kits</h3><p>Sugestão de kits para diluir o frete e subir o ticket</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🔀</span><h3>Divergências entre contas</h3><p>Mesmo SKU com preço ou estoque diferente entre contas</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🏅</span><h3>Qualidade dos anúncios</h3><p>SKU, título, código de barras e dados fiscais que faltam</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="grupo" id="precos" aria-labelledby="t-precos">
+    <div class="wrap">
+      <h2 id="t-precos"><span class="emo" aria-hidden="true">⚖️</span>Preços e promoções <small>6 funções</small></h2>
+      <div class="cartoes">
+        <article class="cartao"><span class="emo" aria-hidden="true">⚖️</span><h3>Preços e concorrência</h3><p>Simule preço e compare ofertas</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🚀</span><h3>Impulsionar vendas</h3><p>Desconto ou Ads até a margem mínima que você aceita</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">✅</span><h3>Piso de preço</h3><p>O menor preço que ainda deixa o seu lucro mínimo e a faixa com mais lucro</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🏷️</span><h3>Margem antes da promoção</h3><p>Quanto você ganha antes de aderir a uma promoção</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🎟️</span><h3>Ofertas dos marketplaces</h3><p>Lance a promoção oferecida e veja se compensa</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📉</span><h3>Corrida de preços</h3><p>Preço sugerido contra o concorrente, sem passar do seu piso</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="grupo" id="estoque" aria-labelledby="t-estoque">
+    <div class="wrap">
+      <h2 id="t-estoque"><span class="emo" aria-hidden="true">📦</span>Estoque e reposição <small>7 funções</small></h2>
+      <div class="cartoes">
+        <article class="cartao"><span class="emo" aria-hidden="true">🏬</span><h3>Controle de estoque</h3><p>Saldo, mínimo e máximo, compras e ruptura</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🛒</span><h3>Comprar para vender mais</h3><p>O que comprar primeiro, quanto e quanto rende</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📦</span><h3>Reposição no Full</h3><p>Quanto enviar ao Full pelo ritmo das suas vendas</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📈</span><h3>Avisos de estoque</h3><p>O que vai acabar, o que acelerou e o que está anunciado a mais</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🔀</span><h3>Mapeamento de SKU e kits</h3><p>De quais peças do estoque cada SKU vendido é feito</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📋</span><h3>Pedidos de compra</h3><p>O que foi pedido, o que falta chegar e o recebimento</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🏪</span><h3>Fornecedores</h3><p>Contatos, prazo e histórico de pedidos</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="grupo" id="inteligencia" aria-labelledby="t-inteligencia">
+    <div class="wrap">
+      <h2 id="t-inteligencia"><span class="emo" aria-hidden="true">🧠</span>Inteligência <small>12 funções</small></h2>
+      <div class="cartoes">
+        <article class="cartao"><span class="emo" aria-hidden="true">🎚️</span><h3>Simulador de cenário</h3><p>Quanto cada alavanca pode render por mês, em três faixas</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📈</span><h3>Acompanhamento do cenário</h3><p>O que você previu contra o que as vendas mostram depois</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🎯</span><h3>Oportunidades</h3><p>Prioridades e preços sugeridos</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">⭐</span><h3>Melhor mês</h3><p>O que mudou desde o mês recorde</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📉</span><h3>Vendas perdidas</h3><p>Produtos que caíram e o motivo</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🔎</span><h3>Detetive de quedas</h3><p>Produto que caiu de verdade, desde quando e por quê</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🚀</span><h3>Plano para datas fortes</h3><p>Previsão para a próxima data forte, ruptura em R$ e o que comprar até quando</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🔭</span><h3>Estudo de mercado</h3><p>Ao vivo: visitas, categorias e buscas em alta</p></article>
+        <article class="cartao"><span class="selo-ia" title="Usa inteligência artificial: cobrada por uso">IA</span><span class="emo" aria-hidden="true">🤖</span><h3>Agentes</h3><p>Módulos de IA que leem os seus números e sugerem o que fazer (você liga só os que quer)</p></article>
+        <article class="cartao"><span class="selo-ia" title="Usa inteligência artificial: cobrada por uso">IA</span><span class="emo" aria-hidden="true">🤖</span><h3>Pergunte ao ECI</h3><p>Pergunte em português: a resposta traz só números conferidos do seu sistema</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">📋</span><h3>Decisões e tarefas</h3><p>Histórico e plano de ação</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🥇</span><h3>Categorias e ranqueamento</h3><p>Posição dos seus anúncios na busca ao longo do tempo</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="grupo" id="saude" aria-labelledby="t-saude">
+    <div class="wrap">
+      <h2 id="t-saude"><span class="emo" aria-hidden="true">🛡️</span>Saúde das contas <small>2 funções</small></h2>
+      <div class="cartoes">
+        <article class="cartao"><span class="emo" aria-hidden="true">❤️</span><h3>Cancelamentos e devoluções</h3><p>Onde as vendas são desfeitas (a reputação oficial só com a API)</p></article>
+        <article class="cartao"><span class="emo" aria-hidden="true">🚨</span><h3>Escudo de penalidades</h3><p>Pedidos que viram atraso se não saírem até a hora limite, com o valor em risco</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="grupo" id="atendimento" aria-labelledby="t-atendimento">
+    <div class="wrap">
+      <h2 id="t-atendimento"><span class="emo" aria-hidden="true">💬</span>Atendimento e anúncios pagos <small>2 funções</small></h2>
+      <div class="cartoes">
+        <article class="cartao"><span class="emo" aria-hidden="true">📣</span><h3>Anúncios pagos (Ads)</h3><p>Retorno de cada campanha contra a margem do produto</p></article>
+        <article class="cartao"><span class="selo-ia" title="Usa inteligência artificial: cobrada por uso">IA</span><span class="emo" aria-hidden="true">💬</span><h3>Perguntas e mensagens</h3><p>Respostas sugeridas ou automáticas às perguntas, e a fila com o tempo de resposta</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap">
+    <p class="nota-rodape">Algumas funções precisam da conta conectada pela API oficial do Mercado Livre ou da Shopee; as outras funcionam também com a planilha de pedidos. As marcadas com <b>IA</b> usam inteligência artificial e são cobradas por uso. Veja os valores na <a href="vendas.html#precos">seção de preços</a>.</p>
+  </section>
+  <section class="fim">
+    <div class="wrap">
+      <h2>Comece pelo <span class="grad">diagnóstico grátis</span></h2>
+      <div class="acoes-fim">
+        <a class="btn pri" href="https://ecicore.tech/#/criar-conta">Criar conta grátis</a>
+        <a class="btn sec" href="vendas.html#precos">Ver preços<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <!-- IDENTIFICAÇÃO DA EMPRESA (Decreto 7.962/2013, art. 2º): falta a razão social, o CNPJ e o endereço. Os donos ainda não informaram: NÃO inventar. -->
+  <div class="wrap">
+    <span>E-Commerce Intelligence · RGRTECH © 2026. Mercado Livre e Shopee são marcas dos seus titulares; o ECI não tem vínculo com essas empresas.</span>
+    <nav aria-label="Rodapé">
+      <a href="vendas.html">Início</a>
+      <a href="seguranca.html">Segurança</a>
+      <a href="privacidade.html">Privacidade</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
