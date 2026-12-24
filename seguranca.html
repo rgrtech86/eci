@@ -56,17 +56,18 @@
 
   <h1>Segurança no ECI</h1>
   <p class="lead">O que protege a sua conta, os dados da sua empresa e o seu pagamento. Aqui só entra o que você mesmo pode conferir.</p>
-  <p class="meta">Vale para o ECI online, no endereço <b>https://ecicore.tech</b> · atualizado em 20/12/2026</p>
+  <p class="meta">Vale para o ECI online, no endereço <b>https://ecicore.tech</b> · atualizado em 24/12/2026</p>
 
   <ul class="resumo">
     <li><a href="#conexao">Conexão criptografada (HTTPS) em todas as páginas</a></li>
     <li><a href="#dados">Cada empresa com o seu próprio banco de dados</a></li>
     <li><a href="#conta">Senha protegida e verificação em duas etapas</a></li>
-    <li><a href="#marketplaces">Ligação oficial com o Mercado Livre e com a Shopee</a></li>
+    <li><a href="#marketplaces">Ligação oficial com o Mercado Livre, a Shopee e o TikTok Shop</a></li>
     <li><a href="#alteracoes">Nada muda na sua loja sem você aprovar</a></li>
-    <li><a href="#comprador">Nenhum dado pessoal de comprador pelas APIs</a></li>
+    <li><a href="#comprador">Do comprador, só o estado (UF)</a></li>
     <li><a href="#auditoria">Auditoria de segurança interna, 8 rodadas</a></li>
     <li><a href="#pagamento">Pagamento na página do Asaas: o ECI não vê o seu cartão</a></li>
+    <li><a href="#incidentes">Resposta a incidentes por escrito</a></li>
   </ul>
 
   <section id="conexao">
@@ -99,27 +100,40 @@
     <ul>
       <li><b>Um banco de dados por empresa.</b> Os dados de cada empresa ficam separados. Uma empresa não vê os dados de outra.</li>
       <li><b>Sem tela para a nossa equipe olhar os seus dados.</b> O painel da plataforma mostra só o cadastro e a carteira (nome da empresa, data do cadastro, situação, saldo e gasto), nunca vendas, custos ou estoque. O acesso técnico ao servidor é restrito à manutenção.</li>
-      <li><b>Sem a senha da sua loja.</b> A ligação com o Mercado Livre e a Shopee é feita pela autorização oficial de cada um. As chaves dessa autorização ficam cifradas no banco de dados, e você pode cancelar a autorização quando quiser.</li>
+      <li><b>Sem a senha da sua loja.</b> A ligação com o Mercado Livre, a Shopee e o TikTok Shop é feita pela autorização oficial de cada um. As chaves dessa autorização ficam cifradas no banco de dados, e você pode cancelar a autorização quando quiser.</li>
       <li><b>Cópia de segurança todos os dias</b>, guardada por 14 dias.</li>
       <li><b>Você manda nos seus dados.</b> O administrador da empresa pode baixar tudo ou encerrar a empresa e apagar tudo, direto no app.</li>
     </ul>
   </section>
 
+  <section id="classificacao">
+    <h2>4. Que tipo de dado é cada um, e como cada tipo é protegido</h2>
+    <p class="o-que">O que é: a nossa classificação dos dados. Cada tipo tem a sua regra.</p>
+    <ul>
+      <li><b>Dados da sua empresa (confidenciais):</b> vendas, custos, estoque, anúncios e financeiro. Ficam no banco de dados da sua empresa, separado das outras, e só quem você autoriza vê.</li>
+      <li><b>Senhas e chaves (secretas):</b> a sua senha vira um resumo que não dá para desfazer; as chaves de autorização dos marketplaces e as chaves da plataforma ficam cifradas (AES-256-GCM) e não voltam em nenhuma tela, relatório ou mensagem de erro.</li>
+      <li><b>Dados de comprador (pessoais):</b> o ECI não guarda nome, endereço, telefone nem usuário de quem compra de você. Do endereço de entrega fica só o estado (UF). Veja a seção sobre o comprador.</li>
+      <li><b>Dados de pagamento (de cartão):</b> não passam pelo ECI. Ficam na página do Asaas.</li>
+      <li><b>Tudo em trânsito vai cifrado</b> (HTTPS, TLS 1.2 ou 1.3), seja entre você e o ECI, seja entre o ECI e os marketplaces.</li>
+    </ul>
+  </section>
+
   <section id="marketplaces">
-    <h2>4. A ligação com o Mercado Livre e a Shopee</h2>
+    <h2>5. A ligação com o Mercado Livre, a Shopee e o TikTok Shop</h2>
     <p class="o-que">O que é: como o ECI conversa com as suas lojas. Sempre pelo caminho oficial de cada marketplace, e só depois que você autoriza.</p>
     <ul>
       <li><b>Shopee: aplicativo aprovado na Shopee Open Platform.</b> O ECI passou pela análise da Shopee (o "Go-Live") e está em produção, na categoria <i>ERP System</i> — o mesmo tipo de aplicativo que os sistemas de gestão usam para ler uma loja.</li>
       <li><b>Mercado Livre: aplicativo registrado no DevCenter</b>, o painel de desenvolvedores do próprio Mercado Livre. A conexão usa o OAuth oficial, o mesmo "entrar com a conta" de sempre.</li>
+      <li><b>TikTok Shop: aplicativo registrado na Central de Parceiros do TikTok Shop</b>, com o cadastro de parceiro aprovado. O ECI pede só permissões de leitura (loja, pedidos, produtos, financeiro e devoluções) e não pediu acesso aos dados confidenciais do comprador.</li>
       <li><b>Quem autoriza é você.</b> A tela que pede a autorização é do próprio marketplace, não do ECI. Nunca pedimos, nem recebemos, a senha da sua loja.</li>
       <li><b>Dá para cancelar quando quiser</b>, no ECI ou na sua conta do marketplace. Sem a autorização, o ECI para de ler na mesma hora.</li>
       <li><b>As chaves da autorização ficam cifradas</b> (AES-256-GCM) no banco da sua empresa. Elas não voltam numa tela, num relatório nem numa mensagem de erro.</li>
     </ul>
-    <p class="confira"><b>Como conferir:</b> na hora de conectar, olhe o endereço do navegador — ele é da Shopee ou do Mercado Livre. Depois, a autorização fica na lista de aplicativos conectados da sua conta no marketplace, e é de lá que você pode tirá-la.</p>
+    <p class="confira"><b>Como conferir:</b> na hora de conectar, olhe o endereço do navegador — ele é da Shopee, do Mercado Livre ou do TikTok Shop. Depois, a autorização fica na lista de aplicativos conectados da sua conta no marketplace, e é de lá que você pode tirá-la.</p>
   </section>
 
   <section id="alteracoes">
-    <h2>5. Nada muda na sua loja sem você aprovar</h2>
+    <h2>6. Nada muda na sua loja sem você aprovar</h2>
     <p class="o-que">O que é: o ECI foi feito para LER a sua loja. Alterar preço, estoque ou a situação do anúncio é a parte que mexe de verdade no anúncio — e ela tem trava em cima de trava.</p>
     <ul>
       <li><b>Vem desligada de fábrica.</b> Enquanto ninguém ligar, o ECI só lê. Quem liga e desliga é o dono da empresa.</li>
@@ -132,18 +146,30 @@
   </section>
 
   <section id="comprador">
-    <h2>6. O ECI não guarda dado pessoal de comprador</h2>
+    <h2>7. O ECI não guarda dado pessoal de comprador</h2>
     <p class="o-que">O que é: o que o ECI faz com os dados de quem compra de você. Ele trabalha com produto, preço, quantidade e taxa — não com gente.</p>
     <ul>
-      <li><b>Pelas APIs do Mercado Livre e da Shopee, o ECI não pede nem guarda nome, endereço, telefone ou usuário do comprador.</b> Das vendas ele lê produto, SKU, quantidade, preço, taxa e frete. No cadastro do aplicativo da Shopee, o acesso a dado sensível está declarado como <b>não necessário</b>.</li>
+      <li><b>Pelas APIs do Mercado Livre, da Shopee e do TikTok Shop, o ECI não guarda nome, endereço, telefone ou usuário do comprador.</b> Das vendas ele lê produto, SKU, quantidade, preço, taxa e frete; do endereço de entrega fica só o estado (UF), para o relatório de vendas por estado. No cadastro do aplicativo da Shopee, o acesso a dado sensível está declarado como <b>não necessário</b>; no TikTok Shop, o acesso aos dados confidenciais do comprador não foi pedido.</li>
       <li><b>No painel compartilhado por link (somente leitura), nome de comprador não aparece.</b></li>
       <li><b>Antes de ir para a inteligência artificial, saem os dados pessoais que o ECI reconhece.</b> Nos textos que você mesmo cola (comentários, reclamações, perguntas), e-mail, telefone e CPF viram "[dado removido]" antes de sair; no "Perguntar à IA", saem também CNPJ, CEP e os nomes de compradores das suas vendas. Um nome escrito no meio de um texto livre pode passar: é por isso que a própria tela pede que você não cole dados de comprador.</li>
       <li><b>Sendo franco:</b> se a planilha de vendas que você sobe tiver uma coluna de comprador, ela fica no banco da <b>sua</b> empresa, como qualquer dado seu, e serve só para contar quantos clientes voltaram a comprar. Esse nome não sai dali, não vai para a IA e não aparece para a nossa equipe.</li>
     </ul>
   </section>
 
+  <section id="vulnerabilidades">
+    <h2>8. Atualizações e proteção do servidor</h2>
+    <p class="o-que">O que é: como o servidor do ECI se mantém atualizado e fechado para quem não deve entrar.</p>
+    <ul>
+      <li><b>Correções de segurança do sistema entram sozinhas</b>, todos os dias, pela atualização automática do servidor.</li>
+      <li><b>Porta fechada por padrão.</b> O firewall do servidor recusa toda conexão de fora, menos as do site (HTTPS, e HTTP só para levar ao HTTPS) e a de manutenção. O programa do ECI não fica exposto: só responde por trás do servidor web que cuida do HTTPS.</li>
+      <li><b>Manutenção só com chave.</b> A entrada técnica no servidor não aceita senha, só chave digital, e tentativas repetidas são bloqueadas sozinhas.</li>
+      <li><b>O app só aceita acesso do Brasil.</b> Endereços de fora do país são recusados.</li>
+      <li><b>Cada versão nova passa pela bateria de testes</b> antes de ir ao ar. Quando uma auditoria encontra um ponto fraco, ele é corrigido e vira teste automático (seção da auditoria, abaixo).</li>
+    </ul>
+  </section>
+
   <section id="auditoria" class="franco">
-    <h2>7. Auditoria de segurança: a nossa, não a de terceiros</h2>
+    <h2>9. Auditoria de segurança: a nossa, não a de terceiros</h2>
     <p class="o-que">O que é: a revisão de segurança que o ECI passa — dita com todas as letras, inclusive o que ela não é.</p>
     <ul>
       <li><b>Foram 8 rodadas de auditoria no próprio código</b>, a última em 14/12/2026. A rodada 8 não encontrou nenhuma falha de vazamento entre empresas; os 3 pontos levantados para validar foram corrigidos e viraram teste automático.</li>
@@ -153,8 +179,22 @@
     </ul>
   </section>
 
+  <section id="incidentes">
+    <h2>10. Se acontecer um incidente de segurança</h2>
+    <p class="o-que">O que é: o que fazemos quando algo der errado, quem faz o quê e como você fica sabendo.</p>
+    <ul>
+      <li><b>Quem cuida:</b> os sócios responsáveis pelo ECI. Um coordena a resposta e fala com quem foi afetado; o outro cuida da parte técnica. Se um não estiver disponível, o outro assume as duas partes.</li>
+      <li><b>Primeiro, conter.</b> Bloquear o acesso indevido, trocar as chaves e senhas envolvidas, cancelar as autorizações dos marketplaces que possam ter sido expostas e, se for preciso, tirar o ECI do ar até a correção.</li>
+      <li><b>Depois, entender.</b> O que aconteceu, quais empresas e quais dados foram atingidos, desde quando e por qual caminho.</li>
+      <li><b>Avisar quem foi afetado.</b> A empresa atingida recebe um e-mail no endereço do administrador, com o que aconteceu, quais dados, o que já fizemos e o que ela pode fazer.</li>
+      <li><b>Avisar quem a lei e os contratos pedem.</b> Quando o incidente puder trazer risco ou dano relevante às pessoas, comunicamos a Autoridade Nacional de Proteção de Dados (ANPD) e os titulares no prazo do regulamento da ANPD (3 dias úteis). Se envolver dados lidos pelas APIs do Mercado Livre, da Shopee ou do TikTok Shop, avisamos também o marketplace, como cada um exige dos aplicativos.</li>
+      <li><b>Corrigir e aprender.</b> A causa é corrigida, vira teste automático, e o registro do incidente (o que houve, o que foi feito e quem foi avisado) fica guardado por pelo menos 5 anos.</li>
+      <li><b>Para nos avisar de um problema</b>, use o caminho da última seção desta página.</li>
+    </ul>
+  </section>
+
   <section id="pagamento">
-    <h2>8. Pagamento</h2>
+    <h2>11. Pagamento</h2>
     <p class="o-que">O que é: como você põe crédito no ECI sem que os dados do seu cartão passem por nós.</p>
     <ul>
       <li><b>O pagamento é feito na página do Asaas</b>, instituição de pagamento autorizada pelo Banco Central do Brasil desde 2021. Lá você escolhe Pix, boleto ou cartão.</li>
@@ -166,7 +206,7 @@
   </section>
 
   <section id="privacidade">
-    <h2>9. Privacidade e LGPD</h2>
+    <h2>12. Privacidade e LGPD</h2>
     <p class="o-que">O que é: as regras sobre o que guardamos, para quê e por quanto tempo.</p>
     <ul>
       <li>Os dados são da sua empresa. Não vendemos dados e não mostramos anúncios.</li>
@@ -175,7 +215,7 @@
   </section>
 
   <section id="selos" class="franco">
-    <h2>10. Os selos do nosso site, e o que não prometemos</h2>
+    <h2>13. Os selos do nosso site, e o que não prometemos</h2>
     <p class="o-que">O que é: uma conversa franca sobre selos e promessas.</p>
     <ul>
       <li><b>Os selos que você vê no site e na tela de entrada são o resumo desta página.</b> Cada um leva ao item que o explica aqui em cima. Quem escreve esses selos somos nós: eles valem pelo que você pode conferir, não pelo desenho.</li>
@@ -185,7 +225,7 @@
   </section>
 
   <section id="relatar">
-    <h2>11. Achou uma falha? Avise a gente</h2>
+    <h2>14. Achou uma falha? Avise a gente</h2>
     <p class="o-que">O que é: o caminho para quem encontrou um problema de segurança no ECI.</p>
     <ul>
       <li>Escreva para o contato indicado na seção 1 da <a href="https://ecicore.tech/privacidade.html">Política de Privacidade</a>, com o assunto <b>"Segurança"</b>.</li>
