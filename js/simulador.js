@@ -19,7 +19,7 @@
   "use strict";
 
   // ------------------------------------------------------------------ os valores (= backend/cobranca.py)
-  // grupos na ordem e com os nomes da tabela "Ver as 37 funções"; dentro deles, a ordem de cobranca.PRECOS.
+  // grupos na ordem e com os nomes da tabela "Ver as 36 funções"; dentro deles, a ordem de cobranca.PRECOS.
   // nome = o do app (cobranca.nome_de); mes = reais por mês (cobranca.PRECOS)
   var GRUPOS = [
     ["Alertas completos", [["dinheiro_volta", "Dinheiro de volta", 29], ["escudo", "Escudo de penalidades", 19], ["quedas", "Detetive de quedas", 19],
@@ -31,7 +31,7 @@
       ["promo_margem", "Margem antes da promoção", 12], ["ofertas_mkt", "Ofertas dos marketplaces", 12], ["impulso", "Impulsionar vendas", 12]]],
     ["Estoque", [["estoque", "Controle de estoque", 29], ["comprar_vender", "Comprar para vender mais", 19], ["reposicao_full", "Reposição no Full", 19],
       ["pedidos_compra", "Pedidos de compra", 12], ["avisos_estoque", "Avisos de estoque", 9], ["mapeamento", "Mapeamento de SKU e kits", 9],
-      ["ponte_upseller", "Ponte com o UpSeller", 9], ["fornecedores", "Fornecedores", 5]]],
+      ["fornecedores", "Fornecedores", 5]]],
     ["Inteligência", [["estudo", "Estudo de mercado", 39], ["oportunidades", "Oportunidades", 19], ["ranqueamento", "Categorias e ranqueamento", 19],
       ["perdidas", "Vendas perdidas", 12], ["decisoes", "Decisões e tarefas", 12], ["datas_fortes", "Plano para datas fortes", 9],
       ["acompanhamento", "Acompanhamento do cenário", 9], ["melhor_mes", "Melhor mês", 5], ["explicar", "Perguntar à IA", 5]]],

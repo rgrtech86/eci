@@ -1,0 +1,1 @@
+{"sistemas": [{"id": "upseller", "rotulo": "UpSeller"}, {"id": "bling", "rotulo": "Bling"}, {"id": "tiny", "rotulo": "Tiny"}, {"id": "outro", "rotulo": "Outra planilha"}], "historico": [], "previa": null, "api": [], "limites": {"arquivos": 10, "mb": 40, "dias_previa": 7, "kit_suspeito": 24}}
