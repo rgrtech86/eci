@@ -1,15 +1,282 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070B16" />
-    <title>E-Commerce Intelligence</title>
-    <script type="module" crossorigin src="./assets/index-DjFT23YU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D9-TlSy4.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<title>Como o ECI funciona — E-Commerce Intelligence</title>
+<meta name="description" content="O que o E-Commerce Intelligence faz hoje: as duas formas de usar, quais dados ele lê do Mercado Livre e da Shopee, para que servem e o que só acontece com a sua aprovação.">
+<link rel="icon" href="icon.svg">
+<!-- Página parada, sem script (a CSP do site não libera script embutido novo; testes/site_csp_test.py confere).
+     Regra desta página: só entra frase que tenha prova num arquivo do repositório, e ela não pode contradizer
+     site/privacidade.html (versão 1.1) nem site/seguranca.html. Nada de dado real de loja nenhuma. -->
+<style>
+  @font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url(fonts/inter-var.woff2) format("woff2"); }
+  @font-face { font-family: "Sora"; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/sora-700.woff2) format("woff2"); }
+
+  :root {
+    color-scheme: dark;
+    --fundo: #070b16; --linha: rgba(255,255,255,.09); --linha-2: rgba(255,255,255,.16);
+    --tinta: #eef1fa; --suave: #c4cbe3; --apagado: #98a2c0;
+    --violeta-3: #c4b5fd; --ciano-2: #67e8f9; --bom: #34d399; --bom-2: #6ee7b7;
+    --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --titulo: "Sora", "Inter", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { position: relative; margin: 0; background: var(--fundo); color: var(--tinta); font: 400 17px/1.6 var(--fonte); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body::before { content: ""; position: absolute; inset: 0 0 auto; height: 900px; z-index: -1; pointer-events: none; background:
+    radial-gradient(1100px 620px at 10% -6%, rgba(139,92,246,.24), transparent 62%),
+    radial-gradient(900px 560px at 100% 0%, rgba(34,211,238,.11), transparent 58%); }
+  img, svg { display: block; max-width: 100%; }
+  a { color: var(--violeta-3); text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  p { margin: 0 0 14px; text-wrap: pretty; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--titulo); font-weight: 700; letter-spacing: -.03em; color: #fff; }
+  h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; }
+  h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
+  h3 { font-family: var(--fonte); font-size: 17px; font-weight: 650; line-height: 1.35; letter-spacing: -.01em; }
+  :focus-visible { outline: 2px solid var(--ciano-2); outline-offset: 3px; border-radius: 6px; }
+  .grad { background: linear-gradient(110deg, #c4b5fd, #67e8f9 55%, #6ee7b7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- topo */
+  .topo { border-bottom: 1px solid var(--linha); }
+  .topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; min-height: 72px; padding-top: 12px; padding-bottom: 12px; }
+  .marca { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
+  .marca img { width: 38px; height: 38px; }
+  .marca .nome { display: flex; flex-direction: column; gap: 4px; }
+  .marca b { font: 700 25px/1 var(--titulo); letter-spacing: .06em; }
+  .marca .marca-sub { font-size: 8px; font-weight: 600; line-height: 1; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #a3acc9; }
+  .voltar { border: 1px solid var(--linha-2); background: rgba(255,255,255,.05); color: var(--tinta); padding: 9px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14.5px; }
+  .voltar:hover { color: #fff; background: rgba(255,255,255,.09); border-color: rgba(167,139,250,.6); }
+
+  /* ---------- abertura */
+  .abertura { padding: 44px 0 10px; }
+  .pilula { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 12px; border-radius: 999px; border: 1px solid rgba(167,139,250,.35); background: rgba(139,92,246,.1); color: #ddd6fe; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+  .pilula i { width: 7px; height: 7px; border-radius: 50%; background: var(--bom); box-shadow: 0 0 0 4px rgba(52,211,153,.18); flex: none; }
+  .abertura h1 { margin: 20px 0 18px; }
+  .lead { font-size: clamp(17px, 1.4vw, 19.5px); line-height: 1.6; color: var(--suave); max-width: 36em; }
+  .lead b { color: #fff; font-weight: 600; }
+  .meta { color: var(--apagado); font-size: 14px; margin: 16px 0 0; }
+
+  /* ---------- seções */
+  section { margin-top: 40px; }
+  section > .wrap > h2 { margin-bottom: 6px; }
+  .o-que { color: var(--apagado); font-size: 15px; margin: 0 0 16px; max-width: 46em; }
+  .n { display: inline-block; min-width: 1.9em; color: var(--bom-2); font-size: .72em; vertical-align: .22em; }
+
+  .grade { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 16px; }
+  .grade-2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 16px; }
+  .cartao { border: 1px solid var(--linha); background: rgba(255,255,255,.035); border-radius: 18px; padding: 18px 20px; }
+  .cartao h3 { margin-bottom: 5px; }
+  .cartao p { margin: 0; font-size: 15px; color: var(--suave); }
+  .cartao p + p { margin-top: 9px; }
+  .cartao.luz { border-color: rgba(167,139,250,.3); background: rgba(139,92,246,.07); }
+
+  ul.lista { margin: 14px 0 0; padding-left: 20px; }
+  ul.lista li { margin: 9px 0; color: var(--suave); }
+  ul.lista li b { color: #fff; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; }
+  caption { text-align: left; color: var(--apagado); font-size: 14px; padding-bottom: 8px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; color: var(--suave); }
+  thead th { color: var(--apagado); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  tbody th { color: #fff; font-weight: 600; }
+  .nao { color: #fb7185; font-weight: 700; }
+
+  .aviso { border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.07); border-radius: 16px; padding: 14px 18px; margin-top: 18px; font-size: 15px; color: #fde68a; }
+  .aviso b { color: #fef3c7; }
+  .franco { border: 1px solid rgba(251,191,36,.3); background: rgba(251,191,36,.05); border-radius: 20px; padding: 20px 22px; }
+  .franco h2 { font-size: clamp(22px, 2.2vw, 27px); }
+
+  footer { margin-top: 48px; border-top: 1px solid var(--linha); }
+  footer .wrap { padding-top: 24px; padding-bottom: 54px; }
+  footer p { color: var(--apagado); font-size: 14.5px; }
+  footer .peq { font-size: 13.5px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16.5px; }
+    .wrap { padding: 0 18px; }
+    .abertura { padding-top: 32px; }
+    .cartao { padding: 16px 17px; }
+    .franco { padding: 17px 17px; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tbody tr { border: 1px solid var(--linha); border-radius: 16px; padding: 6px 4px; margin-bottom: 12px; }
+    tbody th, tbody td { border: 0; padding: 7px 12px; }
+    tbody td::before { content: attr(data-rot) ": "; color: var(--apagado); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="vendas.html" aria-label="ECI, E-Commerce Intelligence: página inicial">
+      <img src="simbolo.svg" alt="">
+      <span class="nome"><b>ECI</b><span class="marca-sub">E-Commerce Intelligence</span></span>
+    </a>
+    <a class="voltar" href="vendas.html">&#8592; Página inicial</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="abertura">
+    <div class="wrap">
+      <span class="pilula"><i></i>Página explicativa &#183; não é uma demonstração</span>
+      <h1>O ECI por dentro: o que ele faz, de onde vêm os números e <span class="grad">o que depende da sua aprovação</span>.</h1>
+      <p class="lead">O <b>E-Commerce Intelligence (ECI)</b> é um sistema de análise e apoio à decisão para quem vende no Mercado Livre e na Shopee. Esta página descreve o programa <b>como ele está hoje</b>: as duas formas de usar, cada dado que ele lê, para que esse dado serve e o que só acontece depois que alguém da sua empresa aprova.</p>
+      <p class="meta">Atualizado em 20/12/2026 &#183; escrita para quem quer entender o programa antes de usar e para a análise dos marketplaces &#183; <a href="seguranca.html">página de segurança</a> &#183; <a href="privacidade.html">política de privacidade</a></p>
+    </div>
+  </section>
+
+  <section id="o-que-faz">
+    <div class="wrap">
+      <h2><span class="n">1.</span>O que o ECI faz</h2>
+      <p class="o-que">Ele junta as vendas das suas lojas, desconta custo, taxa, frete e imposto e mostra, em português simples, quanto sobra de cada produto, o que está perto de faltar no estoque e onde o preço está abaixo do que deveria. O ECI não vende e não envia produto nenhum: ele lê os seus números, calcula e explica.</p>
+      <div class="grade">
+        <div class="cartao"><h3>Dashboard</h3><p>Visão geral do negócio: faturamento, lucro, margem e pedidos, por canal e por período.</p></div>
+        <div class="cartao"><h3>Vendas e pedidos</h3><p>Cada venda com tarifa, frete, imposto, custo e lucro.</p></div>
+        <div class="cartao"><h3>Rentabilidade ABC</h3><p>Curva ABC e os anúncios que estão no prejuízo.</p></div>
+        <div class="cartao"><h3>Financeiro e DRE</h3><p>Receita, custos e lucro mês a mês, por conta e canal, com o ponto de equilíbrio.</p></div>
+        <div class="cartao"><h3>Controle de estoque</h3><p>Saldo, mínimo e máximo, cobertura em dias, ruptura e lista de compras por fornecedor.</p></div>
+        <div class="cartao"><h3>Catálogo</h3><p>O que manter, escalar ou retirar, pela velocidade de venda e pela margem.</p></div>
+        <div class="cartao"><h3>Preços e piso</h3><p>Simula o preço e mostra o menor preço que ainda deixa o lucro mínimo que você aceita.</p></div>
+        <div class="cartao"><h3>Inteligência artificial (opcional)</h3><p>Agentes que leem os seus números e sugerem o que fazer, e o &#8220;Pergunte ao ECI&#8221;. Você liga só os que quiser. Paga por uso; o texto da IA pode ter erro, e a decisão é sua.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="duas-formas">
+    <div class="wrap">
+      <h2><span class="n">2.</span>As duas formas de usar</h2>
+      <p class="o-que">O ECI começou como um programa instalado no computador. Hoje ele é, principalmente, um serviço na internet &#8212; e as duas formas continuam existindo. Elas guardam os dados em lugares diferentes, e é importante saber em qual você está.</p>
+      <div class="grade-2">
+        <div class="cartao luz">
+          <h3>ECI pela internet (é o principal)</h3>
+          <p>O programa e os dados ficam num servidor dedicado no endereço <b>ecicore.tech</b>, contratado de um provedor de hospedagem (Hostinger), com os dados no Brasil. O navegador e o aplicativo do celular são janelas para esse servidor.</p>
+          <p>Toda conexão usa <b>HTTPS</b>, com certificado válido. <b>Cada empresa tem o seu próprio banco de dados</b>, e a nossa equipe não tem tela para ver os dados de uma empresa cliente. Quem cria a conta pelo site só entra depois de <b>confirmar o e-mail</b> (sem a confirmação em 48 horas, o cadastro é apagado), e o cadastro tem proteção contra robôs: campo-isca, tempo mínimo de preenchimento, limite de cadastros por endereço e e-mail temporário recusado.</p>
+        </div>
+        <div class="cartao luz">
+          <h3>ECI instalado no computador</h3>
+          <p>Existe também uma versão que roda inteira na máquina, sem servidor: o motor de cálculo fica no próprio computador, no endereço local 127.0.0.1. Nessa versão o acesso e os dados ficam <b>só no aparelho</b> e nós não recebemos nada.</p>
+          <p>Se nela você conectar contas de marketplace ou ligar a inteligência artificial, esses envios acontecem do mesmo jeito descrito nas seções 3 e 5.</p>
+        </div>
+      </div>
+      <p class="meta">O resto desta página fala do <b>ECI pela internet</b>, salvo onde estiver dito que é da versão instalada.</p>
+    </div>
+  </section>
+
+  <section id="dados">
+    <div class="wrap">
+      <h2><span class="n">3.</span>Quais dados o ECI lê, e para quê</h2>
+      <p class="o-que">Tudo o que vem do Mercado Livre e da Shopee é lido pelas <b>APIs oficiais</b>, só leitura, depois que o dono da conta autoriza na página do próprio marketplace. Nunca pedimos a senha da sua loja, e a autorização pode ser cancelada quando você quiser, no ECI ou na sua conta do marketplace.</p>
+      <table>
+        <caption>O que entra no ECI, de onde vem e para que serve.</caption>
+        <thead><tr><th scope="col">Dado</th><th scope="col">De onde vem</th><th scope="col">Para quê</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Pedidos da sua loja: situação, valores, tarifas, frete e tipo de envio</th>
+            <td data-rot="De onde vem">APIs oficiais do Mercado Livre e da Shopee, depois que o dono da conta autoriza</td>
+            <td data-rot="Para quê">Vendas, margem e lucro de cada produto</td>
+          </tr>
+          <tr>
+            <th scope="row">Anúncios da sua loja: preço, estoque, SKU e situação</th>
+            <td data-rot="De onde vem">As mesmas APIs oficiais, com a mesma autorização</td>
+            <td data-rot="Para quê">Catálogo, estoque, preço e piso de lucro</td>
+          </tr>
+          <tr>
+            <th scope="row">Nome, apelido, endereço e telefone do comprador</th>
+            <td data-rot="De onde vem" class="nao">Não são pedidos às APIs nem guardados</td>
+            <td data-rot="Para quê">O ECI trabalha com produto, preço, quantidade e taxa &#8212; não com gente</td>
+          </tr>
+          <tr>
+            <th scope="row">Reputação, visitas da sua loja, categorias e buscas em alta</th>
+            <td data-rot="De onde vem">API oficial do Mercado Livre, com o token da sua própria conta</td>
+            <td data-rot="Para quê">Estudo de mercado. Preço, título e vendas de anúncio de outro vendedor o ML não libera para este aplicativo: o preço do concorrente continua sendo digitado por você</td>
+          </tr>
+          <tr>
+            <th scope="row">Custos de produto, impostos, mínimo e máximo de estoque, fornecedores</th>
+            <td data-rot="De onde vem">Planilhas que a sua empresa envia e o que os seus usuários digitam</td>
+            <td data-rot="Para quê">Completar os cálculos: o marketplace não sabe quanto você pagou em cada produto</td>
+          </tr>
+          <tr>
+            <th scope="row">Autorizações dos marketplaces (tokens)</th>
+            <td data-rot="De onde vem">Mercado Livre e Shopee, na hora da conexão</td>
+            <td data-rot="Para quê">Ler os dados acima. Ficam cifradas (AES-256-GCM) no banco e nunca aparecem na tela</td>
+          </tr>
+          <tr>
+            <th scope="row">Criar anúncio, ou mudar anúncio e preço por conta própria</th>
+            <td data-rot="De onde vem" class="nao">O ECI não faz</td>
+            <td data-rot="Para quê">Alterar preço, estoque ou situação existe, vem desligado e só sai com aprovação: é a seção 4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="alteracoes">
+    <div class="wrap">
+      <h2><span class="n">4.</span>Alterar o anúncio: o ECI propõe, você aprova</h2>
+      <p class="o-que">Alterar preço, estoque ou a situação do anúncio é a única parte do ECI que mexe de verdade na sua loja. Ela tem trava em cima de trava, e vale igual para o Mercado Livre e para a Shopee.</p>
+      <ul class="lista">
+        <li><b>Vem desligada de fábrica.</b> Enquanto ninguém ligar, o ECI só lê. Quem liga e desliga é o dono da empresa.</li>
+        <li><b>Toda mudança vira uma proposta.</b> O ECI mostra o valor de antes e o de depois e espera você clicar em Aplicar. Nada sai sozinho.</li>
+        <li><b>Confere antes e depois.</b> Antes de aplicar, o ECI lê o anúncio de novo: se o valor de hoje não é o da proposta, não aplica. Depois, lê outra vez para ver se o marketplace guardou mesmo.</li>
+        <li><b>Dá para desfazer.</b> Cada alteração fica registrada (o que era, o que ficou, quando e a resposta do marketplace) e pode voltar ao valor anterior.</li>
+        <li><b>Travas de bom senso.</b> Mudança de preço acima de 50% só passa com confirmação; preço abaixo do piso de lucro do anúncio não vira nem proposta; e o estoque que está no armazém do marketplace (Full do ML, armazém da Shopee) o ECI não altera.</li>
+      </ul>
+      <div class="aviso"><b>A outra coisa que o ECI pode escrever num marketplace</b> é a resposta a uma pergunta de comprador, no robô de perguntas. Ele também <b>vem desligado</b> e, de fábrica, trabalha no modo &#8220;aprovar antes&#8221;: a resposta fica pronta na fila e só vai com um clique do dono. Se o dono trocar para o modo &#8220;responder sozinho&#8221;, vai sozinha só a resposta que passa por <b>todas</b> as travas escritas no código; o resto continua esperando ele. Anúncio, preço e estoque o robô nunca toca.</div>
+    </div>
+  </section>
+
+  <section id="seguranca">
+    <div class="wrap">
+      <h2><span class="n">5.</span>Privacidade e segurança</h2>
+      <p class="o-que">O resumo do que protege a sua conta e os dados da sua empresa. Cada item está explicado, com o jeito de conferir, na página de segurança.</p>
+      <ul class="lista">
+        <li><b>HTTPS em todas as páginas</b>, com certificado emitido pela Let&#39;s Encrypt e renovado sozinho antes de vencer.</li>
+        <li><b>Um banco de dados por empresa.</b> Uma empresa nunca vê os dados de outra, e a nossa equipe não tem tela para ver vendas, custos ou estoque de uma empresa cliente.</li>
+        <li><b>A sua senha não fica guardada:</b> só um resumo irreversível (PBKDF2-SHA256 com sal). Há limite de tentativas erradas e verificação em duas etapas à disposição de cada pessoa.</li>
+        <li><b>Permissão por perfil:</b> o administrador da empresa define o que cada pessoa pode ver ou alterar.</li>
+        <li><b>Cópia de segurança diária</b> do servidor, guardada por 14 dias.</li>
+        <li><b>Você manda nos seus dados:</b> um administrador baixa tudo num arquivo ZIP, ou encerra a empresa e apaga tudo, direto no app.</li>
+        <li><b>Na versão instalada no computador</b>, os dados ficam na pasta do programa, naquele aparelho, e não vão para a nuvem.</li>
+        <li>Quando a sua empresa usa a inteligência artificial, os <b>nomes das suas lojas e contas não vão</b>: cada conta vira um rótulo neutro (&#8220;ML conta 1&#8221;, &#8220;Shopee conta 2&#8221;).</li>
+      </ul>
+      <p class="meta">Detalhe de tudo isso na <a href="seguranca.html">página de segurança</a>; o que tratamos, com quem compartilhamos e os seus direitos pela LGPD estão na <a href="privacidade.html">política de privacidade</a>.</p>
+    </div>
+  </section>
+
+  <section id="nao-fazemos">
+    <div class="wrap">
+      <div class="franco">
+        <h2>O que o ECI não faz, e o que não prometemos</h2>
+        <ul class="lista">
+          <li><b>Não vendemos dados</b>, não mostramos anúncios e não criamos perfis de compradores.</li>
+          <li><b>Não pedimos e não recebemos a senha da sua loja.</b> A tela que pede a autorização é do próprio marketplace.</li>
+          <li><b>Nenhuma empresa de fora avaliou nem certificou o ECI.</b> A auditoria de segurança é interna, feita pela nossa equipe: foram 8 rodadas, a última em 14/12/2026. Não temos ISO 27001, PCI DSS nem SOC 2 &#8212; e não dizemos que temos.</li>
+          <li><b>Não exibimos selos comprados</b> nem a marca de empresa nenhuma que tenha nos avaliado, porque não houve. Os selos do nosso site são nossos e levam à explicação de cada um.</li>
+          <li><b>Nenhum sistema ligado à internet é livre de risco.</b> Por isso não usamos promessas absolutas: preferimos mostrar o que fazemos e como você confere.</li>
+          <li><b>Não prometemos aumento de vendas nem de lucro.</b> O ECI mostra os números e sugere; o resultado depende das suas decisões e do mercado. Os exemplos do site usam dados fictícios.</li>
+          <li><b>Não há, hoje, uma demonstração aberta ao público.</b> Para conhecer o ECI por dentro, <a href="https://ecicore.tech/#/criar-conta">crie a sua conta grátis</a>: a base é grátis, sem prazo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <!-- IDENTIFICAÇÃO DA EMPRESA (Decreto 7.962/2013, art. 2º): falta a razão social, o CNPJ e o endereço. Os donos ainda não informaram: NÃO inventar. -->
+  <div class="wrap">
+    <p>E-Commerce Intelligence &#183; RGRTECH &#169; 2026 &#183; <a href="vendas.html">Página inicial</a> &#183; <a href="seguranca.html">Segurança</a> &#183; <a href="privacidade.html">Privacidade</a> &#183; <a href="https://ecicore.tech">Entrar no ECI</a></p>
+    <p>Fale com a gente: <a href="mailto:eci.ajuda@gmail.com">eci.ajuda@gmail.com</a>. Para relatar uma falha de segurança, use o assunto &#8220;Segurança&#8221; e veja a <a href="seguranca.html#relatar">página de segurança</a>.</p>
+    <p class="peq">Mercado Livre, Shopee, Metrizap e demais nomes citados pertencem aos seus respectivos titulares. O E-Commerce Intelligence é um sistema independente, sem vínculo, patrocínio ou aprovação dessas empresas.</p>
+  </div>
+</footer>
+
+</body>
 </html>
